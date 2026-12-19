@@ -31,7 +31,7 @@ Danach liegt **Kristallwacht** mit eigenem Symbol auf dem Startbildschirm. Die A
 
 ## Ziel
 
-Die Gegner kommen oben aus der **Quelle**, laufen der Reihe nach über die Wegpunkte **1 bis 5** und wollen unten durch das **Tor**. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss kostet fünf. Du startest mit 20 Leben und 10 Gold. Nach Welle 40 hast du gewonnen und kannst endlos weiterspielen.
+Die Gegner kommen oben aus der **Quelle**, laufen der Reihe nach über die Wegpunkte **1 bis 4** und wollen unten durch das **Tor**. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss kostet fünf. Du startest mit 20 Leben und 10 Gold. Nach Welle 40 hast du gewonnen und kannst endlos weiterspielen.
 
 ## Ablauf einer Runde
 
@@ -39,15 +39,17 @@ Die Gegner kommen oben aus der **Quelle**, laufen der Reihe nach über die Wegpu
 2. **Einen behalten:** Wähle einen der fünf neuen Kristalle aus und klicke auf **Behalten**. Die anderen vier erstarren zu Fels.
 3. **Welle starten:** Mit **Welle starten** oder der Leertaste laufen die Gegner los. Deine Kristalle greifen automatisch an.
 
-Während einer Welle kannst du nichts setzen und keinen Fels abtragen. Schürfstufe erhöhen, Fusionstürme ausbauen und Fusionen aus vorhandenen Kristallen gehen dagegen jederzeit.
+Während einer Welle kannst du nichts setzen und keinen Fels entfernen. Schürfstufe erhöhen, Kristalle auf dem Feld verschmelzen, Fusionstürme ausbauen und Fusionen aus vorhandenen Kristallen gehen dagegen jederzeit.
 
 ## Das Labyrinth
 
-Fels und Kristalle blockieren das Feld, sie sind deine Mauern. Die Gegner nehmen immer den kürzesten freien Weg von Wegpunkt zu Wegpunkt. Je länger du diesen Weg machst, desto länger sind sie in Reichweite deiner Kristalle. Die gepunktete Linie zeigt den aktuellen Weg.
+Fels und Kristalle blockieren das Feld, sie sind deine Mauern. Solange nichts im Weg steht, laufen die Gegner in gerader Linie von Wegpunkt zu Wegpunkt. Die Wegpunkte sind so verteilt, dass diese Linien ein Kreuz aus Dreiecken bilden und sich in der Mitte zweimal schneiden. Steht etwas im Weg, nehmen die Gegner den kürzesten Umweg. Je länger du den Weg machst, desto länger sind sie in Reichweite deiner Kristalle.
+
+Die gepunktete Linie zeigt den aktuellen Weg. Tippst du ein freies Feld zum ersten Mal an, zeigt eine gestrichelte rote Linie, wie der Weg verlaufen würde, wenn dort ein Kristall stünde. Eine Meldung sagt dir, um wie viele Felder er länger wird. Erst das zweite Tippen setzt den Kristall.
 
 - Den Weg ganz versperren geht nicht. Ein Feld, das den Weg abschneiden würde, wird beim ersten Antippen rot markiert.
 - Wegpunkte selbst kannst du nicht bebauen.
-- Fels lässt sich zwischen den Wellen für **10 Gold** abtragen: Fels anklicken, dann **Abtragen**.
+- Fels lässt sich zwischen den Wellen **kostenlos entfernen**: Fels antippen, dann **Fels entfernen**.
 - **Motten** fliegen geradewegs von Wegpunkt zu Wegpunkt, das Labyrinth hält sie nicht auf. Vor einer Flugwelle zeigt eine gestrichelte Linie ihre Route.
 
 ## Kristalle
@@ -80,28 +82,30 @@ Mit jeder Stufe steigt außerdem die Reichweite ein wenig. Die Zahl der Punkte u
 
 Sind unter den fünf Kristallen einer Runde **zwei gleiche** (gleiche Sorte und gleiche Stufe), kannst du einen davon wählen und **Verschmelzen** klicken. Er steigt eine Stufe auf, die übrigen vier werden zu Fels. Bei **vier gleichen** steigt er sogar zwei Stufen. Höher als Stufe VI geht es nicht.
 
+**Auch später auf dem Feld:** Stehen zwei gleiche Kristalle aus früheren Runden auf dem Feld, kannst du sie jederzeit verschmelzen. Tippe einen an, eine gestrichelte Linie zeigt seinen nächsten Partner, und **Verschmelzen** hebt ihn eine Stufe an. Der Partner wird zu Fels, dein Labyrinth bleibt also gleich.
+
 ## Fusionen
 
-Liegen drei bestimmte Kristalle gleichzeitig auf dem Feld, kannst du sie zu einem Fusionsturm vereinen. Wähle einen der drei aus und klicke auf **Fusion**. Der gewählte Kristall wird zum Fusionsturm, die beiden anderen werden zu Fels. Das Rezeptbuch in der Seitenleiste hakt ab, welche Zutaten du schon hast.
+Liegen drei bestimmte Kristalle gleichzeitig auf dem Feld, kannst du sie zu einem Fusionsturm vereinen. Wähle einen der drei aus und klicke auf **Fusion**. Der gewählte Kristall wird zum Fusionsturm, die beiden anderen werden zu Fels. Das Rezeptbuch hakt ab, welche Zutaten du schon hast.
 
 - Zutaten können ältere Kristalle sein oder Kristalle aus der laufenden Runde. Ist ein neuer Kristall der Runde beteiligt, zählt die Fusion als deine Wahl für diese Runde, und die übrigen neuen Kristalle werden zu Fels.
 - Fusionen nur aus älteren Kristallen gehen jederzeit, auch während einer Welle.
-- Fusionstürme lassen sich mit Gold **zweimal ausbauen**. Jeder Ausbau bringt ×1,8 Schaden und etwas mehr Reichweite.
+- Fusionstürme lassen sich **zweimal ausbauen**, und zwar mit Kristallen statt mit Gold. Gebraucht wird ein Kristall der ersten Zutat, eine Stufe höher als im Rezept, beim zweiten Ausbau zwei Stufen höher. Ein höherer Kristall derselben Sorte geht auch. Er wird dabei zu Fels. Jeder Ausbau bringt ×1,8 Schaden und etwas mehr Reichweite.
 
 | Fusionsturm | Zutaten | Wirkung | Ausbau |
 |---|---|---|---|
-| Magmaherz | Glut III, Gift I, Quarz II | Große Explosion, setzt Gegner in Brand | 150 / 350 Gold |
-| Gletscherdorn | Frost III, Quarz I, Echo I | Starke Verlangsamung und Frost-Aura | 150 / 350 Gold |
-| Sturmkrone | Blitz III, Glut I, Frost II | Kettenblitz auf bis zu 6 Ziele, betäubt manchmal | 150 / 350 Gold |
-| Fäulnisblüte | Gift III, Echo II, Blitz I | Giftwelle trifft alle Gegner im Umkreis | 150 / 350 Gold |
-| Prismenauge | Quarz III, Blitz II, Echo II | Strahl, der auf demselben Ziel bis ×4 stärker wird | 150 / 350 Gold |
-| Resonanzsäule | Echo III, Frost I, Gift II | Aura: Türme in der Nähe treffen härter und schneller | 150 / 350 Gold |
-| Sonnenbrecher | Glut V, Quarz IV, Blitz III | Gewaltige Explosion mit kritischen Treffern | 450 / 900 Gold |
-| Nullpunkt | Echo V, Gift IV, Frost III | Frisst 3 % der Lebenskraft je Treffer, ignoriert Rüstung | 450 / 900 Gold |
+| Magmaherz | Glut III, Gift I, Quarz II | Große Explosion, setzt Gegner in Brand | Glut IV, dann Glut V |
+| Gletscherdorn | Frost III, Quarz I, Echo I | Starke Verlangsamung und Frost-Aura | Frost IV, dann Frost V |
+| Sturmkrone | Blitz III, Glut I, Frost II | Kettenblitz auf bis zu 6 Ziele, betäubt manchmal | Blitz IV, dann Blitz V |
+| Fäulnisblüte | Gift III, Echo II, Blitz I | Giftwelle trifft alle Gegner im Umkreis | Gift IV, dann Gift V |
+| Prismenauge | Quarz III, Blitz II, Echo II | Strahl, der auf demselben Ziel bis ×4 stärker wird | Quarz IV, dann Quarz V |
+| Resonanzsäule | Echo III, Frost I, Gift II | Aura: Türme in der Nähe treffen härter und schneller | Echo IV, dann Echo V |
+| Sonnenbrecher | Glut V, Quarz IV, Blitz III | Gewaltige Explosion mit kritischen Treffern | Glut VI, dann Glut VI |
+| Nullpunkt | Echo V, Gift IV, Frost III | Frisst 3 % der Lebenskraft je Treffer, ignoriert Rüstung | Echo VI, dann Echo VI |
 
 ## Gold und Schürfstufe
 
-Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr. Für jede überstandene Welle kommen 8 Gold plus die Wellennummer dazu.
+Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr. Für jede überstandene Welle kommen 8 Gold plus die Wellennummer dazu. Gold brauchst du nur für die Schürfstufe.
 
 Die **Schürfstufe** bestimmt, wie wahrscheinlich bessere Kristalle beim Setzen sind:
 
@@ -162,9 +166,10 @@ Das Spiel speichert vor jeder Welle auf dem Gerät (localStorage). Schließt du 
 
 ## Tipps
 
-- **Wegpunkt 3** liegt in der Mitte. Die Gegner kommen dort zweimal vorbei, Kristalle in seiner Nähe arbeiten doppelt.
+- In der **Mitte des Feldes** kreuzen sich die Wege von 1 nach 2 und von 3 nach 4. Die Gegner kommen dort zweimal vorbei, Kristalle in der Mitte arbeiten doppelt.
 - Baue das Labyrinth so, dass der Weg in Schleifen an deinen stärksten Kristallen vorbeiführt.
-- Lass bei Flugwellen ein paar Kristalle in Reichweite der Wegpunkte stehen, denn genau dort fliegen die Motten durch.
+- Die Motten fliegen genau die geraden Linien zwischen den Wegpunkten. Lass dort ein paar Kristalle in Reichweite stehen.
+- Behalte für Fusionstürme passende höhere Kristalle, statt sie zu verschmelzen, dann kannst du sie später ausbauen.
 - Gift ist das Mittel gegen Zähe, Quarz gegen Panzerkäfer, Glut gegen Milbenschwärme.
 - Echo und Resonanzsäule wirken am besten direkt neben deinen stärksten Türmen.
 - Früh in die Schürfstufe zu investieren lohnt sich, weil höhere Stufen auch die Fusionsrezepte erreichbar machen.
