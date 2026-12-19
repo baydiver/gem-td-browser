@@ -138,6 +138,8 @@ Ab Welle 16 tragen alle Gegner nach und nach etwas mehr Rüstung. In Welle 40 ko
 
 Oben stehen Welle, Leben, Gold und Schürfstufe, rechts daneben das **Menü** (Spielregeln, Installieren, Vollbild, Vibration, Neues Spiel). Unter dem Spielfeld zeigt die Aktionsleiste, was gerade zu tun ist, und die passenden Knöpfe: **Behalten**, **Verschmelzen**, **Fusion**, **Welle starten**, **Tempo** und **Pause**.
 
+**Zoomen:** Mit zwei Fingern auseinanderziehen vergrößert das Spielfeld (bis dreifach), zusammenziehen verkleinert es. Im vergrößerten Feld verschiebst du die Ansicht mit einem Finger. Die Knöpfe **+** und **−** unten rechts am Feld zoomen ebenfalls, bei einem ausgewählten Kristall auf diesen zu. Am Computer geht es mit dem Mausrad.
+
 Die vier Knöpfe ganz unten öffnen Details von unten herein:
 
 - **Kristall:** Werte, Wirkung und Bilanz des ausgewählten Kristalls
@@ -163,6 +165,8 @@ Ein ausgewählter Kristall zeigt auf dem Feld seine Reichweite.
 ## Spielstand
 
 Das Spiel speichert vor jeder Welle auf dem Gerät (localStorage). Schließt du die App während einer Welle, beginnt diese Welle beim nächsten Start von vorn. Wechselst du nur kurz in eine andere App, pausiert das Spiel. Während einer Welle bleibt der Bildschirm an. Dein bestes Ergebnis merkt sich das Spiel ebenfalls. **Menü → Neues Spiel** startet von vorn.
+
+In der Claude-Vorschau (Artifact) speichert das Spiel zusätzlich in deinem Claude-Konto, privat und nur für dich. Kann der Browser gar nicht speichern, weist die Spielanleitung darauf hin.
 
 ## Tipps
 
