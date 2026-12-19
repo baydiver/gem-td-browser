@@ -1,23 +1,41 @@
 # Kristallwacht
 
-Ein Labyrinth-Tower-Defense für eine Person, das komplett im Browser läuft. Jede Runde setzt du fünf zufällige Kristalle, behältst einen davon und baust aus dem Rest ein Felsenlabyrinth, durch das die Gegner zum Tor laufen müssen. Halte 40 Wellen durch.
+Ein Labyrinth-Tower-Defense für eine Person, gebaut fürs Smartphone im Hochformat und als App installierbar. Jede Runde setzt du fünf zufällige Kristalle, behältst einen davon und baust aus dem Rest ein Felsenlabyrinth, durch das die Gegner zum Tor laufen müssen. Halte 40 Wellen durch.
 
-## Starten
+## Auf dem Smartphone installieren
 
-Das ganze Spiel steckt in einer einzigen Datei, `index.html`. Es gibt zwei Möglichkeiten:
+Das Spiel ist eine Web-App (PWA). Einmal installiert, startet es wie eine normale App vom Startbildschirm, im Vollbild und auch ohne Internet.
 
-- **Lokal:** `index.html` herunterladen und im Browser öffnen. Ohne Internetverbindung fehlen nur die Schriftarten, das Spiel läuft trotzdem.
-- **GitHub Pages:** Ist Pages für dieses Repository aktiviert (Branch `main`, Ordner `/`), läuft das Spiel unter `https://baydiver.github.io/gem-td-browser/`.
+**Voraussetzung: GitHub Pages einschalten** (einmalig):
 
-Am besten spielt es sich am Desktop oder Tablet. Am Handy geht es auch, das Feld ist dort aber klein.
+1. Auf GitHub im Repository **Settings → Pages** öffnen.
+2. Bei **Source** „Deploy from a branch“ wählen, Branch `main`, Ordner `/ (root)`, **Save**.
+3. Mit einem kostenlosen GitHub-Konto muss das Repository dafür öffentlich sein (**Settings → General → Danger Zone → Change visibility**).
+
+Nach ein bis zwei Minuten ist das Spiel unter `https://baydiver.github.io/gem-td-browser/` erreichbar.
+
+**Installieren auf einem Samsung-Smartphone:**
+
+- **Chrome:** Adresse öffnen, oben rechts auf **⋮** tippen, dann **App installieren** oder **Zum Startbildschirm hinzufügen**.
+- **Samsung Internet:** Adresse öffnen, unten auf **≡** tippen, dann **Seite hinzufügen zu → Startbildschirm**. Erscheint in der Adressleiste ein Download-Symbol, kannst du auch darauf tippen.
+- Im Spiel selbst bietet **Menü → Als App installieren** denselben Schritt an, sobald der Browser ihn erlaubt.
+
+Danach liegt **Kristallwacht** mit eigenem Symbol auf dem Startbildschirm. Die App öffnet im Vollbild und im Hochformat. Der Spielstand bleibt auf dem Gerät gespeichert.
+
+**Updates:** Änderst du das Spiel und pushst es, holt sich die App die neue Fassung beim nächsten Start mit Internetverbindung. Damit auch Schriften und Symbole neu geladen werden, in `sw.js` die Konstante `VERSION` hochzählen.
+
+## Ohne Installation spielen
+
+- **Im Browser:** die Pages-Adresse oben einfach aufrufen. Im Menü gibt es einen Knopf für Vollbild.
+- **Lokal:** das Repository herunterladen und `index.html` öffnen. Installieren und offline spielen geht so nicht, das Spiel selbst läuft aber.
 
 ## Ziel
 
-Die Gegner kommen links aus der **Quelle**, laufen der Reihe nach über die Wegpunkte **1 bis 5** und wollen rechts durch das **Tor**. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss kostet fünf. Du startest mit 20 Leben und 10 Gold. Nach Welle 40 hast du gewonnen und kannst endlos weiterspielen.
+Die Gegner kommen oben aus der **Quelle**, laufen der Reihe nach über die Wegpunkte **1 bis 5** und wollen unten durch das **Tor**. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss kostet fünf. Du startest mit 20 Leben und 10 Gold. Nach Welle 40 hast du gewonnen und kannst endlos weiterspielen.
 
 ## Ablauf einer Runde
 
-1. **Kristalle setzen:** Klicke auf fünf freie Felder. An jeder Stelle entsteht ein zufälliger Kristall, Sorte und Stufe entscheidet der Zufall. Am Touchscreen tippst du ein Feld einmal zur Vorschau und ein zweites Mal zum Setzen.
+1. **Kristalle setzen:** Tippe ein freies Feld einmal an, es wird markiert. Ein zweites Tippen auf dasselbe Feld setzt dort einen Kristall, Sorte und Stufe entscheidet der Zufall. Das wiederholst du fünfmal. Mit der Maus reicht ein Klick.
 2. **Einen behalten:** Wähle einen der fünf neuen Kristalle aus und klicke auf **Behalten**. Die anderen vier erstarren zu Fels.
 3. **Welle starten:** Mit **Welle starten** oder der Leertaste laufen die Gegner los. Deine Kristalle greifen automatisch an.
 
@@ -27,7 +45,7 @@ Während einer Welle kannst du nichts setzen und keinen Fels abtragen. Schürfst
 
 Fels und Kristalle blockieren das Feld, sie sind deine Mauern. Die Gegner nehmen immer den kürzesten freien Weg von Wegpunkt zu Wegpunkt. Je länger du diesen Weg machst, desto länger sind sie in Reichweite deiner Kristalle. Die gepunktete Linie zeigt den aktuellen Weg.
 
-- Den Weg ganz versperren geht nicht. Ein Feld, das den Weg abschneiden würde, ist beim Darüberfahren rot markiert.
+- Den Weg ganz versperren geht nicht. Ein Feld, das den Weg abschneiden würde, wird beim ersten Antippen rot markiert.
 - Wegpunkte selbst kannst du nicht bebauen.
 - Fels lässt sich zwischen den Wellen für **10 Gold** abtragen: Fels anklicken, dann **Abtragen**.
 - **Motten** fliegen geradewegs von Wegpunkt zu Wegpunkt, das Labyrinth hält sie nicht auf. Vor einer Flugwelle zeigt eine gestrichelte Linie ihre Route.
@@ -112,7 +130,20 @@ Die **Schürfstufe** bestimmt, wie wahrscheinlich bessere Kristalle beim Setzen 
 
 Ab Welle 16 tragen alle Gegner nach und nach etwas mehr Rüstung. In Welle 40 kommen zwei Kolosse.
 
-## Steuerung
+## Bedienung
+
+Oben stehen Welle, Leben, Gold und Schürfstufe, rechts daneben das **Menü** (Spielregeln, Installieren, Vollbild, Vibration, Neues Spiel). Unter dem Spielfeld zeigt die Aktionsleiste, was gerade zu tun ist, und die passenden Knöpfe: **Behalten**, **Verschmelzen**, **Fusion**, **Welle starten**, **Tempo** und **Pause**.
+
+Die vier Knöpfe ganz unten öffnen Details von unten herein:
+
+- **Kristall:** Werte, Wirkung und Bilanz des ausgewählten Kristalls
+- **Rezepte:** das Rezeptbuch, ein Punkt zeigt, dass eine Fusion bereit ist
+- **Schürfen:** Wahrscheinlichkeiten und Ausbau der Schürfstufe, ein Punkt zeigt, dass genug Gold da ist
+- **Welle:** die nächste Welle
+
+Ein Tipp auf das Spielfeld oder auf **Schließen** klappt die Details wieder ein. Auf einem großen Bildschirm stehen sie dauerhaft rechts neben dem Feld.
+
+Mit Tastatur:
 
 | Taste | Aktion |
 |---|---|
@@ -123,11 +154,11 @@ Ab Welle 16 tragen alle Gegner nach und nach etwas mehr Rüstung. In Welle 40 ko
 | P | Pause |
 | Esc | Auswahl aufheben |
 
-Ein Klick auf einen Kristall zeigt in der Seitenleiste seine Werte, seine Bilanz (besiegte Gegner, verursachter Schaden) und auf dem Feld seine Reichweite.
+Ein ausgewählter Kristall zeigt auf dem Feld seine Reichweite.
 
 ## Spielstand
 
-Das Spiel speichert vor jeder Welle im Browser (localStorage). Lädst du die Seite während einer Welle neu, beginnt diese Welle von vorn. Dein bestes Ergebnis merkt sich das Spiel ebenfalls. **Neu** startet ein frisches Spiel.
+Das Spiel speichert vor jeder Welle auf dem Gerät (localStorage). Schließt du die App während einer Welle, beginnt diese Welle beim nächsten Start von vorn. Wechselst du nur kurz in eine andere App, pausiert das Spiel. Während einer Welle bleibt der Bildschirm an. Dein bestes Ergebnis merkt sich das Spiel ebenfalls. **Menü → Neues Spiel** startet von vorn.
 
 ## Tipps
 
@@ -137,3 +168,13 @@ Das Spiel speichert vor jeder Welle im Browser (localStorage). Lädst du die Sei
 - Gift ist das Mittel gegen Zähe, Quarz gegen Panzerkäfer, Glut gegen Milbenschwärme.
 - Echo und Resonanzsäule wirken am besten direkt neben deinen stärksten Türmen.
 - Früh in die Schürfstufe zu investieren lohnt sich, weil höhere Stufen auch die Fusionsrezepte erreichbar machen.
+
+## Dateien
+
+| Datei | Zweck |
+|---|---|
+| `index.html` | Das komplette Spiel |
+| `manifest.webmanifest` | App-Beschreibung für die Installation (Name, Symbol, Vollbild, Hochformat) |
+| `sw.js` | Service Worker, hält das Spiel offline spielbar |
+| `icons/` | App-Symbole |
+| `fonts/` | Schriften Alegreya SC und Alegreya Sans, SIL Open Font License (Lizenztexte im Ordner) |
