@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kristallwacht</title>
-<meta name="claude:search" content="Kristallwacht ist ein Tower-Defense-Spiel für eine Person, gebaut für das Smartphone im Hochformat und als App installierbar. Jede Runde setzt man fünf zufällige Kristalle, behält einen davon und baut aus den übrigen ein Felsenlabyrinth, durch das Gegnerwellen über vier Wegpunkte zum Tor laufen. Gleiche Kristalle verschmelzen zu höheren Stufen, drei passende ergeben Fusionstürme. Sandsteinfarbenes Spielfeld mit leuchtenden Kristallen; ein Labyrinth-TD in der Art klassischer Gem-Tower-Defense-Mods.">
+<meta name="claude:search" content="Kristallwacht ist ein Tower-Defense-Spiel mit Edelsteinen für eine Person, gebaut für das Smartphone im Hochformat und als App installierbar. Jede Runde setzt man fünf zufällige Edelsteine wie Mondstein, Peridot oder Onyx, behält einen und baut aus dem Rest ein Felsenlabyrinth zwischen Quelle und Tor. Fusionen aus drei bis fünf Steinen, Kampagne mit 50 Wellen und Schadenstest oder Endlos-Modus mit 99 Leben. Ein Labyrinth-TD in der Art klassischer Gem-Tower-Defense-Mods.">
 <meta name="theme-color" content="#ede1cb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -38,6 +38,7 @@
 --t3:light-dark(#8c5f37,#c09060);
 --t4:light-dark(#4b2c18,#f0c891);
 --t5:light-dark(#c93c1f,#ff8a6b);
+--t6:light-dark(#7a1f8f,#e2a6ff);
 --good:light-dark(#2d6e45,#86d6a2);
 --ok:light-dark(#23874a,#4fcf80);
 --okink:light-dark(#ffffff,#0d2615);
@@ -60,9 +61,6 @@ h1{display:none;font:800 34px/1.05 "Alegreya SC",Georgia,serif;margin:0 10px 0 0
 .stat.low b{color:var(--bad)}
 #stage{grid-area:stage;position:relative;display:grid;place-items:center;min-height:0;overflow:hidden}
 #board{position:relative}
-#zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
-#zoom button{width:44px;padding:0;font-size:24px;line-height:1;background:var(--panel);opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.22)}
-#zoom button:disabled{opacity:.4}
 canvas#cv{display:block;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 10px 28px rgba(50,25,5,.2);touch-action:none}
 #toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .2s;width:max-content;max-width:90%;text-align:center}
 #toast.on{opacity:.94}
@@ -126,6 +124,7 @@ dd{margin:0;font-weight:500}
 .odds i:nth-child(3){background:var(--t3);color:#fff}
 .odds i:nth-child(4){background:var(--t4);color:var(--bg)}
 .odds i:nth-child(5){background:var(--t5);color:#fff}
+.odds i:nth-child(6){background:var(--t6);color:#fff}
 .rgrp{font:800 18px/1.2 "Alegreya SC",Georgia,serif;margin:14px 0 4px}
 .rec{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .rec canvas{width:44px;height:44px}
@@ -139,6 +138,10 @@ dd{margin:0;font-weight:500}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.3)}
 .chip.own{border-color:var(--ink);font-weight:700}
 .chip.own::after{content:"✓";color:var(--good)}
+.best{margin:6px 0 0;padding-left:26px}
+.best li{margin:3px 0}
+.best span{color:var(--mute);font-size:15px}
+.best li.me b{color:var(--ok)}
 .wv{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:4px}
 .ov{position:fixed;inset:0;background:rgba(20,12,6,.55);display:none;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));z-index:10}
 .ov.on{display:grid}
@@ -179,21 +182,21 @@ dd{margin:0;font-weight:500}
   </div>
   <button id="bMenu" data-act="menu" aria-label="Menü öffnen">Menü</button>
  </header>
- <div id="stage"><div id="board"><canvas id="cv" aria-label="Spielfeld"></canvas><div id="zoom"><button id="zIn" data-act="zin" aria-label="Hineinzoomen">+</button><button id="zOut" data-act="zout" aria-label="Herauszoomen" disabled>−</button></div></div><div id="toast" role="status"></div></div>
+ <div id="stage"><div id="board"><canvas id="cv" aria-label="Spielfeld"></canvas></div><div id="toast" role="status"></div></div>
  <div id="dock">
   <div id="dA"><button id="dTxt" data-act="tab" data-v="sel"></button><div id="dSlots"></div></div>
   <div id="dB"></div>
  </div>
  <nav id="tabs">
-  <button class="tab" id="tb-sel" data-act="tab" data-v="sel">Kristall</button>
+  <button class="tab" id="tb-sel" data-act="tab" data-v="sel">Edelstein</button>
   <button class="tab" id="tb-rec" data-act="tab" data-v="rec">Rezepte</button>
   <button class="tab" id="tb-mine" data-act="tab" data-v="mine">Schürfen</button>
   <button class="tab" id="tb-wave" data-act="tab" data-v="wave">Welle</button>
  </nav>
  <div id="scrim" data-act="sclose"></div>
  <aside id="panel" aria-label="Details">
-  <section id="sec-sel"><div class="shead"><h2>Kristall</h2><button class="sclose" data-act="sclose">Schließen</button></div><div id="selBody"></div></section>
-  <section id="sec-rec"><div class="shead"><h2>Rezeptbuch</h2><button class="sclose" data-act="sclose">Schließen</button></div><p class="muted">Drei passende Kristalle auf dem Feld ergeben einen Fusionsturm. Wähle einen davon aus, um die Fusion auszulösen.</p><div id="recipes"></div></section>
+  <section id="sec-sel"><div class="shead"><h2>Edelstein</h2><button class="sclose" data-act="sclose">Schließen</button></div><div id="selBody"></div></section>
+  <section id="sec-rec"><div class="shead"><h2>Rezeptbuch</h2><button class="sclose" data-act="sclose">Schließen</button></div><p class="muted">Drei, vier oder fünf passende Edelsteine auf dem Feld ergeben einen Fusionsturm. Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept. Wähle einen davon aus, um die Fusion auszulösen.</p><div id="recipes"></div></section>
   <section id="sec-mine"><div class="shead"><h2 id="mineTitle">Schürfstufe</h2><button class="sclose" data-act="sclose">Schließen</button></div><div id="mineBody"></div></section>
   <section id="sec-wave"><div class="shead"><h2 id="waveTitle">Nächste Welle</h2><button class="sclose" data-act="sclose">Schließen</button></div><div id="waveBody"></div></section>
  </aside>
@@ -202,19 +205,20 @@ dd{margin:0;font-weight:500}
 <div class="ov" id="ovHelp">
  <div class="dlg" role="dialog" aria-labelledby="hTitle">
   <h2 id="hTitle">Kristallwacht</h2>
-  <p>Halte 50 Wellen lang das Tor. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf.</p>
+  <p>Zwei Spielarten: In der <b>Kampagne</b> hältst du 50 Wellen mit 20 Leben, danach misst ein Schadenstest dein Labyrinth. Im <b>Endlos</b>-Modus hast du 99 Leben, und die Wellen hören nicht auf. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf.</p>
+  <div class="acts" id="hActs"></div>
+  <p class="keys" id="hBest"></p>
+  <h3 class="rgrp">So geht’s</h3>
   <ol>
-   <li>Jede Runde setzt du <b>5 Kristalle</b> auf freie Felder. Sorte und Stufe bestimmt der Zufall. Tippe ein Feld einmal an für die Vorschau, ein zweites Mal zum Setzen.</li>
+   <li>Jede Runde setzt du <b>5 Edelsteine</b> auf freie Felder. Sorte und Stufe bestimmt der Zufall. Tippe ein Feld einmal an für die Vorschau, ein zweites Mal zum Setzen.</li>
    <li>Einen davon <b>behältst</b> du, die anderen vier erstarren zu <b>Fels</b>.</li>
-   <li>Fels und Kristalle versperren den Weg. Die Gegner laufen von der Quelle oben über die Wegpunkte 1 bis 4 zum Tor unten. Solange nichts im Weg steht, gehen sie geradeaus, sonst nehmen sie den kürzesten Umweg. Beim ersten Antippen zeigt eine gestrichelte Linie, wie der Weg danach verläuft. Ganz zumauern lässt sich der Weg nicht.</li>
-   <li>Zwei gleiche Kristalle derselben Runde <b>verschmelzen</b> zu einer Stufe höher, vier gleiche sogar zu zwei Stufen höher. Auch zwei gleiche Kristalle, die schon auf dem Feld stehen, kannst du jederzeit verschmelzen.</li>
-   <li>Drei bestimmte Kristalle ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Fusionstürme baust du zweimal aus, indem du ihnen einen passenden höheren Kristall gibst. Zwei bestimmte Fusionstürme und ein Kristall ergeben ein <b>Meisterstück</b>. Eine Zahl an den neuen Kristallen zeigt, in wie vielen Rezepten sie stecken. Grün heißt: Fusion jetzt möglich, grau: diese Fusionen hast du schon gebaut. Ein ↑ zeigt einen gleichen Kristall, mit dem er zur nächsten Stufe verschmelzen kann, ausgefüllt in derselben Runde, umrandet auf dem Feld. Die Details jedes Kristalls listen seine Rezepte auf.</li>
-   <li>Gold gibt es für jeden besiegten Gegner und jede überstandene Welle. Damit erhöhst du die <b>Schürfstufe</b> für bessere Kristalle. Fels kannst du zwischen den Wellen kostenlos entfernen.</li>
+   <li>Fels und Edelsteine versperren den Weg. Die Gegner laufen von der Quelle über die Wegpunkte 1 bis 4 zum Tor. Solange nichts im Weg steht, gehen sie geradeaus, sonst nehmen sie den kürzesten Umweg. Beim ersten Antippen zeigt eine gestrichelte Linie, wie der Weg danach verläuft. Ganz zumauern lässt sich der Weg nicht.</li>
+   <li>Zwei gleiche Edelsteine derselben Runde <b>verschmelzen</b> zu einer Stufe höher, vier gleiche sogar zu zwei Stufen höher. Auch zwei gleiche Edelsteine, die schon auf dem Feld stehen, kannst du jederzeit verschmelzen.</li>
+   <li>Drei, vier oder fünf bestimmte Edelsteine ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept. Fusionstürme baust du zweimal mit einem passenden höheren Edelstein aus und danach zweimal mit Gold. Zwei bestimmte Fusionstürme ergeben ein <b>Meisterstück</b>. Eine Zahl an den neuen Edelsteinen zeigt, in wie vielen Rezepten sie stecken. Grün heißt: Fusion jetzt möglich, grau: diese Fusionen hast du schon gebaut. Ein ↑ zeigt einen gleichen Edelstein, mit dem er zur nächsten Stufe verschmelzen kann, ausgefüllt in derselben Runde, umrandet auf dem Feld. Die Details jedes Edelsteins listen seine Rezepte auf.</li>
+   <li>Gold gibt es für jeden besiegten Gegner und jede überstandene Welle. Damit erhöhst du die <b>Schürfstufe</b> für bessere Edelsteine, bis Stufe VI. Ab Welle 20 kannst du Edelsteine für Gold <b>veredeln</b>, also eine Stufe anheben. Fels kannst du zwischen den Wellen kostenlos entfernen. Edelsteine lassen sich gegen Gold <b>versetzen</b>: 200 Gold, danach jedes Mal doppelt so viel.</li>
   </ol>
   <p class="keys">Zoomen: mit zwei Fingern auseinanderziehen oder die Knöpfe + und − nutzen. Mit einem Finger verschiebst du das vergrößerte Feld. Der Spielstand wird vor jeder Welle gespeichert, und wechselst du die App, pausiert das Spiel.</p>
   <p class="keys" id="hStore"></p>
-  <p class="keys" id="hBest"></p>
-  <div class="acts" id="hActs"></div>
  </div>
 </div>
 <div class="ov" id="ovEnd">
@@ -239,69 +243,53 @@ const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),stage=$('stage');
 
 /* ===== Spieldaten ===== */
-const COLS=19,ROWS=27,N=COLS*ROWS,STEP=1/60,MAXW=50,KEY='kristallwacht-save-3',BEST='kristallwacht-best-1',PREF='kristallwacht-prefs-1';
-const WP=[[9,0],[2,6],[16,18],[16,6],[2,18],[9,26]],LAST=WP.length-1;
+const COLS=25,ROWS=37,N=COLS*ROWS,STEP=1/60,MAXW=50,KEY='kristallwacht-save-4',BEST='kristallwacht-best-1',PREF='kristallwacht-prefs-1';
+const WP=[[12,6],[6,12],[18,24],[18,12],[6,24],[12,30]],LAST=WP.length-1;
 const WPSET=new Set(WP.map(([x,y])=>y*COLS+x));
 const ROMAN=['I','II','III','IV','V','VI'];
 const TIER=['Roh','Matt','Klar','Funkelnd','Strahlend','Ewig'];
 const TM=[1,2.3,5,11,24,52];
 const TYPES={
- glut:{n:'Glut',c:'#e4502c',hi:'#ffb68c',lo:'#7c2410',dmg:10,cd:1.2,rng:3},
- frost:{n:'Frost',c:'#4fb6e6',hi:'#d6f4ff',lo:'#1b5b82',dmg:7,cd:1,rng:3},
- gift:{n:'Gift',c:'#69b83a',hi:'#d4f6a8',lo:'#2c5a16',dmg:4,cd:1,rng:3.2},
- blitz:{n:'Blitz',c:'#efbb1c',hi:'#fff2a8',lo:'#875f00',dmg:9,cd:1.1,rng:3},
- quarz:{n:'Quarz',c:'#e6eaee',hi:'#ffffff',lo:'#7f8994',dmg:14,cd:1.4,rng:3.6},
- echo:{n:'Echo',c:'#995bef',hi:'#e3ceff',lo:'#47227f',dmg:6,cd:.8,rng:2.8},
- schatten:{n:'Schatten',c:'#4b3f5c',hi:'#b9a6d6',lo:'#17121e',dmg:8,cd:1,rng:3.2},
- wind:{n:'Wind',c:'#22b0a0',hi:'#c4f7ef',lo:'#0c5850',dmg:5,cd:.5,rng:3.2},
- dorn:{n:'Dorn',c:'#ee5f78',hi:'#ffc7d0',lo:'#7a1d30',dmg:8,cd:1.1,rng:3.3}
+ frost:{n:'Mondstein',c:'#8cc8ec',hi:'#eaf7ff',lo:'#2a6c96',dmg:8,cd:1,rng:3},
+ gift:{n:'Peridot',c:'#86b82a',hi:'#e2f7a4',lo:'#3d5a0e',dmg:5,cd:1,rng:3.2},
+ blitz:{n:'Citrin',c:'#f0b429',hi:'#fff1b0',lo:'#8a5a00',dmg:9,cd:1.1,rng:3},
+ quarz:{n:'Zirkon',c:'#e6eaee',hi:'#ffffff',lo:'#7f8994',dmg:14,cd:1.4,rng:3.6},
+ echo:{n:'Tansanit',c:'#6d5bd8',hi:'#d9d1ff',lo:'#2f2478',dmg:6,cd:.8,rng:2.8},
+ schatten:{n:'Onyx',c:'#3b3640',hi:'#b4adc0',lo:'#141216',dmg:9,cd:1,rng:3.2},
+ wind:{n:'Türkis',c:'#22b0a0',hi:'#c4f7ef',lo:'#0c5850',dmg:5,cd:.5,rng:3.2}
 };
 const TKEYS=Object.keys(TYPES);
 const SPECIALS={
- magma:{n:'Magmaherz',c:'#ff6a2b',c2:'#ffd56e',p:7,fx:'Große Explosion, setzt Gegner in Brand',parts:[['glut',3],['gift',1],['quarz',2]],
-  s:{dmg:110,cd:1.3,rng:3.4,splash:1.6,sp:1,burn:[25,3]}},
- gletscher:{n:'Gletscherdorn',c:'#6cc6f2',c2:'#ffffff',p:6,fx:'Starke Verlangsamung und Frost-Aura',parts:[['frost',3],['quarz',1],['echo',1]],
-  s:{dmg:80,cd:1,rng:3.6,slow:[.45,2.5],aSlow:.2}},
- sturm:{n:'Sturmkrone',c:'#ffd23a',c2:'#6070ff',p:5,fx:'Kettenblitz auf bis zu 6 Ziele, betäubt manchmal',parts:[['blitz',3],['glut',1],['frost',2]],
-  s:{dmg:70,cd:.85,rng:3.4,mode:'chain',chain:5,fall:.88,stun:[.12,.5]}},
- faeulnis:{n:'Fäulnisblüte',c:'#86cf45',c2:'#b07cf5',p:6,fx:'Giftwelle trifft alle Gegner im Umkreis',parts:[['gift',3],['echo',2],['blitz',1]],
-  s:{dmg:35,cd:1,rng:3,mode:'pulse',poison:[20,4]}},
- prisma:{n:'Prismenauge',c:'#ff73d2',c2:'#ffffff',p:3,fx:'Strahl, der auf demselben Ziel bis ×4 stärker wird',parts:[['quarz',3],['blitz',2],['echo',2]],
-  s:{dmg:110,cd:0,rng:3.8,mode:'beam',ramp:.5,rampMax:4}},
- resonanz:{n:'Resonanzsäule',c:'#b88aff',c2:'#ffe8a8',p:8,fx:'Aura: Türme in der Nähe treffen härter und schneller',parts:[['echo',3],['frost',1],['gift',2]],
-  s:{dmg:40,cd:.7,rng:3,mark:[.2,3],aSpd:.15,aDmg:.25,aR:2.6}},
- sonne:{n:'Sonnenbrecher',c:'#ffab00',c2:'#fff6c4',p:12,adv:1,fx:'Gewaltige Explosion mit kritischen Treffern',parts:[['glut',5],['quarz',4],['blitz',3]],
-  s:{dmg:1500,cd:2.2,rng:4.4,splash:2,sp:1,crit:[.2,3]}},
- nullp:{n:'Nullpunkt',c:'#4a2c70',c2:'#d2b0ff',p:4,adv:1,fx:'Frisst 3 % der Lebenskraft je Treffer, ignoriert Rüstung',parts:[['echo',5],['gift',4],['frost',3]],
-  s:{dmg:160,cd:.55,rng:4,pct:.03,slow:[.3,1.5],pierce:1}},
- nacht:{n:'Nachtschleier',c:'#5b4a78',c2:'#d9c8ff',p:6,fx:'Schwächungsfeld: Gegner im Umkreis verlieren Rüstung',parts:[['schatten',3],['echo',1],['gift',2]],
-  s:{dmg:60,cd:.9,rng:3.4,shred:[.1,.35],aShred:.25}},
- wirbel:{n:'Wirbelsturm',c:'#2fc4b2',c2:'#ffffff',p:5,fx:'Sehr schnelle Angriffe, wirft Gegner oft zurück',parts:[['wind',3],['frost',1],['dorn',2]],
-  s:{dmg:45,cd:.35,rng:3.4,push:[.22,.9],slow:[.25,1.5],air:2}},
- dornen:{n:'Dornenkranz',c:'#f0627a',c2:'#d4f6a8',p:9,fx:'Giftige Dornen auf bis zu 6 Ziele',parts:[['dorn',3],['gift',1],['wind',2]],
-  s:{dmg:55,cd:1,rng:3.6,multi:6,poison:[25,4]}},
- obsid:{n:'Obsidianklinge',c:'#3a3046',c2:'#ff8a5c',p:4,fx:'Wuchtige kritische Treffer, bricht Rüstung',parts:[['schatten',3],['quarz',2],['glut',1]],
-  s:{dmg:260,cd:1.6,rng:3.8,crit:[.3,3.5],shred:[.08,.3]}},
- stern:{n:'Sternsplitter',c:'#ff9ab0',c2:'#fffbe0',p:8,fx:'Splitter auf 4 Ziele mit kritischen Treffern',parts:[['dorn',3],['quarz',1],['blitz',2]],
-  s:{dmg:70,cd:.9,rng:3.6,multi:4,crit:[.2,3]}},
- auge:{n:'Sturmauge',c:'#3fd3c2',c2:'#e3ceff',p:7,fx:'Holt Flieger vom Himmel, Tempo-Aura für Nachbarn',parts:[['wind',3],['echo',2],['quarz',1]],
-  s:{dmg:50,cd:.45,rng:3.6,air:3,aSpd:.3,aR:2.2}},
- finster:{n:'Mondfinsternis',c:'#2f2547',c2:'#ff6fd0',p:10,adv:1,fx:'Schattenwelle trifft alle im Umkreis und bricht Rüstung',parts:[['schatten',5],['dorn',4],['gift',3]],
-  s:{dmg:400,cd:1.2,rng:3.6,mode:'pulse',shred:[.15,.4]}},
- orkan:{n:'Orkanherz',c:'#18a999',c2:'#fff2a8',p:9,adv:1,fx:'Kettenblitz auf 7 Ziele, wirft Gegner zurück',parts:[['wind',5],['blitz',4],['glut',3]],
-  s:{dmg:900,cd:1,rng:4,mode:'chain',chain:6,fall:.9,push:[.3,1.2]}},
- kherz:{n:'Kristallherz',c:'#ff7a3c',c2:'#bdf0ff',p:12,m:1,fx:'Feuer und Eis: Explosion, Brand und starke Verlangsamung',parts:[['@magma'],['@gletscher'],['quarz',4]],
-  s:{dmg:2000,cd:1.6,rng:4.4,splash:1.8,sp:1,slow:[.5,3],crit:[.25,3],burn:[150,3]}},
- gewitter:{n:'Gewitterfront',c:'#ffe14d',c2:'#2fc4b2',p:10,m:1,fx:'Kettenblitz auf 9 Ziele, betäubt und wirft zurück',parts:[['@sturm'],['@wirbel'],['blitz',5]],
-  s:{dmg:1100,cd:.8,rng:4.4,mode:'chain',chain:8,fall:.92,stun:[.2,.6],push:[.2,1]}},
- sprisma:{n:'Schattenprisma',c:'#c86cff',c2:'#2f2547',p:6,m:1,fx:'Strahl bis ×6 auf einem Ziel, löscht dessen Rüstung',parts:[['@prisma'],['@nacht'],['echo',5]],
-  s:{dmg:700,cd:0,rng:4.6,mode:'beam',ramp:.8,rampMax:6,shred:[.4,.4]}}
+ giftfunke:{n:'Giftfunke',c:'#b6d84a',c2:'#fff1b0',p:5,fx:'Kettenblitz, der vergiftet',parts:[['gift',1],['wind',1],['blitz',2]],
+  s:{dmg:34,cd:.9,rng:3.4,mode:'chain',chain:3,fall:.85,poison:[10,4]}},
+ eisfacette:{n:'Eisfacette',c:'#bfe3f7',c2:'#ffffff',p:6,fx:'Kritisch, verlangsamt und markiert',parts:[['quarz',1],['echo',1],['frost',2]],
+  s:{dmg:50,cd:1.1,rng:3.6,crit:[.25,3],slow:[.35,2],mark:[.15,3]}},
+ schattengift:{n:'Schattengift',c:'#5e6b3a',c2:'#b4adc0',p:7,fx:'Giftwelle auf alle im Umkreis, bricht Rüstung',parts:[['schatten',1],['blitz',1],['gift',2]],
+  s:{dmg:18,cd:1,rng:3.1,mode:'pulse',poison:[14,4],shred:[.05,.2]}},
+ mondklinge:{n:'Mondklinge',c:'#4a5470',c2:'#eaf7ff',p:4,fx:'Kritisch, bricht Rüstung, bremst',parts:[['frost',1],['schatten',2],['quarz',2]],
+  s:{dmg:80,cd:1.4,rng:3.7,crit:[.25,3],shred:[.06,.25],slow:[.25,1.5]}},
+ hagel:{n:'Hagelsturm',c:'#9fdcf2',c2:'#fff1b0',p:12,fx:'Große Explosion, verlangsamt, stark gegen Flieger',parts:[['wind',2],['frost',3],['blitz',3],['quarz',3]],
+  s:{dmg:220,cd:1,rng:4,splash:1.6,sp:1,slow:[.3,2],air:2}},
+ nachtranke:{n:'Nachtranke',c:'#4f6b2e',c2:'#d9d1ff',p:9,fx:'Giftige Geschosse auf 5 Ziele, bricht Rüstung',parts:[['echo',2],['gift',3],['schatten',3],['wind',3]],
+  s:{dmg:140,cd:1,rng:3.8,multi:5,poison:[50,4],shred:[.08,.3]}},
+ sternprisma:{n:'Sternenprisma',c:'#c8b8ff',c2:'#fff6c4',p:3,fx:'Strahl bis ×5, löscht Rüstung, Frost-Aura',parts:[['echo',3],['frost',4],['quarz',4],['blitz',5],['schatten',5]],
+  s:{dmg:700,cd:0,rng:4.6,mode:'beam',ramp:.6,rampMax:5,shred:[.3,.3],aSlow:.2}},
+ seelenfrost:{n:'Seelenfrost',c:'#7fd0e8',c2:'#6d5bd8',p:8,fx:'Welle auf alle im Umkreis: frisst 3 % Lebenskraft, vergiftet, bremst',parts:[['gift',4],['wind',4],['schatten',4],['frost',5],['echo',5]],
+  s:{dmg:900,cd:1,rng:4.2,mode:'pulse',pct:.03,slow:[.35,2],poison:[150,4]}},
+ himmelszorn:{n:'Himmelszorn',c:'#ffe14d',c2:'#22b0a0',p:10,fx:'Kettenblitz auf 9 Ziele, kritisch, betäubt, wirft zurück',parts:[['blitz',4],['echo',4],['gift',5],['quarz',5],['wind',5]],
+  s:{dmg:1800,cd:.9,rng:4.6,mode:'chain',chain:8,fall:.92,crit:[.2,3],push:[.15,1],stun:[.12,.5]}},
+ juwelenherz:{n:'Juwelenherz',c:'#ff8fb0',c2:'#bfe3f7',p:12,m:1,fx:'Kettenblitz auf 6 Ziele, kritisch, vergiftet, bremst',parts:[['@giftfunke'],['@eisfacette']],
+  s:{dmg:110,cd:.8,rng:4,mode:'chain',chain:5,fall:.88,crit:[.2,3],slow:[.3,2],poison:[20,4]}},
+ skrone:{n:'Schattenkrone',c:'#8a6bd8',c2:'#3b3640',p:6,m:1,fx:'Drei Ziele, kritisch, giftig, bricht Rüstung',parts:[['@schattengift'],['@mondklinge']],
+  s:{dmg:160,cd:1,rng:4,multi:3,crit:[.25,3],poison:[30,4],shred:[.08,.3]}},
+ gkrone:{n:'Gewitterkrone',c:'#ffd23a',c2:'#4f6b2e',p:10,m:1,fx:'Explosive Geschosse auf 3 Ziele, giftig, bremst',parts:[['@hagel'],['@nachtranke']],
+  s:{dmg:520,cd:.9,rng:4.4,multi:3,splash:1.4,sp:.8,poison:[90,4],shred:[.08,.3],slow:[.3,2]}}
 };
 const isSp=p=>p[0][0]==='@',partKey=p=>isSp(p)?p[0]:p[0]+p[1];
 const partMatch=(p,o)=>isSp(p)?o.sp===p[0].slice(1):(!o.sp&&o.type===p[0]&&o.tier===p[1]);
 const partName=p=>isSp(p)?SPECIALS[p[0].slice(1)].n:TYPES[p[0]].n+' '+ROMAN[p[1]-1];
 const partCol=p=>isSp(p)?SPECIALS[p[0].slice(1)].c:TYPES[p[0]].c;
-const GROUPS=['','Fusionen','Starke Fusionen','Meisterstücke'],grpOf=r=>r.m?3:r.adv?2:1;
+const GROUPS=['','Fusionen aus 3 Edelsteinen','Fusionen aus 4 Edelsteinen','Fusionen aus 5 Edelsteinen','Meisterstücke'],grpOf=r=>r.m?4:r.parts.length-2;
 const RECIPES=Object.entries(SPECIALS).map(([id,v])=>({id,...v}));
 const KINDS={
  lauf:{n:'Läufer',d:'Gewöhnliche Krabbler.',hp:1,spd:1,cnt:12,gap:.8,gold:1,r:.26,col:'#5a3360',sh:'bug'},
@@ -309,10 +297,11 @@ const KINDS={
  panzer:{n:'Panzerkäfer',d:'Langsam und gepanzert. Quarz schlägt durch.',hp:1.6,spd:.7,cnt:10,gap:1.1,gold:1.3,r:.32,col:'#33444f',sh:'shell',armor:.35},
  schwarm:{n:'Milben',d:'Ein ganzer Schwarm. Flächenschaden hilft.',hp:.32,spd:1.15,cnt:28,gap:.32,gold:.5,r:.16,col:'#6e4a2c',sh:'mite'},
  flug:{n:'Motten',d:'Fliegen geradewegs von Wegpunkt zu Wegpunkt, das Labyrinth hilft nicht.',hp:.6,spd:1,cnt:10,gap:.9,gold:1.2,r:.26,col:'#463870',sh:'moth',fly:1},
- heil:{n:'Zähe',d:'Heilen sich ständig, außer sie sind vergiftet.',hp:1.1,spd:.9,cnt:12,gap:.8,gold:1.1,r:.28,col:'#2d5a4b',sh:'blob',regen:.035},
+ heil:{n:'Zähe',d:'Heilen sich ständig, außer sie sind vergiftet.',hp:1,spd:.9,cnt:12,gap:.8,gold:1.1,r:.28,col:'#2d5a4b',sh:'blob',regen:.025},
  teil:{n:'Spalter',d:'Zerfällt beim Tod in drei schnelle Brutlinge.',hp:1.3,spd:.85,cnt:10,gap:1,gold:1.2,r:.3,col:'#7a4a2a',sh:'egg',split:3},
  brut:{n:'Brutling',d:'Schneller Nachwuchs eines Spalters.',hp:.2,spd:1.35,cnt:0,gap:.3,gold:.4,r:.15,col:'#a8653c',sh:'mite'},
- boss:{n:'Koloss',d:'Bosswelle. Kommt er durch, kostet das 5 Leben.',hp:15,spd:.55,cnt:1,gap:1.5,gold:20,r:.48,col:'#2c1c26',sh:'golem',armor:.2,lives:5}
+ probe:{n:'Prüfkoloss',d:'Unverwundbar. Läuft einmal durchs ganze Labyrinth, gezählt wird jeder Schaden.',hp:1,spd:.8,cnt:1,gap:1,gold:0,r:.5,col:'#5d4a86',sh:'golem',probe:1,lives:0},
+ boss:{n:'Koloss',d:'Bosswelle. Kommt er durch, kostet das 5 Leben.',hp:12,spd:.55,cnt:1,gap:1.5,gold:20,r:.48,col:'#2c1c26',sh:'golem',armor:.2,lives:5}
 };
 const PLAN=('lauf flink lauf schwarm flug panzer heil flink schwarm boss '+
  'lauf panzer flink flug heil schwarm panzer flug flink boss '+
@@ -320,8 +309,8 @@ const PLAN=('lauf flink lauf schwarm flug panzer heil flink schwarm boss '+
  'flink schwarm flug heil panzer flink flug schwarm heil boss '+
  'teil flink panzer flug teil schwarm heil flug teil boss').split(' ');
 const ENDLESS=['lauf','flink','panzer','schwarm','flug','heil','teil'];
-const ODDS=[[100,0,0,0],[75,25,0,0],[55,35,10,0],[40,40,20,0],[30,40,25,5],[20,40,30,10],[15,30,40,15],[10,25,40,25],[5,20,40,30,5],[0,15,35,40,10]];
-const MINECOST=[20,40,70,100,140,180,230,300,400];
+const ODDS=[[100],[80,20],[60,32,8],[45,38,17],[34,38,23,5],[25,37,28,10],[18,32,35,15],[12,28,38,22],[8,22,38,28,4],[6,16,34,36,8],[4,12,28,36,16,4],[3,8,22,35,22,10]];
+const MINECOST=[20,40,70,100,140,180,230,300,400,550,750];
 const SPEEDS=[1,2,4];
 
 /* ===== Zustand ===== */
@@ -331,7 +320,7 @@ let cell=20,dpr=1,bg=null,rockL=null,rocksDirty=true,COL={},RT=0,acc=0,uiT=0,fla
 let prefs={vib:true},installEvt=null,wake=null;
 let view={z:1,ox:0,oy:0},zq=1,bgKey='',rockKey='',gesturing=false,tile=null,wheelT=0,bestMem=0,storeOK=true,userNew=false;
 let CL=null,cloudOK=false,cloudBusy=false,cloudPending=null;
-const ZMAX=3;
+const ZMAX=4;
 const SPR=new Map();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const wide=matchMedia('(min-width: 900px) and (min-height: 560px)');
@@ -348,19 +337,20 @@ const dec=(v,d=1)=>v.toFixed(d).replace('.',',');
 const cx=i=>i%COLS,cy=i=>(i/COLS)|0;
 const byId=id=>S.towers.find(t=>t.id===id);
 
-function newGame(){
- S={v:3,rs:(Math.random()*2147483647)|0,wave:1,lives:20,gold:10,mine:1,phase:'build',g:new Array(N).fill(0),towers:[],placed:[],nid:1,kills:0,leaks:0,endless:false};
+function newGame(mode){
+ mode=mode==='endlos'?'endlos':'kampagne';
+ S={v:4,mode,final:false,moves:0,testDmg:0,rs:(Math.random()*2147483647)|0,wave:1,lives:mode==='endlos'?99:20,gold:10,mine:1,phase:'build',g:new Array(N).fill(0),towers:[],placed:[],nid:1,kills:0,leaks:0,endless:false};
  E=[];P=[];F=[];W=null;sel=null;CHK=null;refreshAll();save();
 }
 function saveObj(){
- return{v:3,t:Date.now(),rs:S.rs,wave:S.wave,lives:S.lives,gold:S.gold,mine:S.mine,phase:S.phase,g:S.g.join(''),placed:S.placed.slice(),nid:S.nid,kills:S.kills,leaks:S.leaks,endless:S.endless,
+ return{v:4,mode:S.mode||'kampagne',final:!!S.final,moves:S.moves||0,testDmg:Math.round(S.testDmg||0),t:Date.now(),rs:S.rs,wave:S.wave,lives:S.lives,gold:S.gold,mine:S.mine,phase:S.phase,g:S.g.join(''),placed:S.placed.slice(),nid:S.nid,kills:S.kills,leaks:S.leaks,endless:S.endless,
   towers:S.towers.map(t=>({id:t.id,i:t.i,type:t.type,tier:t.tier,sp:t.sp,lvl:t.lvl,cur:t.cur,kills:t.kills,dmg:Math.round(t.dmg)}))};
 }
 function snap(){return S.phase==='wave'&&CHK?JSON.parse(CHK):saveObj()}
 function save(){const o=snap();try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){storeOK=false}cloudSave(o)}
 function isFresh(){return S.wave===1&&!S.towers.length&&!S.placed.length&&S.phase==='build'}
 function cloudSave(o){if(!cloudOK||cloudBusy){cloudPending=o;return}cloudBusy=true;
- Promise.resolve().then(()=>CL.set({save:JSON.stringify(o),t:o.t||Date.now(),wave:o.wave,best:getBest().wave})).catch(()=>{}).finally(()=>{cloudBusy=false;if(cloudPending){const q=cloudPending;cloudPending=null;cloudSave(q)}})}
+ Promise.resolve().then(()=>CL.set({save:JSON.stringify(o),t:o.t||Date.now(),wave:o.wave,best:getBest().wave,scores:JSON.stringify(scoreMem)})).catch(()=>{}).finally(()=>{cloudBusy=false;if(cloudPending){const q=cloudPending;cloudPending=null;cloudSave(q)}})}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const timeout=(p,ms)=>Promise.race([p,sleep(ms).then(()=>{throw new Error('timeout')})]);
 async function cloudInit(){
@@ -372,22 +362,30 @@ async function cloudInit(){
   for(let k=0;k<3&&!snapR;k++){try{const r=await timeout(doc.get(),10000);if(r.exists||!(r.metadata&&r.metadata.fromCache))snapR=r}catch(e){}if(!snapR)await sleep(3000)}
   if(!snapR)return;
   CL=doc;cloudOK=true;let loaded=false;
-  if(snapR.exists){const d=snapR.data()||{};bestMem=Math.max(bestMem,+d.best||0);let o=null;try{o=JSON.parse(d.save)}catch(e){}
-   if(o&&o.v===3&&!userNew&&S.phase!=='wave'&&(isFresh()||(o.t||0)>(S.t||0))&&load(o)){loaded=true;closeOv();ui();
-    if(S.phase==='over')showEnd('over');else if(S.phase==='won')showEnd('won');toast('Spielstand geladen · Welle '+S.wave)}}
+  if(snapR.exists){const d=snapR.data()||{};bestMem=Math.max(bestMem,+d.best||0);try{mergeScores(JSON.parse(d.scores||'null'))}catch(e){}let o=null;try{o=JSON.parse(d.save)}catch(e){}
+   if(o&&o.v===4&&!userNew&&S.phase!=='wave'&&(isFresh()||(o.t||0)>(S.t||0))&&load(o)){loaded=true;closeOv();ui();
+    if(S.phase==='over')showEnd('over');else if(S.phase==='done')showEnd('done');toast('Spielstand geladen · '+(S.final?'Finale':'Welle '+S.wave))}}
   if(loaded||isFresh())cloudPending=null;
   if(cloudPending){const q=cloudPending;cloudPending=null;cloudSave(q)}
  }catch(e){}
 }
 function load(o){
  try{
-  if(!o||o.v!==3||typeof o.g!=='string'||o.g.length!==N)return false;
+  if(!o||o.v!==4||typeof o.g!=='string'||o.g.length!==N)return false;
   S={...o,g:Array.from(o.g,Number),towers:o.towers.map(t=>({...t})),placed:o.placed.slice()};
   if(S.phase==='wave')S.phase='ready';
-  if(S.phase==='won'&&S.wave<=MAXW&&!S.endless)S.phase='build';
+  S.mode=S.mode||'kampagne';S.moves=S.moves||0;
+  if(S.phase==='won'){S.final=true;S.phase='ready'}
   E=[];P=[];F=[];W=null;sel=null;CHK=null;refreshAll();return true;
  }catch(e){return false}
 }
+const SCORES='kristallwacht-scores-1';let scoreMem={kampagne:[],endlos:[]};
+function mergeScores(o){if(!o)return;for(const k of['kampagne','endlos']){const a=scoreMem[k].concat(Array.isArray(o[k])?o[k]:[]);const seen=new Set();
+ scoreMem[k]=a.filter(x=>x&&typeof x.v==='number'&&!seen.has(x.v+'|'+x.d+'|'+x.id)&&seen.add(x.v+'|'+x.d+'|'+x.id)).sort((x,y)=>y.v-x.v).slice(0,10)}}
+try{mergeScores(JSON.parse(localStorage.getItem(SCORES)))}catch(e){}
+function addScore(k,v,extra){const e={v:Math.round(v),d:new Date().toLocaleDateString('de-DE'),id:Date.now(),...extra};mergeScores({[k]:[e]});try{localStorage.setItem(SCORES,JSON.stringify(scoreMem))}catch(e2){}cloudSave(snap());return e}
+function scoreTable(k,mark){const L=scoreMem[k];if(!L.length)return'<p class="muted">Noch keine Einträge.</p>';
+ return'<ol class="best">'+L.map(e=>`<li${mark&&e.id===mark.id?' class="me"':''}><b>${fmt(e.v)}</b> <span>${k==='kampagne'?'Schaden':'Wellen'} · ${e.d}</span></li>`).join('')+'</ol>'}
 function getBest(){let w=0;try{w=(JSON.parse(localStorage.getItem(BEST))||{wave:0}).wave||0}catch(e){}return{wave:Math.max(w,bestMem)}}
 function setBest(w){bestMem=Math.max(bestMem,w);try{const b=getBest();if(w>=b.wave)localStorage.setItem(BEST,JSON.stringify({wave:w}))}catch(e){}}
 
@@ -423,12 +421,12 @@ function los(g,a,b){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/.1),c=
 function smooth(g,cells){const p=cells.map(([x,y])=>[x+.5,y+.5]),out=[p[0]];let i=0;
  while(i<p.length-1){let j=i+1;while(j+1<p.length&&los(g,p[i],p[j+1]))j++;out.push(p[j]);i=j}return out}
 function findRoute(g){const out=[[WP[0][0]+.5,WP[0][1]+.5]];for(let s=0;s<LAST;s++){const c=astar(g,WP[s],WP[s+1]);if(!c)return null;const sm=smooth(g,c);for(let k=1;k<sm.length;k++)out.push(sm[k])}return out}
-const ENTRY=[WP[0][0]+.5,-.9],EXIT=[WP[LAST][0]+.5,ROWS+.9];
-function groundRoute(g){const r=findRoute(g);return r?mkRoute([ENTRY,...r,EXIT]):null}
+const ENTRY=[WP[0][0]+.5,WP[0][1]+.5],EXIT=[WP[LAST][0]+.5,WP[LAST][1]+.5];
+function groundRoute(g){const r=findRoute(g);return r?mkRoute(r):null}
 function mkRoute(pts){const cum=[0];for(let k=1;k<pts.length;k++)cum.push(cum[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));return{pts,cum,len:cum[cum.length-1]}}
 function computeRoutes(){
  R.ground=groundRoute(S.g);R.preview=null;
- R.air=mkRoute([ENTRY,...WP.map(([x,y])=>[x+.5,y+.5]),EXIT]);
+ R.air=mkRoute(WP.map(([x,y])=>[x+.5,y+.5]));
 }
 function canPlace(i){if(i<0||S.g[i]||WPSET.has(i))return false;S.g[i]=1;const ok=reachable(S.g);S.g[i]=0;return ok}
 
@@ -475,7 +473,7 @@ function placeAt(i){
  const t={id:S.nid++,i,type,tier,sp:null,lvl:1,cur:true,kills:0,dmg:0,born:RT};
  S.towers.push(t);S.g[i]=2;S.placed.push(t.id);vib(12);
  burst(cx(i)+.5,cy(i)+.5,TYPES[type].c,10,1.6);
- if(S.placed.length>=5){S.phase='choose';sel={t};toast('Wähle den Kristall, den du behältst.')}
+ if(S.placed.length>=5){S.phase='choose';sel={t};toast('Wähle den Edelstein, den du behältst.')}
  refreshAll();save();
 }
 function mergeAdd(t){
@@ -489,7 +487,7 @@ function fusionsFor(t){
  for(const Rc of RECIPES){
   const idx=Rc.parts.findIndex(p=>partMatch(p,t));if(idx<0)continue;
   const used=[t];let ok=true;
-  for(let j=0;j<3;j++){if(j===idx)continue;const pp=Rc.parts[j];
+  for(let j=0;j<Rc.parts.length;j++){if(j===idx)continue;const pp=Rc.parts[j];
    const c=pool.filter(o=>partMatch(pp,o)&&!used.includes(o)).sort((a,b)=>(b.cur?1:0)-(a.cur?1:0));
    if(!c.length){ok=false;break}used.push(c[0])}
   if(ok)out.push({R:Rc,parts:used});
@@ -507,7 +505,7 @@ function badgeOf(o){const fi=fusionInfo(o),tw=twinInfo(o),n=fi.uf.length||fi.u.l
  return{n,cls:fi.fresh.length?'ok':fi.uf.length?'':'dim',tw:tw?(tw.round?'r':'f'):'',fi,twi:tw}}
 function recipeHint(t){if(!t)return'';const fi=fusionInfo(t),tw=twinInfo(t),L=[];
  if(fi.fresh.length)L.push('Fusion möglich: '+fi.fresh.map(x=>x.R.n).join(', '));
- if(tw)L.push(tw.round?'↑ verschmelzbar zu '+ROMAN[Math.min(6,t.tier+(mergeAdd(t)||1))-1]:'↑ gleicher Kristall steht schon auf dem Feld');
+ if(tw)L.push(tw.round?'↑ verschmelzbar zu '+ROMAN[Math.min(6,t.tier+(mergeAdd(t)||1))-1]:'↑ gleicher Edelstein steht schon auf dem Feld');
  if(!fi.fresh.length){if(fi.uf.length)L.push('Zutat für '+fi.uf.map(r=>r.n).join(', '));else if(fi.u.length)L.push('Rezepte schon gebaut: '+fi.u.map(r=>r.n).join(', '))}
  return L.join(' · ')}
 function recRow(r,have){const own=r.parts.map(p=>have.has(partKey(p))),dup=have.has('@'+r.id);return`<div class="rec${dup?' dup':own.every(Boolean)?' rdy':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}</b><small>${r.fx}</small><div class="chips">${r.parts.map((p,j)=>`<span class="chip${own[j]?' own':''}" style="--c:${partCol(p)}"><i></i>${partName(p)}</span>`).join('')}</div></div></div>`}
@@ -530,15 +528,25 @@ function doFuse(t,f){
 function twinFor(t){if(!t||t.cur||t.sp||t.tier>=6)return null;let best=null,bd=1e9;for(const o of S.towers){if(o===t||o.cur||o.sp||o.type!==t.type||o.tier!==t.tier)continue;const d=Math.hypot(o.x-t.x,o.y-t.y);if(d<bd){bd=d;best=o}}return best}
 function doFieldMerge(t){const o=twinFor(t);if(!o)return;F.push({t:'link',x0:o.x,y0:o.y,x1:t.x,y1:t.y,col:TYPES[t.type].c,life:.5,max:.5});rockify(o);t.tier++;
  ring(t.x,t.y,.2,1.2,TYPES[t.type].c,.6);vib([20,40,20]);sel={t};refreshAll();save();toast('Verschmolzen zu '+tName(t)+' · '+TIER[t.tier-1]+'.')}
-function upNeed(t){if(!t||!t.sp||t.lvl>=3)return null;const[ty,ti]=SPECIALS[t.sp].parts.find(p=>!isSp(p));return[ty,Math.min(6,ti+t.lvl)]}
+function upNeed(t){if(!t||!t.sp||t.lvl>=3)return null;const gp=SPECIALS[t.sp].parts.find(p=>!isSp(p));if(!gp)return null;return[gp[0],Math.min(6,gp[1]+t.lvl)]}
+function goldUpCost(t){if(!t||!t.sp||t.lvl>=5)return 0;if(!SPECIALS[t.sp].m&&t.lvl<3)return 0;return 400*t.lvl}
+function doGoldUp(t){const c=goldUpCost(t);if(!c)return;if(S.gold<c){toast('Nicht genug Gold.');return}S.gold-=c;t.lvl++;ring(t.x,t.y,.3,1.4,SPECIALS[t.sp].c2,.6);vib([30,50,30]);sel={t};refreshAll();save();toast(tName(t)+' ausgebaut.')}
+const REFINE_WAVE=20;
+function refineCost(t){if(!t||t.sp||t.cur||t.tier>=6||S.wave<REFINE_WAVE)return 0;return 60*2**(t.tier-1)}
+function doRefine(t){const c=refineCost(t);if(!c)return;if(S.gold<c){toast('Nicht genug Gold.');return}S.gold-=c;t.tier++;ring(t.x,t.y,.2,1.1,TYPES[t.type].c,.6);burst(t.x,t.y,TYPES[t.type].c,10,1.4);vib(25);sel={t};refreshAll();save();toast('Veredelt zu '+tName(t)+' · '+TIER[t.tier-1]+'.')}
 function upCrystal(t){const n=upNeed(t);if(!n)return null;let best=null,bs=1e9;for(const o of S.towers){if(o.cur||o.sp||o.type!==n[0]||o.tier<n[1])continue;const sc=o.tier*100+Math.hypot(o.x-t.x,o.y-t.y);if(sc<bs){bs=sc;best=o}}return best}
 function doUp(t){const o=upCrystal(t);if(!o){const n=upNeed(t);if(n)toast('Dafür fehlt ein '+TYPES[n[0]].n+' '+ROMAN[n[1]-1]+' auf dem Feld.');return}
  F.push({t:'link',x0:o.x,y0:o.y,x1:t.x,y1:t.y,col:TYPES[o.type].c,life:.6,max:.6});rockify(o);t.lvl++;ring(t.x,t.y,.3,1.4,SPECIALS[t.sp].c2,.6);vib([30,50,30]);sel={t};refreshAll();save();toast(tName(t)+' ausgebaut.')}
 function doMine(){if(S.mine>=ODDS.length)return;const c=MINECOST[S.mine-1];if(S.gold<c){toast('Nicht genug Gold.');return}S.gold-=c;S.mine++;save();ui();toast('Schürfstufe '+S.mine+'.')}
+let moveT=null;
+const moveCost=()=>200*2**(S.moves||0);
+function canMove(i){if(!moveT||i<0||S.g[i]||WPSET.has(i))return false;const o=moveT.i;S.g[o]=0;S.g[i]=1;const ok=reachable(S.g);S.g[i]=0;S.g[o]=2;return ok}
+function doMove(i){const t=moveT;if(!t)return;if(!canMove(i)){toast('Hier wäre der Weg versperrt.');return}const c=moveCost();if(S.gold<c){toast('Nicht genug Gold.');moveT=null;ui();return}
+ S.gold-=c;S.moves=(S.moves||0)+1;burst(t.x,t.y,COL.rock,8,1.2);S.g[t.i]=0;t.i=i;S.g[i]=2;moveT=null;sel={t};t.born=RT;refreshAll();save();vib(25);toast(tName(t)+' versetzt. Nächstes Versetzen: '+fmt(moveCost())+' Gold.')}
 function doRock(i){if(S.phase==='wave'||S.g[i]!==1)return;S.g[i]=0;burst(cx(i)+.5,cy(i)+.5,COL.rock,12,1.4);sel=null;refreshAll();save()}
 
 /* ===== Wellen ===== */
-function hpAt(n){const b=n<=30?6+1.6*n**2.25:(6+1.6*30**2.25)*(n/30)**2;return b*(1.35-.35*Math.min(n,40)/40)*(n>MAXW?1.09**(n-MAXW):1)}
+function hpAt(n){const b=n<=30?6+1.6*n**2.25:(6+1.6*30**2.25)*(n/30)**2;return b*(1.05-.15*Math.min(n,40)/40)*(n>MAXW?1.09**(n-MAXW):1)}
 function waveDef(n){
  const k=n<=PLAN.length?PLAN[n-1]:(n%10===0?'boss':ENDLESS[(n*3)%ENDLESS.length]),K=KINDS[k];
  const hp=hpAt(n)*K.hp;
@@ -547,7 +555,8 @@ function waveDef(n){
 }
 function startWave(){
  if(S.phase!=='ready')return;CHK=JSON.stringify(saveObj());
- W={def:waveDef(S.wave),spawned:0,spawnT:0,killed:0,leaked:0};W.total=W.def.cnt;E=[];P=[];S.phase='wave';setPause(false);lockWake(true);ui();
+ const def=S.final?{k:'probe',K:KINDS.probe,n:S.wave,hp:1e15,cnt:1,spd:1.6,armor:0,gap:1,gold:0,lives:0}:waveDef(S.wave);
+ W={def,spawned:0,spawnT:0,killed:0,leaked:0,test:!!S.final,t:0};W.total=def.cnt;if(S.final)S.testDmg=0;E=[];P=[];S.phase='wave';setPause(false);lockWake(true);ui();
 }
 function spawn(o){
  const D=W.def,k=o&&o.k||D.k,K=KINDS[k],r=o&&o.route||(K.fly?R.air:R.ground),hp=o?o.hp:D.hp;
@@ -555,17 +564,21 @@ function spawn(o){
   slowA:0,slowT:0,aSlow:0,shred:0,shredT:0,aShred:0,stunT:0,markA:0,markT:0,poison:null,burn:null,ph:Math.random()*6,boss:k==='boss',dead:false,hitT:0});
 }
 function endWave(){
+ if(W.test){finishTest();return}
  const bonus=8+S.wave;S.gold+=bonus;
  toast('Welle '+S.wave+(W.leaked?' überstanden':' ohne Verlust')+' · +'+bonus+' Gold');
  S.wave++;setBest(S.wave-1);W=null;P=[];CHK=null;lockWake(false);
- if(S.wave>MAXW&&!S.endless){S.phase='won';save();ui();showEnd('won');return}
+ if(S.mode!=='endlos'&&S.wave>MAXW){S.final=true;S.phase='ready';save();ui();showEnd('final');return}
  S.phase='build';S.placed=[];save();ui();
 }
-function lose(){S.phase='over';setBest(S.wave-1);CHK=null;lockWake(false);vib([80,60,200]);save();ui();showEnd('over')}
+let lastScore=null;
+function finishTest(){S.phase='done';W=null;P=[];E=[];CHK=null;lockWake(false);lastScore=addScore('kampagne',S.testDmg,{w:MAXW});save();ui();vib([40,60,40,60,120]);showEnd('done')}
+function lose(){S.phase='over';setBest(S.wave-1);CHK=null;lockWake(false);vib([80,60,200]);lastScore=S.mode==='endlos'?addScore('endlos',S.wave-1,{k:S.kills}):null;save();ui();showEnd('over')}
 
 /* ===== Kampf ===== */
 function dealDamage(e,amt,src,pierce){
- if(e.dead)return;const arm=e.armor-Math.max(e.shredT>0?e.shred:0,e.aShred||0);amt*=(1-(pierce?Math.min(0,arm):arm))*(1+(e.markT>0?e.markA:0));e.hp-=amt;e.hitT=.12;
+ if(e.dead)return;if(e.K.probe){const a0=amt*(1+(e.markT>0?e.markA:0))*(1+Math.max(e.shredT>0?e.shred:0,e.aShred||0));S.testDmg+=a0;if(src)src.dmg+=a0;e.hitT=.12;return}
+ const arm=e.armor-Math.max(e.shredT>0?e.shred:0,e.aShred||0);amt*=(1-(pierce?Math.min(0,arm):arm))*(1+(e.markT>0?e.markA:0));e.hp-=amt;e.hitT=.12;
  if(src)src.dmg+=amt;if(e.hp<=0)kill(e,src);
 }
 function kill(e,src){
@@ -577,7 +590,7 @@ function kill(e,src){
 function applyHit(t,s,e,mult){
  if(e.dead)return;let dmg=s.dmg*mult,crit=false;
  if(s.crit&&Math.random()<s.crit[0]){dmg*=s.crit[1];crit=true}
- if(s.pct)dmg+=e.hp*(e.boss?s.pct/2:s.pct);
+ if(s.pct&&!e.K.probe)dmg+=e.hp*(e.boss?s.pct/2:s.pct);
  if(s.air&&e.K.fly)dmg*=s.air;
  if(s.shred){e.shred=Math.min(s.shred[1],(e.shredT>0?e.shred:0)+s.shred[0]);e.shredT=4}
  if(s.mark&&(e.markT<=0||e.markA<=s.mark[0])){e.markA=s.mark[0];e.markT=s.mark[1]}
@@ -587,8 +600,8 @@ function applyHit(t,s,e,mult){
  if(s.slow&&(e.slowT<=0||e.slowA<=s.slow[0])){e.slowA=s.slow[0];e.slowT=s.slow[1]}
  if(s.poison&&(!e.poison||e.poison.t<=0||e.poison.dps<=s.poison[0]*mult))e.poison={dps:s.poison[0]*mult,t:s.poison[1],src:t};
  if(s.burn&&(!e.burn||e.burn.t<=0||e.burn.dps<=s.burn[0]))e.burn={dps:s.burn[0],t:s.burn[1],src:t};
- if(s.stun&&Math.random()<s.stun[0])e.stunT=Math.max(e.stunT,e.boss?s.stun[1]/2:s.stun[1]);
- if(s.push&&Math.random()<s.push[0]){e.d=Math.max(0,e.d-(e.boss?s.push[1]/2:s.push[1]));e.seg=0}
+ if(s.stun&&!e.K.probe&&Math.random()<s.stun[0])e.stunT=Math.max(e.stunT,e.boss?s.stun[1]/2:s.stun[1]);
+ if(s.push&&!e.K.probe&&Math.random()<s.push[0]){e.d=Math.max(0,e.d-(e.boss?s.push[1]/2:s.push[1]));e.seg=0}
 }
 function target(t,r){let best=null,bp=-1;for(const e of E){if(e.dead)continue;const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r*r){const p=e.d/e.route.len;if(p>bp){bp=p;best=e}}}return best}
 function targetsN(t,r,n){const a=[];for(const e of E){if(e.dead)continue;const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r*r)a.push(e)}a.sort((x,y)=>y.d/y.route.len-x.d/x.route.len);return a.slice(0,n)}
@@ -616,7 +629,8 @@ function update(dt){
   if(e.poison&&e.poison.t>0){e.poison.t-=dt;dealDamage(e,e.poison.dps*dt,e.poison.src,true)}
   if(!e.dead&&e.burn&&e.burn.t>0){e.burn.t-=dt;dealDamage(e,e.burn.dps*dt,e.burn.src,true)}
   if(!e.dead&&e.K.regen&&!(e.poison&&e.poison.t>0))e.hp=Math.min(e.max,e.hp+e.max*e.K.regen*dt);
-  if(!e.dead&&e.d>=r.len){e.dead=true;S.lives-=e.lives;S.leaks+=e.lives;W.leaked++;flash=.5;vib(e.boss?150:40);txt(WP[LAST][0]+.5,ROWS-1.4,'−'+e.lives,'#ff6b47');
+  if(!e.dead&&e.d>=r.len&&e.K.probe){e.dead=true;continue}
+  if(!e.dead&&e.d>=r.len){e.dead=true;S.lives-=e.lives;S.leaks+=e.lives;W.leaked++;flash=.5;vib(e.boss?150:40);txt(EXIT[0],EXIT[1]-.7,'−'+e.lives,'#ff6b47');
    if(S.lives<=0){S.lives=0;E=E.filter(x=>!x.dead);lose();return}}
  }
  for(const t of S.towers){
@@ -645,6 +659,7 @@ function update(dt){
   }else{p.x+=dx/d*st;p.y+=dy/d*st}
  }
  P=P.filter(p=>!p.done);E=E.filter(e=>!e.dead);
+ if(W.test){W.t+=dt;if(W.t>300)E=[]}
  if(W.spawned>=W.def.cnt&&!E.length)endWave();
 }
 
@@ -755,9 +770,10 @@ function renderBG(){
  const disc=mix(COL.rock,COL.board,.35),dk=mix(COL.rock,'#000',.35);
  WP.forEach(([x,y],j)=>{
   const X=x+.5,Y=y+.5;
-  if(j===0){const g=b.createRadialGradient(X,0,.1,X,0,1.15);g.addColorStop(0,'#120a06');g.addColorStop(.7,'#2a1a10');g.addColorStop(1,alpha('#2a1a10',0));b.fillStyle=g;b.beginPath();b.arc(X,0,1.15,0,Math.PI);b.fill();return}
-  if(j===LAST){const B0=ROWS,g=b.createLinearGradient(0,B0-1,0,B0);g.addColorStop(0,alpha(COL.acc,0));g.addColorStop(1,alpha(COL.acc,.35));b.fillStyle=g;b.fillRect(X-.62,B0-1,1.24,1);
-   for(const px of[X-.95,X+.6]){b.fillStyle='rgba(45,25,8,.3)';b.beginPath();b.roundRect(px+.05,B0-.92,.36,.9,.08);b.fill();b.fillStyle=dk;b.beginPath();b.roundRect(px,B0-.98,.36,.9,.08);b.fill();b.fillStyle=disc;b.beginPath();b.roundRect(px+.05,B0-.94,.26,.2,.05);b.fill()}return}
+  if(j===0){b.fillStyle='rgba(45,25,8,.25)';b.beginPath();b.ellipse(X+.05,Y+.1,.62,.5,0,0,7);b.fill();const g=b.createRadialGradient(X,Y,.05,X,Y,.62);g.addColorStop(0,'#0e0805');g.addColorStop(.75,'#2a1a10');g.addColorStop(1,dk);b.fillStyle=g;b.beginPath();b.ellipse(X,Y,.6,.5,0,0,7);b.fill();b.lineWidth=.05;b.strokeStyle=dk;b.stroke();return}
+  if(j===LAST){const g=b.createRadialGradient(X,Y,.05,X,Y,.6);g.addColorStop(0,alpha(COL.acc,.55));g.addColorStop(1,alpha(COL.acc,0));b.fillStyle=g;b.beginPath();b.arc(X,Y,.6,0,7);b.fill();
+   for(const px of[X-.62,X+.3]){b.fillStyle='rgba(45,25,8,.3)';b.beginPath();b.roundRect(px+.05,Y-.38,.32,.82,.08);b.fill();b.fillStyle=dk;b.beginPath();b.roundRect(px,Y-.44,.32,.82,.08);b.fill();b.fillStyle=disc;b.beginPath();b.roundRect(px+.05,Y-.4,.22,.18,.05);b.fill()}
+   b.strokeStyle=dk;b.lineWidth=.12;b.beginPath();b.arc(X,Y-.3,.46,Math.PI*1.05,Math.PI*1.95);b.stroke();return}
   b.fillStyle='rgba(45,25,8,.25)';b.beginPath();b.ellipse(X+.05,Y+.08,.46,.4,0,0,7);b.fill();
   b.fillStyle=disc;b.beginPath();b.arc(X,Y,.44,0,7);b.fill();b.lineWidth=.04;b.strokeStyle=dk;b.stroke();
   b.strokeStyle=alpha('#fff',.35);b.beginPath();b.arc(X,Y,.36,3.4,5.2);b.stroke();
@@ -766,7 +782,7 @@ function renderBG(){
  b.font=`800 ${Math.max(11*dpr,.46*k)}px "Alegreya SC",Georgia,serif`;
  WP.forEach(([x,y],j)=>{if(j===0||j===LAST)return;b.fillStyle=COL.dark?'#f6ead8':'#2b1d12';b.fillText(String(j),X(x+.5),Y(y+.53))});
  b.font=`800 ${Math.max(12*dpr,.5*k)}px "Alegreya Sans",sans-serif`;b.fillStyle=COL.dark?'#f2e2cb':'#3b2a1c';b.textAlign='left';
- b.fillText('Quelle',X(WP[0][0]+1.45),Y(.55));b.textAlign='right';b.fillText('Tor',X(WP[LAST][0]-.65),Y(ROWS-.5));
+ b.fillText('Quelle',X(WP[0][0]+1.25),Y(WP[0][1]+.55));b.fillText('Tor',X(WP[LAST][0]+1.25),Y(WP[LAST][1]+.55));
 }
 function rockShape(i){const n=7+Math.floor(hash(i*7+1)*3),pts=[];for(let v=0;v<n;v++){const a=v/n*6.283+hash(i*13+v)*.5,rr=.34+hash(i*31+v)*.12;pts.push([Math.cos(a)*rr,Math.sin(a)*rr*.92])}return pts}
 function renderRocks(){
@@ -839,11 +855,11 @@ function draw(){
  ctx.setTransform(k,0,0,k,view.ox,view.oy);
  const wk=S.phase==='wave'&&W?W.def.k:waveDef(S.wave).k;
  if(KINDS[wk].fly){ctx.strokeStyle=alpha(COL.path,.4);ctx.lineWidth=.05;ctx.setLineDash([.2,.18]);ctx.beginPath();R.air.pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([])}
- const prev=hover>=0&&hoverOK&&R.preview&&S.phase==='build';ctx.fillStyle=alpha(COL.path,prev?.25:.55);const off=reduce.matches?0:(RT*.8)%.5;
+ const prev=hover>=0&&hoverOK&&R.preview&&(S.phase==='build'||moveT);ctx.fillStyle=alpha(COL.path,prev?.25:.55);const off=reduce.matches?0:(RT*.8)%.5;
  {const r=R.ground;let dd=.25+off,k2=0;ctx.beginPath();while(dd<r.len){while(k2<r.pts.length-2&&r.cum[k2+1]<=dd)k2++;const a=r.pts[k2],b=r.pts[k2+1],L=r.cum[k2+1]-r.cum[k2],f=L>0?(dd-r.cum[k2])/L:0,x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;ctx.moveTo(x+.055,y);ctx.arc(x,y,.055,0,7);dd+=.5}ctx.fill()}
  if(prev){ctx.strokeStyle=alpha(COL.acc,.85);ctx.lineWidth=.08;ctx.lineJoin='round';ctx.setLineDash([.22,.14]);ctx.beginPath();R.preview.pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([])}
  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(rockL,0,0);ctx.setTransform(k,0,0,k,view.ox,view.oy);
- if(flash>0){ctx.fillStyle=alpha(COL.bad,Math.min(.35,flash*.6));ctx.fillRect(0,ROWS-2,COLS,2)}
+ if(flash>0){ctx.fillStyle=alpha(COL.bad,Math.min(.35,flash*.6));ctx.beginPath();ctx.arc(EXIT[0],EXIT[1],1.6,0,7);ctx.fill()}
  for(const t of S.towers){
   if(t.cur&&S.phase==='choose'){const pu=reduce.matches?.5:.5+.5*Math.sin(RT*4);ctx.strokeStyle=alpha(COL.acc,.5+pu*.5);ctx.lineWidth=.07;ctx.beginPath();ctx.arc(t.x,t.y,.47,0,7);ctx.stroke()}
   let sc=1;if(t.born!=null&&RT-t.born<.3){const a=(RT-t.born)/.3;sc=1.25-.25*a;if(a<.4)sc=a/.4*1.25}
@@ -858,7 +874,8 @@ function draw(){
   ctx.strokeStyle=COL.ink;ctx.lineWidth=.06;ctx.strokeRect(t.x-.5+.03,t.y-.5+.03,.94,.94)}
  if(sel&&sel.t&&S.towers.includes(sel.t)){const pt=twinFor(sel.t)||upCrystal(sel.t);if(pt){ctx.strokeStyle=COL.acc;ctx.lineWidth=.06;ctx.setLineDash([.12,.1]);ctx.beginPath();ctx.moveTo(sel.t.x,sel.t.y);ctx.lineTo(pt.x,pt.y);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(pt.x,pt.y,.47,0,7);ctx.stroke()}}
  if(sel&&sel.r!=null){ctx.strokeStyle=COL.ink;ctx.lineWidth=.06;ctx.strokeRect(cx(sel.r)+.03,cy(sel.r)+.03,.94,.94)}
- if(hover>=0&&S.phase==='build'&&!S.g[hover]&&!WPSET.has(hover)){const x=cx(hover),y=cy(hover);
+ if(moveT&&S.towers.includes(moveT)){ctx.strokeStyle=COL.acc;ctx.lineWidth=.07;ctx.setLineDash([.14,.1]);ctx.beginPath();ctx.arc(moveT.x,moveT.y,.5,0,7);ctx.stroke();ctx.setLineDash([])}
+ if(hover>=0&&(S.phase==='build'||moveT)&&!S.g[hover]&&!WPSET.has(hover)){const x=cx(hover),y=cy(hover);
   ctx.lineWidth=.08;if(hoverOK){ctx.fillStyle=alpha(COL.ink,.14);ctx.fillRect(x,y,1,1);ctx.strokeStyle=alpha(COL.ink,.85);ctx.strokeRect(x+.05,y+.05,.9,.9)}
   else{ctx.strokeStyle=COL.bad;ctx.strokeRect(x+.05,y+.05,.9,.9);ctx.beginPath();ctx.moveTo(x+.25,y+.25);ctx.lineTo(x+.75,y+.75);ctx.moveTo(x+.75,y+.25);ctx.lineTo(x+.25,y+.75);ctx.stroke()}}
  for(const e of E)drawEnemy(e);
@@ -886,9 +903,10 @@ function fit(){
  SPR.clear();bgKey='';rocksDirty=true;
 }
 function clampView(){const W=cv.width,H=cv.height;view.z=Math.min(ZMAX,Math.max(1,view.z));view.ox=Math.min(0,Math.max(W-W*view.z,view.ox));view.oy=Math.min(0,Math.max(H-H*view.z,view.oy))}
-function zoomUI(){$('zOut').disabled=view.z<=1.01;$('zIn').disabled=view.z>=ZMAX-.01}
+function zoomUI(){}
 function zoomAt(z,px,py){const s0=cell*dpr*view.z,wx=(px-view.ox)/s0,wy=(py-view.oy)/s0;view.z=Math.min(ZMAX,Math.max(1,z));const s1=cell*dpr*view.z;view.ox=px-wx*s1;view.oy=py-wy*s1;clampView();zoomUI()}
-function settleZoom(){const q=Math.max(1,Math.round(view.z*2)/2);if(q!==zq){zq=q;SPR.clear()}}
+let zoomedUI=false;
+function settleZoom(){const q=Math.max(1,Math.round(view.z*2)/2);if(q!==zq){zq=q;SPR.clear()}const z=view.z>1.01;if(z!==zoomedUI){zoomedUI=z;ui()}}
 function zoomStep(f){const s=cell*dpr*view.z,t=selT();let px=cv.width/2,py=cv.height/2;
  const fx=t?[t.x,t.y]:touchCell>=0?[cx(touchCell)+.5,cy(touchCell)+.5]:null;if(fx){px=fx[0]*s+view.ox;py=fx[1]*s+view.oy}
  zoomAt(view.z*f,px,py);settleZoom()}
@@ -905,34 +923,42 @@ function actionsFor(t){
   for(const[f,j]of fs){const d=b.has(f.R.id);h+=btn('fuse','Fusion: '+f.R.n+(d?' (schon da)':''),{v:j,cls:d?'dim':''})}}
  if(twinFor(t))h+=btn('fmerge','Verschmelzen → '+ROMAN[t.tier],{key:'V'});
  const n=upNeed(t);if(n){const o=upCrystal(t);h+=btn('up',o?'Ausbauen mit '+TYPES[o.type].n+' '+ROMAN[o.tier-1]:'Ausbau braucht '+TYPES[n[0]].n+' '+ROMAN[n[1]-1],{dis:!o})}
+ const gc=goldUpCost(t);if(gc)h+=btn('gup','Ausbauen · '+gc+' Gold',{dis:S.gold<gc});
+ if(!t.cur&&S.phase!=='wave'&&S.phase!=='over'&&S.phase!=='done')h+=btn('move','Versetzen · '+fmt(moveCost())+' Gold',{dis:S.gold<moveCost()});
+ const rc=refineCost(t);if(rc)h+=btn('refine','Veredeln → '+ROMAN[t.tier]+' · '+rc+' Gold',{dis:S.gold<rc});
  return h;
 }
 function ui(){
  if(!S)return;
- $('sWave').textContent=S.endless?S.wave:Math.min(S.wave,MAXW)+'/'+MAXW;
+ $('sWave').textContent=S.final?'Finale':S.mode==='endlos'?S.wave:Math.min(S.wave,MAXW)+'/'+MAXW;
  $('sLives').textContent=S.lives;$('stLives').classList.toggle('low',S.lives<=5);$('sGold').textContent=fmt(S.gold);$('sMine').textContent=S.mine;
  const t=selT();let ti='',su='',b='',sl='';
  if(S.phase==='build'||S.phase==='choose'){
   sl='<div class="slots">'+[0,1,2,3,4].map(j=>{const o=S.placed[j]!=null?byId(S.placed[j]):null;if(!o)return'<span class="slot"></span>';const bd=badgeOf(o),n=bd.n;o.bdg=bd;
-   return`<button class="slot full${t===o?' on':''}" data-act="pick" data-v="${o.id}" aria-label="${tName(o)}${n?', Zutat für '+n+' Rezept'+(n>1?'e':''):''}${bd.cls==='ok'?', Fusion möglich':''}${bd.tw==='r'?', verschmelzbar':bd.tw==='f'?', gleicher Kristall auf dem Feld':''}"><canvas data-ic="${o.type}:${o.tier}"></canvas>${n?`<i class="sb${bd.cls?' '+bd.cls:''}">${n}</i>`:''}${bd.tw?`<i class="st${bd.tw==='f'?' f':''}">↑</i>`:''}</button>`}).join('')+'</div>';
+   return`<button class="slot full${t===o?' on':''}" data-act="pick" data-v="${o.id}" aria-label="${tName(o)}${n?', Zutat für '+n+' Rezept'+(n>1?'e':''):''}${bd.cls==='ok'?', Fusion möglich':''}${bd.tw==='r'?', verschmelzbar':bd.tw==='f'?', gleicher Edelstein auf dem Feld':''}"><canvas data-ic="${o.type}:${o.tier}"></canvas>${n?`<i class="sb${bd.cls?' '+bd.cls:''}">${n}</i>`:''}${bd.tw?`<i class="st${bd.tw==='f'?' f':''}">↑</i>`:''}</button>`}).join('')+'</div>';
  }
  if(t){const s=t.s;ti=tName(t);su=(t.sp?'Fusion':TIER[t.tier-1])+' · '+fmt(s.dmg)+(s.mode==='beam'?'/s':' Schaden')+(s.mode==='beam'?'':' · '+dec(1/s.cd,2)+'/s');
   const h=recipeHint(t);if(h&&S.phase!=='wave')su=h}
  else if(selRock()){ti='Fels';su=S.phase==='wave'?'Entfernen geht zwischen den Wellen':'Lässt sich kostenlos entfernen'}
- else if(S.phase==='build'){ti='Kristall '+(S.placed.length+1)+' von 5';su=matchMedia('(pointer: fine)').matches?'Klicke auf ein freies Feld':'Zweimal tippen zum Setzen'}
+ else if(S.phase==='build'){ti='Edelstein '+(S.placed.length+1)+' von 5';su=matchMedia('(pointer: fine)').matches?'Klicke auf ein freies Feld':'Zweimal tippen zum Setzen'}
  else if(S.phase==='choose'){ti='Einen behalten';su='Die anderen vier werden Fels'}
+ else if(S.phase==='ready'&&S.final){ti='Finale: Schadenstest';su='Ein unverwundbarer Koloss läuft einmal durchs Labyrinth'}
  else if(S.phase==='ready'){const d=waveDef(S.wave);ti='Welle '+S.wave+': '+d.cnt+' '+d.K.n;su='je '+fmt(d.hp)+' Leben'+(d.armor>0?' · '+pct(d.armor)+' Rüstung':'')}
+ else if(S.phase==='wave'&&W&&W.test){ti='Schadenstest läuft';su='<i id="wleft"></i>'}
  else if(S.phase==='wave'&&W){ti='Welle '+S.wave+' läuft';su='<i id="wleft"></i>'}
+ else if(S.phase==='done'){ti='Schadenstest: '+fmt(S.testDmg)+' Schaden'}
  else if(S.phase==='over'){ti='Das Tor ist gefallen'}
  else if(S.phase==='won'){ti='Alle '+MAXW+' Wellen gehalten'}
+ if(moveT){ti='Versetzen: '+tName(moveT);su='Zweimal auf das Zielfeld tippen · '+fmt(moveCost())+' Gold';b=btn('mcancel','Abbrechen')}
  $('dTxt').innerHTML=`<b>${ti}</b><span>${su}</span>`;
  $('dSlots').innerHTML=S.phase==='wave'&&W?'<div class="prog"><i id="wprog"></i></div>':sl;
- if(S.phase==='ready')b+=btn('start','Welle starten',{pri:1,key:'Leertaste'});
- b+=actionsFor(t);
+ if(S.phase==='ready'&&!moveT)b+=btn('start',S.final?'Schadenstest starten':'Welle starten',{pri:1,key:'Leertaste'});
+ if(!moveT)b+=actionsFor(t);
  if(selRock()&&S.phase!=='wave')b+=btn('rock','Fels entfernen');
+ if(view.z>1.01)b+=btn('zreset','Zoom 1×');
  if(S.phase==='wave'||S.phase==='ready')b+=btn('speed','Tempo '+speed+'×',{id:'bSpeed'});
  if(S.phase==='wave')b+=btn('pause',paused?'Weiter':'Pause',{id:'bPause',key:'P'});
- if(S.phase==='over'||S.phase==='won')b+=btn('newgo','Neues Spiel',{pri:1});
+ if(S.phase==='over'||S.phase==='done')b+=btn('newask','Neues Spiel',{pri:1});
  if(t&&!wide.matches)b+=btn('tab','Details',{v:'sel'});
  $('dB').innerHTML=b;$('dB').scrollLeft=0;paintIcons($('dSlots'));
  renderSel();renderWave();renderMine();renderBook();tickUI(true);
@@ -962,30 +988,32 @@ function effects(s){
 }
 function recipeBlock(t){
  const have=haveSet(),u=usesOf(t),nx=usesOf(t,1),up=upTargets(t);
- let h=`<h3 class="rgrp">${t.sp?'Weiter kombinieren':'Rezepte mit diesem Kristall'}</h3>`;
- h+=u.length?u.map(r=>recRow(r,have)).join(''):`<p class="muted">${t.sp?(SPECIALS[t.sp].m?'Ein Meisterstück lässt sich nicht weiter kombinieren, nur ausbauen.':'Dieser Fusionsturm steckt in keinem Meisterstück.'):'Dieser Kristall steckt in keinem Rezept.'}</p>`;
+ let h=`<h3 class="rgrp">${t.sp?'Weiter kombinieren':'Rezepte mit diesem Edelstein'}</h3>`;
+ h+=u.length?u.map(r=>recRow(r,have)).join(''):`<p class="muted">${t.sp?(SPECIALS[t.sp].m?'Ein Meisterstück lässt sich nicht weiter kombinieren, nur ausbauen.':'Dieser Fusionsturm steckt in keinem Meisterstück.'):'Dieser Edelstein steckt in keinem Rezept.'}</p>`;
  if(nx.length)h+=`<p class="muted">Eine Stufe höher, als ${TYPES[t.type].n} ${ROMAN[t.tier]}, ist er Zutat für ${nx.map(r=>r.n).join(', ')}.</p>`;
  if(up.length)h+=`<p class="muted">Kann ${[...new Set(up.map(o=>tName(o)))].join(', ')} ausbauen.</p>`;
  return h;
 }
 function renderSel(){
  const el=$('selBody'),t=selT();
- if(selRock()){el.innerHTML=`<p><b>Fels</b></p><p class="muted">Versperrt den Weg wie ein Kristall, schießt aber nicht.</p><div class="acts">${S.phase==='wave'?'<span class="muted">Entfernen geht nur zwischen den Wellen.</span>':btn('rock','Fels entfernen')}</div>`;return}
- if(!t){el.innerHTML=`<p class="muted">Tippe auf einen Kristall, um Werte und Aktionen zu sehen, oder auf einen Fels, um ihn zu entfernen.</p>`;return}
- const s=t.s,sub=t.sp?(SPECIALS[t.sp].m?'Meisterstück':'Fusionsturm')+' · Ausbau '+t.lvl+' von 3':TIER[t.tier-1]+(t.cur?' · neu gesetzt':'');
+ if(selRock()){el.innerHTML=`<p><b>Fels</b></p><p class="muted">Versperrt den Weg wie ein Edelstein, schießt aber nicht.</p><div class="acts">${S.phase==='wave'?'<span class="muted">Entfernen geht nur zwischen den Wellen.</span>':btn('rock','Fels entfernen')}</div>`;return}
+ if(!t){el.innerHTML=`<p class="muted">Tippe auf einen Edelstein, um Werte und Aktionen zu sehen, oder auf einen Fels, um ihn zu entfernen.</p>`;return}
+ const s=t.s,sub=t.sp?(SPECIALS[t.sp].m?'Meisterstück':'Fusionsturm')+' · Ausbau '+t.lvl+' von 5':TIER[t.tier-1]+(t.cur?' · neu gesetzt':'');
  const ic=t.sp?`s:${t.sp}:${t.lvl}`:`${t.type}:${t.tier}`;
  const buff=(t.bSpd||t.bDmg)?`<dt>Aura</dt><dd>${[t.bSpd?'+'+pct(t.bSpd)+' Tempo':'',t.bDmg?'+'+pct(t.bDmg)+' Schaden':''].filter(Boolean).join(', ')}</dd>`:'';
  el.innerHTML=`<div class="selhead"><canvas data-ic="${ic}"></canvas><div><b>${tName(t)}</b><span class="muted">${sub}</span></div></div>
  <dl><dt>Schaden</dt><dd>${fmt(s.dmg)}${s.mode==='beam'?' je Sekunde':''}</dd>
  ${s.mode==='beam'?'':`<dt>Tempo</dt><dd>${dec(1/s.cd,2)} je Sekunde</dd>`}
  <dt>Reichweite</dt><dd>${dec(s.rng)} Felder</dd>${buff}
- ${t.sp?`<dt>Ausbau</dt><dd>${upNeed(t)?'braucht '+TYPES[upNeed(t)[0]].n+' '+ROMAN[upNeed(t)[1]-1]+' auf dem Feld':'fertig ausgebaut'}</dd>`:''}
+ ${t.sp?`<dt>Ausbau</dt><dd>${upNeed(t)?'braucht '+TYPES[upNeed(t)[0]].n+' '+ROMAN[upNeed(t)[1]-1]+' auf dem Feld':goldUpCost(t)?'kostet '+goldUpCost(t)+' Gold':'fertig ausgebaut'}</dd>`:''}
+ ${!t.sp&&!t.cur&&t.tier<6?`<dt>Veredeln</dt><dd>${S.wave<REFINE_WAVE?'ab Welle '+REFINE_WAVE:refineCost(t)+' Gold für Stufe '+ROMAN[t.tier]}</dd>`:''}
  <dt>Bilanz</dt><dd id="selBil">${fmt(t.kills)} besiegt · ${fmt(t.dmg)} Schaden</dd></dl>
  <ul class="fxl">${effects(s).map(x=>`<li>${x}</li>`).join('')}</ul>
  <div class="acts">${actionsFor(t)}</div>${recipeBlock(t)}`;
  paintIcons(el);
 }
 function renderWave(){
+ if(S.final||S.phase==='done'){$('waveTitle').textContent='Finale';$('waveBody').innerHTML=`<p><b>Schadenstest</b></p><p class="muted">${KINDS.probe.d} Verlangsamung zählt, Betäuben, Zurückwerfen und Prozentschaden nicht. Dein Ergebnis kommt in die Bestenliste.</p>${S.phase==='done'?`<p>Ergebnis: <b>${fmt(S.testDmg)}</b> Schaden</p>`:''}`;return}
  const n=S.phase==='wave'?S.wave+1:S.wave,d=waveDef(n),cur=S.phase==='wave'?waveDef(S.wave):null;
  $('waveTitle').textContent=S.phase==='wave'?'Danach':'Nächste Welle';
  $('waveBody').innerHTML=`<div class="wv"><b>Welle ${n}: ${d.cnt} ${d.K.n}</b><span class="muted">je ${fmt(d.hp)} Leben${d.armor>0?' · '+pct(d.armor)+' Rüstung':''}</span></div><p class="muted">${d.K.d}</p>${cur?`<p>Aktuell: ${cur.cnt} ${cur.K.n} mit je ${fmt(cur.hp)} Leben.</p>`:''}`;
@@ -993,7 +1021,7 @@ function renderWave(){
 function renderMine(){
  const o=ODDS[S.mine-1],c=S.mine<ODDS.length?MINECOST[S.mine-1]:0;
  $('mineTitle').textContent='Schürfstufe '+S.mine;
- $('mineBody').innerHTML=`<p class="muted">So wahrscheinlich ist jede Stufe beim Setzen. Stufe V gibt es ab Schürfstufe 9, Stufe VI nur durch Verschmelzen.</p>
+ $('mineBody').innerHTML=`<p class="muted">So wahrscheinlich ist jede Stufe beim Setzen. Stufe V gibt es ab Schürfstufe 9, Stufe VI ab Schürfstufe 11.</p>
  <div class="odds">${o.map((v,k)=>`<i style="width:${v}%">${v>=12?ROMAN[k]+' '+v+' %':''}</i>`).join('')}</div>
  ${c?btn('mine','Auf Stufe '+(S.mine+1)+' · '+c+' Gold',{dis:S.gold<c}):'<span class="muted">Höchste Stufe erreicht.</span>'}`;
 }
@@ -1004,8 +1032,8 @@ function renderBook(){
  const key=[...have].sort().join()+(COL.dark?1:0);if(key===bookKey)return;bookKey=key;
  let g0=0;
  $('recipes').innerHTML=RECIPES.map(r=>{const own=r.parts.map(p=>have.has(partKey(p))),gp=r.parts.find(p=>!isSp(p)),g=grpOf(r);
-  const head=g!==g0?(g0=g,`<h3 class="rgrp">${GROUPS[g]}</h3>${g===3?'<p class="muted">Zwei Fusionstürme und ein Kristall ergeben ein Meisterstück.</p>':''}`):'';
-  return head+`<div class="rec${have.has('@'+r.id)?' dup':own.every(Boolean)?' rdy':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}</b><small>${r.fx}. Ausbau mit ${TYPES[gp[0]].n} ${ROMAN[Math.min(6,gp[1]+1)-1]}, dann ${ROMAN[Math.min(6,gp[1]+2)-1]}.</small><div class="chips">${r.parts.map((p,j)=>`<span class="chip${own[j]?' own':''}" style="--c:${partCol(p)}"><i></i>${partName(p)}</span>`).join('')}</div></div></div>`}).join('');
+  const head=g!==g0?(g0=g,`<h3 class="rgrp">${GROUPS[g]}</h3>${g===4?'<p class="muted">Zwei bestimmte Fusionstürme ergeben ein Meisterstück.</p>':''}`):'';
+  return head+`<div class="rec${have.has('@'+r.id)?' dup':own.every(Boolean)?' rdy':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}</b><small>${r.fx}. ${gp?`Ausbau mit ${TYPES[gp[0]].n} ${ROMAN[Math.min(6,gp[1]+1)-1]}, dann ${ROMAN[Math.min(6,gp[1]+2)-1]}, danach mit Gold.`:'Ausbau mit Gold.'}</small><div class="chips">${r.parts.map((p,j)=>`<span class="chip${own[j]?' own':''}" style="--c:${partCol(p)}"><i></i>${partName(p)}</span>`).join('')}</div></div></div>`}).join('');
  paintIcons($('recipes'));
 }
 let lastStat='';
@@ -1014,7 +1042,7 @@ function tickUI(force){
  if(st!==lastStat||force){lastStat=st;$('sGold').textContent=fmt(S.gold);$('sLives').textContent=S.lives;$('stLives').classList.toggle('low',S.lives<=5);
   document.querySelectorAll('button[data-act=mine],button[data-act=up],button[data-act=rock]').forEach(b=>{const m=b.textContent.match(/(\d+) Gold/);if(m)b.disabled=S.gold<+m[1]});
   $('tb-mine').classList.toggle('hot',S.mine<ODDS.length&&S.gold>=MINECOST[S.mine-1])}
- if(S.phase==='wave'&&W){const p=$('wprog'),l=$('wleft');const done=W.killed+W.leaked;if(p)p.style.width=(done/W.total*100)+'%';if(l)l.textContent=(W.total-done)+' von '+W.total+' übrig';
+ if(S.phase==='wave'&&W){const p=$('wprog'),l=$('wleft');const done=W.killed+W.leaked;if(p)p.style.width=(done/W.total*100)+'%';if(l)l.textContent=W.test?fmt(S.testDmg)+' Schaden':(W.total-done)+' von '+W.total+' übrig';
   const t=selT(),b=$('selBil');if(t&&b)b.textContent=fmt(t.kills)+' besiegt · '+fmt(t.dmg)+' Schaden'}
 }
 function openTab(v){
@@ -1027,14 +1055,14 @@ function openTab(v){
 function closeTab(){tab=null;$('panel').classList.remove('open');$('scrim').classList.remove('on');document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed','false'))}
 function showHelp(){
  const has=S&&(S.wave>1||S.towers.length>0)&&S.phase!=='over';const b=getBest().wave;
- $('hBest').textContent=b?'Dein bisher bestes Ergebnis: '+b+' Wellen.':'';
+ const bk=scoreMem.kampagne[0],be=scoreMem.endlos[0];$('hBest').textContent=[bk?'Bester Schadenstest: '+fmt(bk.v):'',be?'Endlos-Rekord: '+be.v+' Wellen':'',!bk&&!be&&b?'Bisher bestes Ergebnis: '+b+' Wellen':''].filter(Boolean).join(' · ');
  $('hStore').textContent=storeOK||cloudOK?'':'Achtung: In dieser Ansicht kann der Browser den Spielstand nicht speichern. Lädt die Seite neu, beginnt das Spiel von vorn. Installiert als App passiert das nicht.';
- $('hActs').innerHTML=has?btn('close','Weiterspielen · Welle '+S.wave,{pri:1})+btn('newask','Neues Spiel'):btn('close','Los geht\u2019s',{pri:1});
+ $('hActs').innerHTML=has?btn('close','Weiterspielen · '+(S.final?'Finale':'Welle '+S.wave),{pri:1})+btn('newask','Neues Spiel'):btn('mode','Kampagne · 50 Wellen',{v:'kampagne',pri:1})+btn('mode','Endlos · 99 Leben',{v:'endlos'});
  $('hActs').querySelector('button').classList.add('big');openOv('ovHelp');
 }
 function showMenu(){
- const b=getBest().wave;$('mBest').textContent=(b?'Bestes Ergebnis: '+b+' Wellen. ':'')+'Aktuell Welle '+S.wave+', '+fmt(S.kills)+' Gegner besiegt.';
- let h=btn('close','Weiterspielen',{pri:1})+btn('help','Spielregeln');
+ $('mBest').textContent=(S.mode==='endlos'?'Endlos-Spiel':'Kampagne')+' · '+(S.final?'Finale':'Welle '+S.wave)+' · '+fmt(S.kills)+' Gegner besiegt.';
+ let h=btn('close','Weiterspielen',{pri:1})+btn('help','Spielregeln')+btn('scores','Bestenliste');
  if(!standalone()){
   if(installEvt)h+=btn('install','Als App installieren');
   else h+='<p class="muted">Als App installieren: im Browser-Menü „Zum Startbildschirm hinzufügen“ oder „App installieren“ wählen.</p>';
@@ -1045,12 +1073,22 @@ function showMenu(){
  $('mList').innerHTML=h;openOv('ovMenu');
 }
 function showEnd(kind){
- const won=kind==='won',ask=kind==='ask';$('eTitle').textContent=won?'Das Tor hält!':ask?'Neues Spiel?':'Das Tor ist gefallen';
- $('eText').textContent=won?'Alle '+MAXW+' Wellen abgewehrt. Du kannst weiterspielen, die Wellen werden immer stärker.':ask?'Der aktuelle Spielstand geht dabei verloren.':'Die Gegner sind durchgebrochen. Neues Labyrinth, neues Glück.';
+ const ask=kind==='ask',done=kind==='done',fin=kind==='final',endl=S.mode==='endlos';
+ $('eTitle').textContent=ask?'Neues Spiel':done?'Schadenstest beendet':fin?'Alle '+MAXW+' Wellen gehalten!':'Das Tor ist gefallen';
+ $('eText').textContent=ask?'Wähle einen Spielmodus. Ein laufendes Spiel geht dabei verloren.':done?'Der Prüfkoloss hat das Labyrinth durchquert. So viel Schaden hat dein Labyrinth angerichtet:':fin?'Zum Abschluss kommt der Schadenstest: Ein unverwundbarer Koloss läuft einmal durch dein ganzes Labyrinth. Vorher kannst du noch umbauen, veredeln und ausbauen.':endl?'Alle 99 Leben sind verbraucht.':'Die Gegner sind durchgebrochen. Neues Labyrinth, neues Glück.';
  const top=S.towers.slice().sort((a,b)=>b.dmg-a.dmg)[0];
- $('eRes').innerHTML=ask?'':`<div><b>${S.wave-1}</b><span>Wellen gehalten</span></div><div><b>${fmt(S.kills)}</b><span>Gegner besiegt</span></div><div><b>${getBest().wave}</b><span>Bestes Ergebnis</span></div>${top?`<div><b>${tName(top)}</b><span>stärkster Turm, ${fmt(top.dmg)} Schaden</span></div>`:''}`;
- $('eActs').innerHTML=won?btn('endless','Endlos weiterspielen',{pri:1})+btn('newgo','Neues Spiel'):ask?btn('newgo','Neues Spiel',{pri:1})+btn('close','Abbrechen'):btn('newgo','Neues Spiel',{pri:1});
+ let res='';
+ if(done)res=`<div><b>${fmt(S.testDmg)}</b><span>Schaden im Test</span></div>${top?`<div><b>${tName(top)}</b><span>stärkster Turm</span></div>`:''}`;
+ else if(!ask&&!fin)res=`<div><b>${S.wave-1}</b><span>Wellen gehalten</span></div><div><b>${fmt(S.kills)}</b><span>Gegner besiegt</span></div>${top?`<div><b>${tName(top)}</b><span>stärkster Turm, ${fmt(top.dmg)} Schaden</span></div>`:''}`;
+ $('eRes').innerHTML=res+(done?'<h3 class="rgrp">Bestenliste Kampagne</h3>'+scoreTable('kampagne',lastScore):(!ask&&!fin&&endl)?'<h3 class="rgrp">Bestenliste Endlos</h3>'+scoreTable('endlos',lastScore):'');
+ const modes=btn('mode','Kampagne · 50 Wellen',{v:'kampagne',pri:1})+btn('mode','Endlos · 99 Leben',{v:'endlos'});
+ $('eActs').innerHTML=fin?btn('close','Zum Feld',{pri:1}):ask?modes+btn('close','Abbrechen'):modes;
  $('eActs').querySelector('button').classList.add('big');openOv('ovEnd');
+}
+function showScores(){
+ $('eTitle').textContent='Bestenliste';$('eText').textContent='Deine besten Ergebnisse auf diesem Gerät.';
+ $('eRes').innerHTML='<div style="flex:1 1 220px"><h3 class="rgrp">Kampagne · Schadenstest</h3>'+scoreTable('kampagne')+'</div><div style="flex:1 1 220px"><h3 class="rgrp">Endlos · Wellen</h3>'+scoreTable('endlos')+'</div>';
+ $('eActs').innerHTML=btn('close','Zurück',{pri:1});openOv('ovEnd');
 }
 function openOv(id){closeTab();document.querySelectorAll('.ov').forEach(o=>o.classList.toggle('on',o.id===id));ovOpen=true;setTimeout(()=>{const b=$(id).querySelector('.acts button,.mlist button');b&&b.focus({preventScroll:true})},30)}
 function closeOv(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));ovOpen=false}
@@ -1066,19 +1104,24 @@ document.addEventListener('click',ev=>{
  else if(a==='menu')showMenu();
  else if(a==='help')showHelp();
  else if(a==='newask')showEnd('ask');
- else if(a==='newgo'){userNew=true;closeOv();newGame();setPause(false)}
+ else if(a==='mode'){userNew=true;moveT=null;closeOv();newGame(v);setPause(false);toast(v==='endlos'?'Endlos-Spiel mit 99 Leben.':'Kampagne: 50 Wellen, dann der Schadenstest.')}
  else if(a==='close')closeOv();
  else if(a==='tab')openTab(v);
  else if(a==='sclose')closeTab();
  else if(a==='install'&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;closeOv()})}
  else if(a==='fs'){closeOv();toggleFs()}
  else if(a==='vib'){prefs.vib=!prefs.vib;savePrefs();b.textContent='Vibration: '+(prefs.vib?'an':'aus');vib(30)}
- else if(a==='endless'){S.endless=true;S.phase='build';S.placed=[];closeOv();save();ui()}
  else if(a==='start'){closeTab();startWave()}
  else if(a==='keep')doKeep(t);
  else if(a==='merge')doMerge(t);
  else if(a==='fuse'){closeTab();doFuse(t,fusionsFor(t)[+v])}
  else if(a==='up')doUp(t);
+ else if(a==='gup')doGoldUp(t);
+ else if(a==='refine')doRefine(t);
+ else if(a==='move'&&t){moveT=t;touchCell=-1;hover=-1;closeTab();toast('Tippe auf das neue Feld für '+tName(t)+'.');ui()}
+ else if(a==='mcancel'){moveT=null;hover=-1;touchCell=-1;ui()}
+ else if(a==='scores')showScores();
+ else if(a==='zreset'){view.z=1;view.ox=0;view.oy=0;settleZoom()}
  else if(a==='fmerge')doFieldMerge(t);
  else if(a==='mine')doMine();
  else if(a==='zin')zoomStep(1.6);
@@ -1088,9 +1131,15 @@ document.addEventListener('click',ev=>{
 });
 function devPt(ev){const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)*cv.width/r.width,(ev.clientY-r.top)*cv.height/r.height]}
 function cellAt(ev){const[px,py]=devPt(ev),k=cell*dpr*view.z,x=Math.floor((px-view.ox)/k),y=Math.floor((py-view.oy)/k);return x<0||y<0||x>=COLS||y>=ROWS?-1:y*COLS+x}
-function setHover(i){if(i===hover)return;hover=i;hoverOK=i>=0&&S.phase==='build'&&canPlace(i);R.preview=null;if(hoverOK){S.g[i]=1;R.preview=groundRoute(S.g);S.g[i]=0}}
+function setHover(i){if(i===hover)return;hover=i;hoverOK=i>=0&&(moveT?canMove(i):S.phase==='build'&&canPlace(i));R.preview=null;
+ if(hoverOK){if(moveT){const o=moveT.i;S.g[o]=0;S.g[i]=1;R.preview=groundRoute(S.g);S.g[i]=0;S.g[o]=2}else{S.g[i]=1;R.preview=groundRoute(S.g);S.g[i]=0}}}
 function tapAt(ev){
  const i=cellAt(ev);if(i<0)return;
+ if(moveT){
+  if(S.phase==='wave'||!S.towers.includes(moveT)){moveT=null;ui();return}
+  if(S.g[i]||WPSET.has(i)){if(TI.get(i)===moveT){moveT=null;hover=-1;toast('Versetzen abgebrochen.');ui()}else toast('Ziel muss ein freies Feld sein.');return}
+  if(ev.pointerType!=='mouse'&&touchCell!==i){touchCell=i;hover=-1;setHover(i);if(!hoverOK)toast('Hier wäre der Weg versperrt.');else toast('Nochmal tippen zum Versetzen · '+fmt(moveCost())+' Gold');return}
+  touchCell=-1;hover=-1;doMove(i);return}
  const t=TI.get(i);
  if(t){sel={t};touchCell=-1;hover=-1;ui();return}
  if(S.g[i]===1){sel={r:i};touchCell=-1;hover=-1;ui();return}
@@ -1159,7 +1208,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
 document.fonts&&document.fonts.ready.then(()=>{bgKey='';bookKey='';if(S)ui()});
 
 /* Schnittstelle für automatisierte Tests */
-window.__kw={get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
+window.__kw={get moveT(){return moveT},set moveT(v){moveT=v},canMove,doMove,moveCost,newGame,get scores(){return scoreMem},COLS,ROWS,WP,doGoldUp,goldUpCost,doRefine,refineCost,get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
 
 function start(data){
  try{localStorage.setItem('kw-test','1');localStorage.removeItem('kw-test')}catch(e){storeOK=false}
@@ -1168,7 +1217,7 @@ function start(data){
  if(!loaded){let ls=null;try{ls=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(ls)loaded=load(ls)}
  if(!loaded)newGame();
  ui();
- if(S.phase==='over')showEnd('over');else if(S.phase==='won')showEnd('won');else if(!hot)showHelp();
+ if(S.phase==='over')showEnd('over');else if(S.phase==='done')showEnd('done');else if(!hot)showHelp();
  zoomUI();requestAnimationFrame(frame);setTimeout(cloudInit,0);
 }
 try{if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
