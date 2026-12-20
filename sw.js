@@ -1,6 +1,6 @@
 // Service Worker: hält das Spiel offline spielbar.
 // Bei Änderungen am Spiel VERSION erhöhen, damit installierte Apps die neue Fassung laden.
-const VERSION = 'kristallwacht-v11';
+const VERSION = 'kristallwacht-v12';
 const ASSETS = [
   './',
   './index.html',

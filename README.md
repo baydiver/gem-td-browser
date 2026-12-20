@@ -30,7 +30,7 @@ Das Spiel ist eine Web-App (PWA) und läuft unter `https://baydiver.github.io/ge
 
 ## Die Karte
 
-Das Spielfeld füllt den ganzen Bildschirm und hat 21 × 33 bebaubare Felder. Oben und unten liegt außerhalb des Spielfelds ein Felsrand. Darin sitzen die **Quelle**, aus der die Gegner kommen, und das **Tor**, durch das sie das Feld verlassen wollen. Ein schmaler Gang verbindet beide mit dem Spielfeld. Felsrand, Gang und die Felder direkt am Eingang lassen sich nicht bebauen, Quelle und Tor kann man also nicht zubauen. Dazwischen laufen die Gegner der Reihe nach über die Wegpunkte **1 bis 4**. Um jeden dieser Wegpunkte liegen mindestens 6 freie Felder bis zum Rand. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf. Du startest mit 10 Gold.
+Das Spielfeld füllt den ganzen Bildschirm und hat 21 × 39 bebaubare Felder. Auf üblichen Handys mit Seitenverhältnis 20:9 nutzt es damit die ganze Höhe. Oben und unten liegt außerhalb des Spielfelds ein Felsrand. Darin sitzen die **Quelle**, aus der die Gegner kommen, und das **Tor**, durch das sie das Feld verlassen wollen. Ein schmaler Gang verbindet beide mit dem Spielfeld. Felsrand, Gang und die Felder direkt am Eingang lassen sich nicht bebauen, Quelle und Tor kann man also nicht zubauen. Dazwischen laufen die Gegner der Reihe nach über die Wegpunkte **1 bis 4**. Um jeden dieser Wegpunkte liegen mindestens 6 freie Felder bis zum Rand, nach oben und unten sogar 9. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf. Du startest mit 10 Gold.
 
 ## Ablauf einer Runde
 
