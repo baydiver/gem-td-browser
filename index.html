@@ -113,6 +113,7 @@ dd{margin:0;font-weight:500}
 .odds i:nth-child(2){background:var(--t2);color:#fff}
 .odds i:nth-child(3){background:var(--t3);color:#fff}
 .odds i:nth-child(4){background:var(--t4);color:var(--bg)}
+.rgrp{font:800 18px/1.2 "Alegreya SC",Georgia,serif;margin:14px 0 4px}
 .rec{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .rec canvas{width:44px;height:44px}
 .rec b{display:block;line-height:1.2}
@@ -192,7 +193,7 @@ dd{margin:0;font-weight:500}
    <li>Einen davon <b>behältst</b> du, die anderen vier erstarren zu <b>Fels</b>.</li>
    <li>Fels und Kristalle versperren den Weg. Die Gegner laufen von der Quelle oben über die Wegpunkte 1 bis 4 zum Tor unten. Solange nichts im Weg steht, gehen sie geradeaus, sonst nehmen sie den kürzesten Umweg. Beim ersten Antippen zeigt eine gestrichelte Linie, wie der Weg danach verläuft. Ganz zumauern lässt sich der Weg nicht.</li>
    <li>Zwei gleiche Kristalle derselben Runde <b>verschmelzen</b> zu einer Stufe höher, vier gleiche sogar zu zwei Stufen höher. Auch zwei gleiche Kristalle, die schon auf dem Feld stehen, kannst du jederzeit verschmelzen.</li>
-   <li>Drei bestimmte Kristalle ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Fusionstürme baust du zweimal aus, indem du ihnen einen passenden höheren Kristall gibst.</li>
+   <li>Drei bestimmte Kristalle ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Fusionstürme baust du zweimal aus, indem du ihnen einen passenden höheren Kristall gibst. Zwei bestimmte Fusionstürme und ein Kristall ergeben ein <b>Meisterstück</b>.</li>
    <li>Gold gibt es für jeden besiegten Gegner und jede überstandene Welle. Damit erhöhst du die <b>Schürfstufe</b> für bessere Kristalle. Fels kannst du zwischen den Wellen kostenlos entfernen.</li>
   </ol>
   <p class="keys">Zoomen: mit zwei Fingern auseinanderziehen oder die Knöpfe + und − nutzen. Mit einem Finger verschiebst du das vergrößerte Feld. Der Spielstand wird vor jeder Welle gespeichert, und wechselst du die App, pausiert das Spiel.</p>
@@ -235,7 +236,10 @@ const TYPES={
  gift:{n:'Gift',c:'#69b83a',hi:'#d4f6a8',lo:'#2c5a16',dmg:4,cd:1,rng:3.2},
  blitz:{n:'Blitz',c:'#efbb1c',hi:'#fff2a8',lo:'#875f00',dmg:9,cd:1.1,rng:3},
  quarz:{n:'Quarz',c:'#e6eaee',hi:'#ffffff',lo:'#7f8994',dmg:14,cd:1.4,rng:3.6},
- echo:{n:'Echo',c:'#995bef',hi:'#e3ceff',lo:'#47227f',dmg:6,cd:.8,rng:2.8}
+ echo:{n:'Echo',c:'#995bef',hi:'#e3ceff',lo:'#47227f',dmg:6,cd:.8,rng:2.8},
+ schatten:{n:'Schatten',c:'#4b3f5c',hi:'#b9a6d6',lo:'#17121e',dmg:8,cd:1,rng:3.2},
+ wind:{n:'Wind',c:'#22b0a0',hi:'#c4f7ef',lo:'#0c5850',dmg:5,cd:.5,rng:3.2},
+ dorn:{n:'Dorn',c:'#ee5f78',hi:'#ffc7d0',lo:'#7a1d30',dmg:8,cd:1.1,rng:3.3}
 };
 const TKEYS=Object.keys(TYPES);
 const SPECIALS={
@@ -254,8 +258,35 @@ const SPECIALS={
  sonne:{n:'Sonnenbrecher',c:'#ffab00',c2:'#fff6c4',p:12,adv:1,fx:'Gewaltige Explosion mit kritischen Treffern',parts:[['glut',5],['quarz',4],['blitz',3]],
   s:{dmg:1500,cd:2.2,rng:4.4,splash:2,sp:1,crit:[.2,3]}},
  nullp:{n:'Nullpunkt',c:'#4a2c70',c2:'#d2b0ff',p:4,adv:1,fx:'Frisst 3 % der Lebenskraft je Treffer, ignoriert Rüstung',parts:[['echo',5],['gift',4],['frost',3]],
-  s:{dmg:160,cd:.55,rng:4,pct:.03,slow:[.3,1.5],pierce:1}}
+  s:{dmg:160,cd:.55,rng:4,pct:.03,slow:[.3,1.5],pierce:1}},
+ nacht:{n:'Nachtschleier',c:'#5b4a78',c2:'#d9c8ff',p:6,fx:'Schwächungsfeld: Gegner im Umkreis verlieren Rüstung',parts:[['schatten',3],['echo',1],['gift',2]],
+  s:{dmg:60,cd:.9,rng:3.4,shred:[.1,.35],aShred:.25}},
+ wirbel:{n:'Wirbelsturm',c:'#2fc4b2',c2:'#ffffff',p:5,fx:'Sehr schnelle Angriffe, wirft Gegner oft zurück',parts:[['wind',3],['frost',1],['dorn',2]],
+  s:{dmg:45,cd:.35,rng:3.4,push:[.22,.9],slow:[.25,1.5],air:2}},
+ dornen:{n:'Dornenkranz',c:'#f0627a',c2:'#d4f6a8',p:9,fx:'Giftige Dornen auf bis zu 6 Ziele',parts:[['dorn',3],['gift',1],['wind',2]],
+  s:{dmg:55,cd:1,rng:3.6,multi:6,poison:[25,4]}},
+ obsid:{n:'Obsidianklinge',c:'#3a3046',c2:'#ff8a5c',p:4,fx:'Wuchtige kritische Treffer, bricht Rüstung',parts:[['schatten',3],['quarz',2],['glut',1]],
+  s:{dmg:260,cd:1.6,rng:3.8,crit:[.3,3.5],shred:[.08,.3]}},
+ stern:{n:'Sternsplitter',c:'#ff9ab0',c2:'#fffbe0',p:8,fx:'Splitter auf 4 Ziele mit kritischen Treffern',parts:[['dorn',3],['quarz',1],['blitz',2]],
+  s:{dmg:70,cd:.9,rng:3.6,multi:4,crit:[.2,3]}},
+ auge:{n:'Sturmauge',c:'#3fd3c2',c2:'#e3ceff',p:7,fx:'Holt Flieger vom Himmel, Tempo-Aura für Nachbarn',parts:[['wind',3],['echo',2],['quarz',1]],
+  s:{dmg:50,cd:.45,rng:3.6,air:3,aSpd:.3,aR:2.2}},
+ finster:{n:'Mondfinsternis',c:'#2f2547',c2:'#ff6fd0',p:10,adv:1,fx:'Schattenwelle trifft alle im Umkreis und bricht Rüstung',parts:[['schatten',5],['dorn',4],['gift',3]],
+  s:{dmg:400,cd:1.2,rng:3.6,mode:'pulse',shred:[.15,.4]}},
+ orkan:{n:'Orkanherz',c:'#18a999',c2:'#fff2a8',p:9,adv:1,fx:'Kettenblitz auf 7 Ziele, wirft Gegner zurück',parts:[['wind',5],['blitz',4],['glut',3]],
+  s:{dmg:900,cd:1,rng:4,mode:'chain',chain:6,fall:.9,push:[.3,1.2]}},
+ kherz:{n:'Kristallherz',c:'#ff7a3c',c2:'#bdf0ff',p:12,m:1,fx:'Feuer und Eis: Explosion, Brand und starke Verlangsamung',parts:[['@magma'],['@gletscher'],['quarz',4]],
+  s:{dmg:2000,cd:1.6,rng:4.4,splash:1.8,sp:1,slow:[.5,3],crit:[.25,3],burn:[150,3]}},
+ gewitter:{n:'Gewitterfront',c:'#ffe14d',c2:'#2fc4b2',p:10,m:1,fx:'Kettenblitz auf 9 Ziele, betäubt und wirft zurück',parts:[['@sturm'],['@wirbel'],['blitz',5]],
+  s:{dmg:1100,cd:.8,rng:4.4,mode:'chain',chain:8,fall:.92,stun:[.2,.6],push:[.2,1]}},
+ sprisma:{n:'Schattenprisma',c:'#c86cff',c2:'#2f2547',p:6,m:1,fx:'Strahl bis ×6 auf einem Ziel, löscht dessen Rüstung',parts:[['@prisma'],['@nacht'],['echo',5]],
+  s:{dmg:700,cd:0,rng:4.6,mode:'beam',ramp:.8,rampMax:6,shred:[.4,.4]}}
 };
+const isSp=p=>p[0][0]==='@',partKey=p=>isSp(p)?p[0]:p[0]+p[1];
+const partMatch=(p,o)=>isSp(p)?o.sp===p[0].slice(1):(!o.sp&&o.type===p[0]&&o.tier===p[1]);
+const partName=p=>isSp(p)?SPECIALS[p[0].slice(1)].n:TYPES[p[0]].n+' '+ROMAN[p[1]-1];
+const partCol=p=>isSp(p)?SPECIALS[p[0].slice(1)].c:TYPES[p[0]].c;
+const GROUPS=['','Fusionen','Starke Fusionen','Meisterstücke'],grpOf=r=>r.m?3:r.adv?2:1;
 const RECIPES=Object.entries(SPECIALS).map(([id,v])=>({id,...v}));
 const KINDS={
  lauf:{n:'Läufer',d:'Gewöhnliche Krabbler.',hp:1,spd:1,cnt:12,gap:.8,gold:1,r:.26,col:'#5a3360',sh:'bug'},
@@ -392,6 +423,9 @@ function baseStats(t){
  if(t.type==='blitz'){s.mode='chain';s.chain=2+Math.floor((k-1)/2);s.fall=.8}
  if(t.type==='quarz'){s.crit=[.2+.02*k,2.5+.25*k];s.pierce=1}
  if(t.type==='echo'){s.mark=[.08+.03*k,3];s.aSpd=.06+.04*k;s.aR=1.6}
+ if(t.type==='schatten')s.shred=[.04+.01*k,.3];
+ if(t.type==='wind'){s.air=2;s.push=[.08+.01*k,.7]}
+ if(t.type==='dorn')s.multi=2+Math.floor((k-1)/2);
  return s;
 }
 function rawStats(t){
@@ -431,13 +465,13 @@ function mergeAdd(t){
  return n>=4?2:n>=2?1:0;
 }
 function fusionsFor(t){
- if(!t||t.sp||(t.cur&&S.phase!=='choose'))return[];
- const pool=S.towers.filter(o=>o!==t&&!o.sp&&(!o.cur||S.phase==='choose'));const out=[];
+ if(!t||(t.cur&&S.phase!=='choose'))return[];
+ const pool=S.towers.filter(o=>o!==t&&(!o.cur||S.phase==='choose'));const out=[];
  for(const Rc of RECIPES){
-  const idx=Rc.parts.findIndex(([ty,ti])=>ty===t.type&&ti===t.tier);if(idx<0)continue;
+  const idx=Rc.parts.findIndex(p=>partMatch(p,t));if(idx<0)continue;
   const used=[t];let ok=true;
-  for(let j=0;j<3;j++){if(j===idx)continue;const[ty,ti]=Rc.parts[j];
-   const c=pool.filter(o=>o.type===ty&&o.tier===ti&&!used.includes(o)).sort((a,b)=>(b.cur?1:0)-(a.cur?1:0));
+  for(let j=0;j<3;j++){if(j===idx)continue;const pp=Rc.parts[j];
+   const c=pool.filter(o=>partMatch(pp,o)&&!used.includes(o)).sort((a,b)=>(b.cur?1:0)-(a.cur?1:0));
    if(!c.length){ok=false;break}used.push(c[0])}
   if(ok)out.push({R:Rc,parts:used});
  }
@@ -454,7 +488,7 @@ function doMerge(t){const a=mergeAdd(t);if(!a)return;const twin=S.placed.map(byI
  ring(t.x,t.y,.2,1.2,TYPES[t.type].c,.6);finish(t);vib([20,40,20]);toast('Verschmolzen zu '+tName(t)+' · '+TIER[t.tier-1]+'.')}
 function doFuse(t,f){
  if(!f)return;const anyCur=f.parts.some(p=>p.cur);
- for(const p of f.parts)if(p!==t){F.push({t:'link',x0:p.x,y0:p.y,x1:t.x,y1:t.y,col:TYPES[p.type].c,life:.6,max:.6});rockify(p)}
+ for(const p of f.parts)if(p!==t){F.push({t:'link',x0:p.x,y0:p.y,x1:t.x,y1:t.y,col:p.sp?SPECIALS[p.sp].c:TYPES[p.type].c,life:.6,max:.6});rockify(p)}
  t.sp=f.R.id;t.lvl=1;t.cd=0;ring(t.x,t.y,.2,1.6,f.R.c,.8);burst(t.x,t.y,f.R.c,24,2.4);vib([30,50,30,50,60]);
  if(anyCur)finish(t);else{sel={t};refreshAll();save()}
  toast(f.R.n+' entsteht!');
@@ -462,7 +496,7 @@ function doFuse(t,f){
 function twinFor(t){if(!t||t.cur||t.sp||t.tier>=6)return null;let best=null,bd=1e9;for(const o of S.towers){if(o===t||o.cur||o.sp||o.type!==t.type||o.tier!==t.tier)continue;const d=Math.hypot(o.x-t.x,o.y-t.y);if(d<bd){bd=d;best=o}}return best}
 function doFieldMerge(t){const o=twinFor(t);if(!o)return;F.push({t:'link',x0:o.x,y0:o.y,x1:t.x,y1:t.y,col:TYPES[t.type].c,life:.5,max:.5});rockify(o);t.tier++;
  ring(t.x,t.y,.2,1.2,TYPES[t.type].c,.6);vib([20,40,20]);sel={t};refreshAll();save();toast('Verschmolzen zu '+tName(t)+' · '+TIER[t.tier-1]+'.')}
-function upNeed(t){if(!t||!t.sp||t.lvl>=3)return null;const[ty,ti]=SPECIALS[t.sp].parts[0];return[ty,Math.min(6,ti+t.lvl)]}
+function upNeed(t){if(!t||!t.sp||t.lvl>=3)return null;const[ty,ti]=SPECIALS[t.sp].parts.find(p=>!isSp(p));return[ty,Math.min(6,ti+t.lvl)]}
 function upCrystal(t){const n=upNeed(t);if(!n)return null;let best=null,bs=1e9;for(const o of S.towers){if(o.cur||o.sp||o.type!==n[0]||o.tier<n[1])continue;const sc=o.tier*100+Math.hypot(o.x-t.x,o.y-t.y);if(sc<bs){bs=sc;best=o}}return best}
 function doUp(t){const o=upCrystal(t);if(!o){const n=upNeed(t);if(n)toast('Dafür fehlt ein '+TYPES[n[0]].n+' '+ROMAN[n[1]-1]+' auf dem Feld.');return}
  F.push({t:'link',x0:o.x,y0:o.y,x1:t.x,y1:t.y,col:TYPES[o.type].c,life:.6,max:.6});rockify(o);t.lvl++;ring(t.x,t.y,.3,1.4,SPECIALS[t.sp].c2,.6);vib([30,50,30]);sel={t};refreshAll();save();toast(tName(t)+' ausgebaut.')}
@@ -483,7 +517,7 @@ function startWave(){
 function spawn(){
  const D=W.def,K=D.K,r=K.fly?R.air:R.ground;
  E.push({k:D.k,K,hp:D.hp,max:D.hp,spd:D.spd*(.94+Math.random()*.12),armor:D.armor,gold:D.gold,lives:D.lives,route:r,d:0,seg:0,x:r.pts[0][0],y:r.pts[0][1],ang:Math.PI/2,
-  slowA:0,slowT:0,aSlow:0,stunT:0,markA:0,markT:0,poison:null,burn:null,ph:Math.random()*6,boss:D.k==='boss',dead:false,hitT:0});
+  slowA:0,slowT:0,aSlow:0,shred:0,shredT:0,aShred:0,stunT:0,markA:0,markT:0,poison:null,burn:null,ph:Math.random()*6,boss:D.k==='boss',dead:false,hitT:0});
 }
 function endWave(){
  const bonus=8+S.wave;S.gold+=bonus;
@@ -496,7 +530,7 @@ function lose(){S.phase='over';setBest(S.wave-1);CHK=null;lockWake(false);vib([8
 
 /* ===== Kampf ===== */
 function dealDamage(e,amt,src,pierce){
- if(e.dead)return;amt*=(1-(pierce?0:e.armor))*(1+(e.markT>0?e.markA:0));e.hp-=amt;e.hitT=.12;
+ if(e.dead)return;const arm=e.armor-Math.max(e.shredT>0?e.shred:0,e.aShred||0);amt*=(1-(pierce?Math.min(0,arm):arm))*(1+(e.markT>0?e.markA:0));e.hp-=amt;e.hitT=.12;
  if(src)src.dmg+=amt;if(e.hp<=0)kill(e,src);
 }
 function kill(e,src){
@@ -508,6 +542,8 @@ function applyHit(t,s,e,mult){
  if(e.dead)return;let dmg=s.dmg*mult,crit=false;
  if(s.crit&&Math.random()<s.crit[0]){dmg*=s.crit[1];crit=true}
  if(s.pct)dmg+=e.hp*(e.boss?s.pct/2:s.pct);
+ if(s.air&&e.K.fly)dmg*=s.air;
+ if(s.shred){e.shred=Math.min(s.shred[1],(e.shredT>0?e.shred:0)+s.shred[0]);e.shredT=4}
  if(s.mark&&(e.markT<=0||e.markA<=s.mark[0])){e.markA=s.mark[0];e.markT=s.mark[1]}
  dealDamage(e,dmg,t,s.pierce);
  if(crit)txt(e.x,e.y-.45,'Krit!',s.col2||'#fff');
@@ -516,8 +552,10 @@ function applyHit(t,s,e,mult){
  if(s.poison&&(!e.poison||e.poison.t<=0||e.poison.dps<=s.poison[0]*mult))e.poison={dps:s.poison[0]*mult,t:s.poison[1],src:t};
  if(s.burn&&(!e.burn||e.burn.t<=0||e.burn.dps<=s.burn[0]))e.burn={dps:s.burn[0],t:s.burn[1],src:t};
  if(s.stun&&Math.random()<s.stun[0])e.stunT=Math.max(e.stunT,e.boss?s.stun[1]/2:s.stun[1]);
+ if(s.push&&Math.random()<s.push[0]){e.d=Math.max(0,e.d-(e.boss?s.push[1]/2:s.push[1]));e.seg=0}
 }
 function target(t,r){let best=null,bp=-1;for(const e of E){if(e.dead)continue;const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r*r){const p=e.d/e.route.len;if(p>bp){bp=p;best=e}}}return best}
+function targetsN(t,r,n){const a=[];for(const e of E){if(e.dead)continue;const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r*r)a.push(e)}a.sort((x,y)=>y.d/y.route.len-x.d/x.route.len);return a.slice(0,n)}
 function chain(t,s,first){
  const hit=[first],pts=[[t.x,t.y-.2],[first.x,first.y]];applyHit(t,s,first,1);let cur=first,mult=1;
  for(let j=0;j<s.chain;j++){mult*=s.fall;let nb=null,bd=2.2*2.2;
@@ -527,11 +565,11 @@ function chain(t,s,first){
 }
 function update(dt){
  if(W.spawned<W.def.cnt){W.spawnT-=dt;if(W.spawnT<=0){spawn();W.spawned++;W.spawnT=W.def.gap}}
- for(const e of E)e.aSlow=0;
- for(const t of S.towers){if(t.cur||!t.s.aSlow)continue;const r2=t.s.rng*t.s.rng;for(const e of E){const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r2)e.aSlow=Math.max(e.aSlow,t.s.aSlow)}}
+ for(const e of E){e.aSlow=0;e.aShred=0}
+ for(const t of S.towers){if(t.cur||!(t.s.aSlow||t.s.aShred))continue;const r2=t.s.rng*t.s.rng;for(const e of E){const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r2){if(t.s.aSlow)e.aSlow=Math.max(e.aSlow,t.s.aSlow);if(t.s.aShred)e.aShred=Math.max(e.aShred,t.s.aShred)}}}
  for(const e of E){
   if(e.dead)continue;
-  if(e.slowT>0)e.slowT-=dt;if(e.markT>0)e.markT-=dt;if(e.hitT>0)e.hitT-=dt;
+  if(e.slowT>0)e.slowT-=dt;if(e.markT>0)e.markT-=dt;if(e.shredT>0)e.shredT-=dt;if(e.hitT>0)e.hitT-=dt;
   let v=e.spd*(1-Math.min(.75,Math.max(e.slowT>0?e.slowA:0,e.aSlow)));
   if(e.stunT>0){e.stunT-=dt;v=0}
   e.d+=v*dt;e.ph+=dt*(4+v*3);
@@ -549,7 +587,7 @@ function update(dt){
   if(t.cur)continue;const s=t.s;
   if(s.mode==='beam'){
    let tg=t.bt;if(!tg||tg.dead||Math.hypot(tg.x-t.x,tg.y-t.y)>s.rng){const n=target(t,s.rng);if(n!==tg)t.ramp=1;tg=n;t.bt=tg}
-   if(tg){t.ramp=Math.min(s.rampMax,t.ramp+s.ramp*dt);dealDamage(tg,s.dmg*t.ramp*dt,t,false)}else t.ramp=1;
+   if(tg){t.ramp=Math.min(s.rampMax,t.ramp+s.ramp*dt);if(s.shred){tg.shred=Math.max(tg.shredT>0?tg.shred:0,s.shred[1]);tg.shredT=1}dealDamage(tg,s.dmg*t.ramp*dt,t,false)}else t.ramp=1;
    continue;
   }
   t.cd-=dt;if(t.cd>0)continue;
@@ -560,7 +598,7 @@ function update(dt){
   const tg=target(t,s.rng);if(!tg){t.cd=0;continue}
   t.cd=s.cd;
   if(s.mode==='chain')chain(t,s,tg);
-  else P.push({x:t.x,y:t.y-.2,px:t.x,py:t.y-.2,tg,tx:tg.x,ty:tg.y,t,s,v:t.sp?13:11});
+  else for(const e of s.multi?targetsN(t,s.rng,s.multi):[tg])P.push({x:t.x,y:t.y-.2,px:t.x,py:t.y-.2,tg:e,tx:e.x,ty:e.y,t,s,v:t.sp?13:11});
  }
  for(const p of P){
   if(p.tg&&!p.tg.dead){p.tx=p.tg.x;p.ty=p.tg.y}
@@ -629,6 +667,17 @@ function drawGem(c,type,tier){
  }else if(type==='echo'){
   const R=r*.92,pts=[];for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;pts.push([Math.cos(a)*R,Math.sin(a)*R])}faceted(c,B,pts,0,0);
   c.strokeStyle=B.hi;c.lineWidth=.04;c.beginPath();c.arc(0,0,R*.48,0,7);c.stroke();c.fillStyle=B.hi;c.beginPath();c.arc(0,0,R*.16,0,7);c.fill();
+ }else if(type==='schatten'){
+  const pts=[[0,-r*1.2],[r*.58,-r*.35],[r*.42,r*.62],[-r*.42,r*.62],[-r*.58,-r*.35]];faceted(c,B,pts,0,-r*.1);
+  c.strokeStyle=alpha(B.hi,.95);c.lineWidth=.035;c.beginPath();c.moveTo(-r*.22,-r*.55);c.lineTo(-r*.06,-r*.95);c.stroke();
+ }else if(type==='wind'){
+  const pts=[[0,-r*1.08],[r*.9,r*.58],[-r*.9,r*.58]];faceted(c,B,pts,0,r*.08);
+  c.strokeStyle=B.hi;c.lineWidth=.04;c.beginPath();c.arc(0,r*.14,r*.3,Math.PI*.9,Math.PI*2.4);c.stroke();
+ }else if(type==='dorn'){
+  for(let q=0;q<7;q++){const a=(q-3)*.42,L=r*(q===3?1.2:.78+.12*(3-Math.abs(q-3))/3);c.save();c.translate(0,r*.4);c.rotate(a);
+   poly(c,[[-r*.12,0],[0,-L],[r*.02,0]]);c.fillStyle=B.hi;c.fill();poly(c,[[r*.02,0],[0,-L],[r*.12,0]]);c.fillStyle=B.c;c.fill();
+   poly(c,[[-r*.12,0],[0,-L],[r*.12,0]]);c.strokeStyle=B.lo;c.stroke();c.restore()}
+  c.fillStyle=B.lo;c.beginPath();c.arc(0,r*.4,r*.2,0,7);c.fill();
  }
  if(tier>=6){c.strokeStyle='#ffe08a';c.lineWidth=.03;c.beginPath();c.arc(0,0,r*1.25,0,7);c.stroke()}
  pips(c,tier,B.lo,'#fff8ec');
@@ -642,6 +691,7 @@ function drawSpecial(c,id,lvl){
  for(let k=0;k<pts.length;k++){const a=pts[k],b=pts[(k+1)%pts.length];const ang=Math.atan2((a[1]+b[1])/2,(a[0]+b[0])/2),t=(Math.cos(ang+2.36)+1)/2;poly(c,[[0,0],a,b]);c.fillStyle=mix(dk,B.c2,.25+t*.7);c.fill()}
  poly(c,pts);c.lineWidth=.03;c.strokeStyle=dk;c.stroke();
  const g2=c.createRadialGradient(-.05,-.06,0,0,0,r*.36);g2.addColorStop(0,'#fff');g2.addColorStop(.5,B.c2);g2.addColorStop(1,B.c);c.fillStyle=g2;c.beginPath();c.arc(0,0,r*.34,0,7);c.fill();c.strokeStyle=dk;c.stroke();
+ if(B.m){c.strokeStyle='#ffd56e';c.lineWidth=.04;c.beginPath();c.arc(0,0,r*1.1,0,7);c.stroke()}
  pips(c,lvl,'#ffd56e',dk);
 }
 function sprite(key,fn){
@@ -738,6 +788,7 @@ function drawEnemy(e){
  if(e.poison&&e.poison.t>0){c.fillStyle='#8be04a';for(let k=0;k<3;k++){const a=e.ph+k*2.1;c.beginPath();c.arc(e.x+Math.cos(a)*(r+.08),e.y+Math.sin(a)*(r+.08),.045,0,7);c.fill()}}
  if(e.burn&&e.burn.t>0){c.fillStyle='#ffa53a';for(let k=0;k<2;k++){const a=-e.ph*1.3+k*3.1;c.beginPath();c.arc(e.x+Math.cos(a)*(r+.05),e.y+Math.sin(a)*(r+.05)-.05,.05,0,7);c.fill()}}
  if(e.stunT>0){c.fillStyle='#fff2a8';for(let k=0;k<3;k++){const a=RT*6+k*2.1;c.beginPath();c.arc(e.x+Math.cos(a)*.18,yb-.08+Math.sin(a)*.05,.04,0,7);c.fill()}}
+ if((e.shredT>0&&e.shred>0)||e.aShred>0){c.fillStyle='#7a5ea3';poly(c,[[e.x-.38,yb-.03],[e.x-.29,yb+.12],[e.x-.47,yb+.12]]);c.fill()}
  if(e.markT>0){c.fillStyle='#c9a2ff';poly(c,[[e.x+.32,yb-.02],[e.x+.38,yb+.06],[e.x+.32,yb+.14],[e.x+.26,yb+.06]]);c.fill()}
  if(e.hp<e.max){const w=e.boss?1.1:.66,f=Math.max(0,e.hp/e.max);c.fillStyle='rgba(20,10,5,.6)';c.fillRect(e.x-w/2-.02,yb-.02,w+.04,.11);c.fillStyle=f>.5?'#63d27c':f>.25?'#f2c230':'#ff5a3c';c.fillRect(e.x-w/2,yb,w*f,.07)}
 }
@@ -857,13 +908,18 @@ function effects(s){
  if(s.aSpd)L.push(`Aura: Nachbarn ${pct(s.aSpd)} schneller`+(s.aDmg?`, ${pct(s.aDmg)} mehr Schaden`:''));
  if(s.stun)L.push(`${pct(s.stun[0])} Chance zu betäuben`);
  if(s.pct)L.push(`Zusätzlich ${pct(s.pct)} der aktuellen Lebenskraft (Bosse die Hälfte)`);
+ if(s.multi)L.push(`Schießt auf ${s.multi} Ziele gleichzeitig`);
+ if(s.air)L.push(`×${s.air} Schaden gegen Flieger`);
+ if(s.push)L.push(`${pct(s.push[0])} Chance, Gegner ${dec(s.push[1])} Felder zurückzuwerfen`);
+ if(s.shred)L.push(s.mode==='beam'?`Senkt die Rüstung des Ziels um ${pct(s.shred[1])}`:`Bricht Rüstung: −${pct(s.shred[0])} je Treffer, bis −${pct(s.shred[1])}`);
+ if(s.aShred)L.push(`Schwächungsfeld: Gegner im Umkreis haben ${pct(s.aShred)} weniger Rüstung`);
  return L;
 }
 function renderSel(){
  const el=$('selBody'),t=selT();
  if(selRock()){el.innerHTML=`<p><b>Fels</b></p><p class="muted">Versperrt den Weg wie ein Kristall, schießt aber nicht.</p><div class="acts">${S.phase==='wave'?'<span class="muted">Entfernen geht nur zwischen den Wellen.</span>':btn('rock','Fels entfernen')}</div>`;return}
  if(!t){el.innerHTML=`<p class="muted">Tippe auf einen Kristall, um Werte und Aktionen zu sehen, oder auf einen Fels, um ihn zu entfernen.</p>`;return}
- const s=t.s,sub=t.sp?'Fusionsturm · Ausbau '+t.lvl+' von 3':TIER[t.tier-1]+(t.cur?' · neu gesetzt':'');
+ const s=t.s,sub=t.sp?(SPECIALS[t.sp].m?'Meisterstück':'Fusionsturm')+' · Ausbau '+t.lvl+' von 3':TIER[t.tier-1]+(t.cur?' · neu gesetzt':'');
  const ic=t.sp?`s:${t.sp}:${t.lvl}`:`${t.type}:${t.tier}`;
  const buff=(t.bSpd||t.bDmg)?`<dt>Aura</dt><dd>${[t.bSpd?'+'+pct(t.bSpd)+' Tempo':'',t.bDmg?'+'+pct(t.bDmg)+' Schaden':''].filter(Boolean).join(', ')}</dd>`:'';
  el.innerHTML=`<div class="selhead"><canvas data-ic="${ic}"></canvas><div><b>${tName(t)}</b><span class="muted">${sub}</span></div></div>
@@ -890,10 +946,13 @@ function renderMine(){
 }
 let bookKey='';
 function renderBook(){
- const have=new Set(S.towers.filter(t=>!t.sp).map(t=>t.type+t.tier)),ready=RECIPES.filter(r=>r.parts.every(([ty,ti])=>have.has(ty+ti)));
+ const have=new Set(S.towers.map(t=>t.sp?'@'+t.sp:t.type+t.tier)),ready=RECIPES.filter(r=>r.parts.every(p=>have.has(partKey(p))));
  $('tb-rec').classList.toggle('hot',ready.length>0);
  const key=[...have].sort().join()+(COL.dark?1:0);if(key===bookKey)return;bookKey=key;
- $('recipes').innerHTML=RECIPES.map(r=>{const own=r.parts.map(([ty,ti])=>have.has(ty+ti));return`<div class="rec${own.every(Boolean)?' rdy':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}</b><small>${r.fx}. Ausbau mit ${TYPES[r.parts[0][0]].n} ${ROMAN[Math.min(6,r.parts[0][1]+1)-1]}, dann ${ROMAN[Math.min(6,r.parts[0][1]+2)-1]}.</small><div class="chips">${r.parts.map(([ty,ti],j)=>`<span class="chip${own[j]?' own':''}" style="--c:${TYPES[ty].c}"><i></i>${TYPES[ty].n} ${ROMAN[ti-1]}</span>`).join('')}</div></div></div>`}).join('');
+ let g0=0;
+ $('recipes').innerHTML=RECIPES.map(r=>{const own=r.parts.map(p=>have.has(partKey(p))),gp=r.parts.find(p=>!isSp(p)),g=grpOf(r);
+  const head=g!==g0?(g0=g,`<h3 class="rgrp">${GROUPS[g]}</h3>${g===3?'<p class="muted">Zwei Fusionstürme und ein Kristall ergeben ein Meisterstück.</p>':''}`):'';
+  return head+`<div class="rec${own.every(Boolean)?' rdy':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}</b><small>${r.fx}. Ausbau mit ${TYPES[gp[0]].n} ${ROMAN[Math.min(6,gp[1]+1)-1]}, dann ${ROMAN[Math.min(6,gp[1]+2)-1]}.</small><div class="chips">${r.parts.map((p,j)=>`<span class="chip${own[j]?' own':''}" style="--c:${partCol(p)}"><i></i>${partName(p)}</span>`).join('')}</div></div></div>`}).join('');
  paintIcons($('recipes'));
 }
 let lastStat='';

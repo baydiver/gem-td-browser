@@ -54,7 +54,7 @@ Die gepunktete Linie zeigt den aktuellen Weg. Tippst du ein freies Feld zum erst
 
 ## Kristalle
 
-Es gibt sechs Sorten. Die Werte gelten für Stufe I.
+Es gibt neun Sorten. Die Werte gelten für Stufe I.
 
 | Sorte | Schaden | Angriffe je s | Reichweite | Besonderheit |
 |---|---|---|---|---|
@@ -64,6 +64,9 @@ Es gibt sechs Sorten. Die Werte gelten für Stufe I.
 | Blitz | 9 | 0,91 | 3,0 | Kettenblitz auf 2 weitere Ziele, ab Stufe III 3, ab Stufe V 4 |
 | Quarz | 14 | 0,71 | 3,6 | Chance auf kritische Treffer, ignoriert Rüstung |
 | Echo | 6 | 1,25 | 2,8 | Markiert Ziele (sie nehmen mehr Schaden) und macht die 8 Nachbarfelder schneller |
+| Schatten | 8 | 1,00 | 3,2 | Bricht Rüstung: jeder Treffer senkt sie für 4 s, bis −30 %. Unter null nimmt der Gegner Zusatzschaden |
+| Wind | 5 | 2,00 | 3,2 | Sehr schnell, doppelter Schaden gegen Flieger, wirft Gegner manchmal zurück |
+| Dorn | 8 | 0,91 | 3,3 | Schießt auf 2 Ziele gleichzeitig, ab Stufe III auf 3, ab Stufe V auf 4 |
 
 ### Stufen
 
@@ -90,7 +93,9 @@ Liegen drei bestimmte Kristalle gleichzeitig auf dem Feld, kannst du sie zu eine
 
 - Zutaten können ältere Kristalle sein oder Kristalle aus der laufenden Runde. Ist ein neuer Kristall der Runde beteiligt, zählt die Fusion als deine Wahl für diese Runde, und die übrigen neuen Kristalle werden zu Fels.
 - Fusionen nur aus älteren Kristallen gehen jederzeit, auch während einer Welle.
-- Fusionstürme lassen sich **zweimal ausbauen**, und zwar mit Kristallen statt mit Gold. Gebraucht wird ein Kristall der ersten Zutat, eine Stufe höher als im Rezept, beim zweiten Ausbau zwei Stufen höher. Ein höherer Kristall derselben Sorte geht auch. Er wird dabei zu Fels. Jeder Ausbau bringt ×1,8 Schaden und etwas mehr Reichweite.
+- Fusionstürme lassen sich **zweimal ausbauen**, und zwar mit Kristallen statt mit Gold. Gebraucht wird ein Kristall der ersten Kristall-Zutat, eine Stufe höher als im Rezept, beim zweiten Ausbau zwei Stufen höher. Ein höherer Kristall derselben Sorte geht auch. Er wird dabei zu Fels. Jeder Ausbau bringt ×1,8 Schaden und etwas mehr Reichweite.
+
+### Einfache Fusionen
 
 | Fusionsturm | Zutaten | Wirkung | Ausbau |
 |---|---|---|---|
@@ -100,8 +105,31 @@ Liegen drei bestimmte Kristalle gleichzeitig auf dem Feld, kannst du sie zu eine
 | Fäulnisblüte | Gift III, Echo II, Blitz I | Giftwelle trifft alle Gegner im Umkreis | Gift IV, dann Gift V |
 | Prismenauge | Quarz III, Blitz II, Echo II | Strahl, der auf demselben Ziel bis ×4 stärker wird | Quarz IV, dann Quarz V |
 | Resonanzsäule | Echo III, Frost I, Gift II | Aura: Türme in der Nähe treffen härter und schneller | Echo IV, dann Echo V |
+| Nachtschleier | Schatten III, Echo I, Gift II | Schwächungsfeld: Gegner im Umkreis verlieren Rüstung | Schatten IV, dann Schatten V |
+| Wirbelsturm | Wind III, Frost I, Dorn II | Sehr schnelle Angriffe, wirft Gegner oft zurück | Wind IV, dann Wind V |
+| Dornenkranz | Dorn III, Gift I, Wind II | Giftige Dornen auf bis zu 6 Ziele | Dorn IV, dann Dorn V |
+| Obsidianklinge | Schatten III, Quarz II, Glut I | Wuchtige kritische Treffer, bricht Rüstung | Schatten IV, dann Schatten V |
+| Sternsplitter | Dorn III, Quarz I, Blitz II | Splitter auf 4 Ziele mit kritischen Treffern | Dorn IV, dann Dorn V |
+| Sturmauge | Wind III, Echo II, Quarz I | Holt Flieger vom Himmel, Tempo-Aura für Nachbarn | Wind IV, dann Wind V |
+
+### Starke Fusionen
+
+| Fusionsturm | Zutaten | Wirkung | Ausbau |
+|---|---|---|---|
 | Sonnenbrecher | Glut V, Quarz IV, Blitz III | Gewaltige Explosion mit kritischen Treffern | Glut VI, dann Glut VI |
 | Nullpunkt | Echo V, Gift IV, Frost III | Frisst 3 % der Lebenskraft je Treffer, ignoriert Rüstung | Echo VI, dann Echo VI |
+| Mondfinsternis | Schatten V, Dorn IV, Gift III | Schattenwelle trifft alle im Umkreis und bricht Rüstung | Schatten VI, dann Schatten VI |
+| Orkanherz | Wind V, Blitz IV, Glut III | Kettenblitz auf 7 Ziele, wirft Gegner zurück | Wind VI, dann Wind VI |
+
+### Meisterstücke
+
+Zwei bestimmte Fusionstürme und ein Kristall ergeben ein Meisterstück. Wähle einen der beiden Fusionstürme aus und tippe auf **Fusion**. Er wird zum Meisterstück, der andere Fusionsturm und der Kristall werden zu Fels. Meisterstücke tragen einen goldenen Ring und lassen sich ebenfalls zweimal ausbauen.
+
+| Meisterstück | Zutaten | Wirkung | Ausbau |
+|---|---|---|---|
+| Kristallherz | Magmaherz, Gletscherdorn, Quarz IV | Feuer und Eis: Explosion, Brand und starke Verlangsamung | Quarz V, dann Quarz VI |
+| Gewitterfront | Sturmkrone, Wirbelsturm, Blitz V | Kettenblitz auf 9 Ziele, betäubt und wirft zurück | Blitz VI, dann Blitz VI |
+| Schattenprisma | Prismenauge, Nachtschleier, Echo V | Strahl bis ×6 auf einem Ziel, löscht dessen Rüstung | Echo VI, dann Echo VI |
 
 ## Gold und Schürfstufe
 
@@ -174,7 +202,7 @@ In der Claude-Vorschau (Artifact) speichert das Spiel zusätzlich in deinem Clau
 - Baue das Labyrinth so, dass der Weg in Schleifen an deinen stärksten Kristallen vorbeiführt.
 - Die Motten fliegen genau die geraden Linien zwischen den Wegpunkten. Lass dort ein paar Kristalle in Reichweite stehen.
 - Behalte für Fusionstürme passende höhere Kristalle, statt sie zu verschmelzen, dann kannst du sie später ausbauen.
-- Gift ist das Mittel gegen Zähe, Quarz gegen Panzerkäfer, Glut gegen Milbenschwärme.
+- Gift ist das Mittel gegen Zähe, Quarz und Schatten gegen Panzerkäfer, Glut und Dorn gegen Milbenschwärme, Wind gegen Motten.
 - Echo und Resonanzsäule wirken am besten direkt neben deinen stärksten Türmen.
 - Früh in die Schürfstufe zu investieren lohnt sich, weil höhere Stufen auch die Fusionsrezepte erreichbar machen.
 
