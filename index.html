@@ -205,7 +205,7 @@ dd{margin:0;font-weight:500}
 <div class="ov" id="ovHelp">
  <div class="dlg" role="dialog" aria-labelledby="hTitle">
   <h2 id="hTitle">Kristallwacht</h2>
-  <p>Zwei Spielarten: In der <b>Kampagne</b> hältst du 50 Wellen mit 20 Leben, danach misst ein Schadenstest dein Labyrinth. Im <b>Endlos</b>-Modus hast du 99 Leben, und die Wellen hören nicht auf. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf.</p>
+  <p>Zwei Spielarten: In der <b>Kampagne</b> hältst du 50 Wellen mit 20 Leben, danach misst ein Schadenstest dein Labyrinth. Im <b>Endlos</b>-Modus hast du 99 Leben, und die Wellen hören nicht auf. Ab Welle 50 ist jede dritte Welle gemischt. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf.</p>
   <div class="acts" id="hActs"></div>
   <p class="keys" id="hBest"></p>
   <h3 class="rgrp">So geht’s</h3>
@@ -298,6 +298,7 @@ const KINDS={
  schwarm:{n:'Milben',d:'Ein ganzer Schwarm. Flächenschaden hilft.',hp:.32,spd:1.15,cnt:28,gap:.32,gold:.5,r:.16,col:'#6e4a2c',sh:'mite'},
  flug:{n:'Motten',d:'Fliegen geradewegs von Wegpunkt zu Wegpunkt, das Labyrinth hilft nicht.',hp:.6,spd:1,cnt:10,gap:.9,gold:1.2,r:.26,col:'#463870',sh:'moth',fly:1},
  heil:{n:'Zähe',d:'Heilen sich ständig, außer sie sind vergiftet.',hp:1,spd:.9,cnt:12,gap:.8,gold:1.1,r:.28,col:'#2d5a4b',sh:'blob',regen:.025},
+ mboss:{n:'Jungkoloss',d:'Ein kleinerer Koloss. Kommt er durch, kostet das 3 Leben.',hp:5,spd:.65,cnt:1,gap:1.2,gold:8,r:.4,col:'#3a2430',sh:'golem',armor:.2,lives:3},
  teil:{n:'Spalter',d:'Zerfällt beim Tod in drei schnelle Brutlinge.',hp:1.3,spd:.85,cnt:10,gap:1,gold:1.2,r:.3,col:'#7a4a2a',sh:'egg',split:3},
  brut:{n:'Brutling',d:'Schneller Nachwuchs eines Spalters.',hp:.2,spd:1.35,cnt:0,gap:.3,gold:.4,r:.15,col:'#a8653c',sh:'mite'},
  probe:{n:'Prüfkoloss',d:'Unverwundbar. Läuft einmal durchs ganze Labyrinth, gezählt wird jeder Schaden.',hp:1,spd:.8,cnt:1,gap:1,gold:0,r:.5,col:'#5d4a86',sh:'golem',probe:1,lives:0},
@@ -547,11 +548,27 @@ function doRock(i){if(S.phase==='wave'||S.g[i]!==1)return;S.g[i]=0;burst(cx(i)+.
 
 /* ===== Wellen ===== */
 function hpAt(n){const b=n<=30?6+1.6*n**2.25:(6+1.6*30**2.25)*(n/30)**2;return b*(1.05-.15*Math.min(n,40)/40)*(n>MAXW?1.09**(n-MAXW):1)}
+function mixDef(n){
+ const base=hpAt(n),ent=(k,gap)=>{const K=KINDS[k];return{k,hp:Math.round(base*K.hp),armor:Math.min(.6,(K.armor||0)+Math.max(0,n-15)*.005),gold:Math.max(1,Math.round((1+n/6)*K.gold)),gap:gap??K.gap}};
+ const p=Math.floor(n/3)%3,seq=[];let name,desc;
+ if(p===0){const g=['lauf','flink','panzer'][Math.floor(n/9)%3];name='Boden und Luft';desc='Bodentruppen und Motten kommen gleichzeitig.';
+  for(let j=0;j<12;j++){seq.push(ent(g,.45));if(j%3!==2)seq.push(ent('flug',.45))}}
+ else if(p===1){name='Kleine Kolosse';desc='Drei Jungkolosse, dazwischen je fünf Bodengegner.';
+  for(let b=0;b<3;b++){seq.push(ent('mboss',1.2));for(let j=0;j<5;j++)seq.push(ent(j%2?'flink':'lauf',.7))}}
+ else{name='Großer Mix';desc='Panzerkäfer, Zähe und Milben durcheinander.';
+  for(let j=0;j<6;j++){seq.push(ent('panzer',.6));seq.push(ent('heil',.6));for(let q=0;q<3;q++)seq.push(ent('schwarm',.28))}}
+ const cnt={};for(const e of seq)cnt[e.k]=(cnt[e.k]||0)+1;
+ const label=Object.entries(cnt).map(([k,c])=>c+' '+KINDS[k].n).join(', ');
+ return{k:'mix',mix:true,K:{n:name,d:desc+' '+label+'.'},name,label,n,seq,cnt:seq.length,hp:Math.round(base),armor:Math.min(.6,Math.max(0,n-15)*.005),gap:.5,gold:1,lives:1,fly:seq.some(e=>KINDS[e.k].fly)};
+}
+const isMix=n=>S&&S.mode==='endlos'&&n>MAXW&&n%3===0&&n%10!==0;
+const wTitle=d=>d.mix?d.name:d.cnt+' '+d.K.n;
 function waveDef(n){
+ if(isMix(n))return mixDef(n);
  const k=n<=PLAN.length?PLAN[n-1]:(n%10===0?'boss':ENDLESS[(n*3)%ENDLESS.length]),K=KINDS[k];
  const hp=hpAt(n)*K.hp;
  const cnt=k==='boss'?(n>=MAXW?2+Math.floor((n-MAXW)/10):1):K.cnt+(n>20?2:0)+(n>40?2:0)+(n>MAXW?2:0);
- return{k,K,n,hp:Math.round(hp),cnt,spd:2*K.spd,armor:Math.min(.6,(K.armor||0)+Math.max(0,n-15)*.005),gap:K.gap,gold:Math.max(1,Math.round((1+n/6)*K.gold)),lives:K.lives||1};
+ return{k,K,n,hp:Math.round(hp),cnt,spd:2*K.spd,armor:Math.min(.6,(K.armor||0)+Math.max(0,n-15)*.005),gap:K.gap,gold:Math.max(1,Math.round((1+n/6)*K.gold)),lives:K.lives||1,fly:!!K.fly};
 }
 function startWave(){
  if(S.phase!=='ready')return;CHK=JSON.stringify(saveObj());
@@ -559,9 +576,9 @@ function startWave(){
  W={def,spawned:0,spawnT:0,killed:0,leaked:0,test:!!S.final,t:0};W.total=def.cnt;if(S.final)S.testDmg=0;E=[];P=[];S.phase='wave';setPause(false);lockWake(true);ui();
 }
 function spawn(o){
- const D=W.def,k=o&&o.k||D.k,K=KINDS[k],r=o&&o.route||(K.fly?R.air:R.ground),hp=o?o.hp:D.hp;
- E.push({k,K,hp,max:hp,spd:2*K.spd*(.94+Math.random()*.12),armor:o?o.armor:D.armor,gold:o?o.gold:D.gold,lives:K.lives||1,route:r,d:o?o.d:0,seg:0,x:o?o.x:r.pts[0][0],y:o?o.y:r.pts[0][1],ang:o?o.ang:Math.PI/2,
-  slowA:0,slowT:0,aSlow:0,shred:0,shredT:0,aShred:0,stunT:0,markA:0,markT:0,poison:null,burn:null,ph:Math.random()*6,boss:k==='boss',dead:false,hitT:0});
+ o=o||{};const D=W.def,k=o.k||D.k,K=KINDS[k],r=o.route||(K.fly?R.air:R.ground),hp=o.hp!=null?o.hp:D.hp;
+ E.push({k,K,hp,max:hp,spd:2*K.spd*(.94+Math.random()*.12),armor:o.armor!=null?o.armor:D.armor,gold:o.gold!=null?o.gold:D.gold,lives:K.lives||1,route:r,d:o.d||0,seg:0,x:o.x!=null?o.x:r.pts[0][0],y:o.y!=null?o.y:r.pts[0][1],ang:o.ang!=null?o.ang:Math.PI/2,
+  slowA:0,slowT:0,aSlow:0,shred:0,shredT:0,aShred:0,stunT:0,markA:0,markT:0,poison:null,burn:null,ph:Math.random()*6,boss:k==='boss'||k==='mboss',dead:false,hitT:0});
 }
 function endWave(){
  if(W.test){finishTest();return}
@@ -613,7 +630,7 @@ function chain(t,s,first){
  F.push({t:'bolt',pts,col:s.col,life:.2,max:.2,seed:Math.random()*99});
 }
 function update(dt){
- if(W.spawned<W.def.cnt){W.spawnT-=dt;if(W.spawnT<=0){spawn();W.spawned++;W.spawnT=W.def.gap}}
+ if(W.spawned<W.def.cnt){W.spawnT-=dt;if(W.spawnT<=0){const q=W.def.seq?W.def.seq[W.spawned]:null;spawn(q);W.spawned++;W.spawnT=q?q.gap:W.def.gap}}
  for(const e of E){e.aSlow=0;e.aShred=0}
  for(const t of S.towers){if(t.cur||!(t.s.aSlow||t.s.aShred))continue;const r2=t.s.rng*t.s.rng;for(const e of E){const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r2){if(t.s.aSlow)e.aSlow=Math.max(e.aSlow,t.s.aSlow);if(t.s.aShred)e.aShred=Math.max(e.aShred,t.s.aShred)}}}
  for(const e of E){
@@ -853,8 +870,8 @@ function draw(){
  if(rocksDirty||vk!==rockKey){renderRocks();rocksDirty=false;rockKey=vk}
  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(bg,0,0);
  ctx.setTransform(k,0,0,k,view.ox,view.oy);
- const wk=S.phase==='wave'&&W?W.def.k:waveDef(S.wave).k;
- if(KINDS[wk].fly){ctx.strokeStyle=alpha(COL.path,.4);ctx.lineWidth=.05;ctx.setLineDash([.2,.18]);ctx.beginPath();R.air.pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([])}
+ const wd=S.phase==='wave'&&W?W.def:waveDef(S.wave);
+ if(wd.fly){ctx.strokeStyle=alpha(COL.path,.4);ctx.lineWidth=.05;ctx.setLineDash([.2,.18]);ctx.beginPath();R.air.pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([])}
  const prev=hover>=0&&hoverOK&&R.preview&&(S.phase==='build'||moveT);ctx.fillStyle=alpha(COL.path,prev?.25:.55);const off=reduce.matches?0:(RT*.8)%.5;
  {const r=R.ground;let dd=.25+off,k2=0;ctx.beginPath();while(dd<r.len){while(k2<r.pts.length-2&&r.cum[k2+1]<=dd)k2++;const a=r.pts[k2],b=r.pts[k2+1],L=r.cum[k2+1]-r.cum[k2],f=L>0?(dd-r.cum[k2])/L:0,x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;ctx.moveTo(x+.055,y);ctx.arc(x,y,.055,0,7);dd+=.5}ctx.fill()}
  if(prev){ctx.strokeStyle=alpha(COL.acc,.85);ctx.lineWidth=.08;ctx.lineJoin='round';ctx.setLineDash([.22,.14]);ctx.beginPath();R.preview.pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([])}
@@ -943,7 +960,7 @@ function ui(){
  else if(S.phase==='build'){ti='Edelstein '+(S.placed.length+1)+' von 5';su=matchMedia('(pointer: fine)').matches?'Klicke auf ein freies Feld':'Zweimal tippen zum Setzen'}
  else if(S.phase==='choose'){ti='Einen behalten';su='Die anderen vier werden Fels'}
  else if(S.phase==='ready'&&S.final){ti='Finale: Schadenstest';su='Ein unverwundbarer Koloss läuft einmal durchs Labyrinth'}
- else if(S.phase==='ready'){const d=waveDef(S.wave);ti='Welle '+S.wave+': '+d.cnt+' '+d.K.n;su='je '+fmt(d.hp)+' Leben'+(d.armor>0?' · '+pct(d.armor)+' Rüstung':'')}
+ else if(S.phase==='ready'){const d=waveDef(S.wave);ti='Welle '+S.wave+': '+wTitle(d);su=d.mix?d.label:'je '+fmt(d.hp)+' Leben'+(d.armor>0?' · '+pct(d.armor)+' Rüstung':'')}
  else if(S.phase==='wave'&&W&&W.test){ti='Schadenstest läuft';su='<i id="wleft"></i>'}
  else if(S.phase==='wave'&&W){ti='Welle '+S.wave+' läuft';su='<i id="wleft"></i>'}
  else if(S.phase==='done'){ti='Schadenstest: '+fmt(S.testDmg)+' Schaden'}
@@ -1016,7 +1033,7 @@ function renderWave(){
  if(S.final||S.phase==='done'){$('waveTitle').textContent='Finale';$('waveBody').innerHTML=`<p><b>Schadenstest</b></p><p class="muted">${KINDS.probe.d} Verlangsamung zählt, Betäuben, Zurückwerfen und Prozentschaden nicht. Dein Ergebnis kommt in die Bestenliste.</p>${S.phase==='done'?`<p>Ergebnis: <b>${fmt(S.testDmg)}</b> Schaden</p>`:''}`;return}
  const n=S.phase==='wave'?S.wave+1:S.wave,d=waveDef(n),cur=S.phase==='wave'?waveDef(S.wave):null;
  $('waveTitle').textContent=S.phase==='wave'?'Danach':'Nächste Welle';
- $('waveBody').innerHTML=`<div class="wv"><b>Welle ${n}: ${d.cnt} ${d.K.n}</b><span class="muted">je ${fmt(d.hp)} Leben${d.armor>0?' · '+pct(d.armor)+' Rüstung':''}</span></div><p class="muted">${d.K.d}</p>${cur?`<p>Aktuell: ${cur.cnt} ${cur.K.n} mit je ${fmt(cur.hp)} Leben.</p>`:''}`;
+ $('waveBody').innerHTML=`<div class="wv"><b>Welle ${n}: ${wTitle(d)}</b><span class="muted">${d.mix?'gemischte Welle, ':''}je ${fmt(d.hp)} Leben${d.armor>0?' · '+pct(d.armor)+' Rüstung':''}</span></div><p class="muted">${d.K.d}</p>${cur?`<p>Aktuell: ${cur.mix?cur.name+' ('+cur.label+')':cur.cnt+' '+cur.K.n+' mit je '+fmt(cur.hp)+' Leben'}.</p>`:''}`;
 }
 function renderMine(){
  const o=ODDS[S.mine-1],c=S.mine<ODDS.length?MINECOST[S.mine-1]:0;

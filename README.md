@@ -9,6 +9,11 @@ Beim Start eines neuen Spiels wählst du:
 - **Kampagne:** 50 Wellen mit 20 Leben. Hältst du alle 50, folgt das Finale, der **Schadenstest**: Ein unverwundbarer Prüfkoloss läuft einmal durch dein ganzes Labyrinth, vom Start bis zum Tor. Jeder Schaden, den er dabei abbekommt, wird gezählt. Die Summe kommt in deine Bestenliste.
 - **Endlos:** 99 Leben, und die Wellen hören nicht auf. Ab Welle 50 werden sie mit jeder Welle stärker, alle zehn Wellen kommen mehr Kolosse. Wie viele Wellen du gehalten hast, kommt in die Endlos-Bestenliste.
 
+  Ab Welle 51 ist **jede dritte Welle gemischt** (51, 54, 57, 63 …), die Bosswellen alle zehn Wellen bleiben. Drei Muster wechseln sich ab:
+  - **Boden und Luft:** 12 Bodengegner (Läufer, Flitzer oder Panzerkäfer) und 8 Motten kommen abwechselnd, also gleichzeitig.
+  - **Kleine Kolosse:** drei Jungkolosse, kleinere Bosse, die beim Durchkommen 3 Leben kosten. Dazwischen kommen je fünf Läufer und Flitzer.
+  - **Großer Mix:** 6 Panzerkäfer, 6 Zähe und 18 Milben durcheinander.
+
 Die Bestenliste findest du im **Menü**. Sie speichert die zehn besten Ergebnisse je Modus auf deinem Gerät.
 
 ## Auf dem Smartphone installieren
@@ -162,6 +167,7 @@ Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr, und für jed
 | Zähe | Heilen sich ständig, außer sie sind vergiftet |
 | Spalter | Ab Welle 41. Zerfällt beim Tod in drei schnelle Brutlinge |
 | Koloss | Boss in jeder zehnten Welle. Kostet 5 Leben, wenn er durchkommt |
+| Jungkoloss | Nur in gemischten Endlos-Wellen. Kleinerer Boss, kostet 3 Leben |
 | Prüfkoloss | Nur im Schadenstest. Unverwundbar, läuft einmal durchs ganze Labyrinth |
 
 Ab Welle 16 tragen alle Gegner nach und nach etwas mehr Rüstung. Ab Welle 41 sind die Wellen größer, in Welle 50 kommen zwei Kolosse.
