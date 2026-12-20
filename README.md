@@ -14,7 +14,7 @@ Beim Start eines neuen Spiels wählst du:
   - **Kleine Kolosse:** drei Jungkolosse, kleinere Bosse, die beim Durchkommen 3 Leben kosten. Dazwischen kommen je fünf Läufer und Flitzer.
   - **Großer Mix:** 6 Panzerkäfer, 6 Zähe und 18 Milben durcheinander.
 
-Die Bestenliste findest du im **Menü**. Sie speichert die zehn besten Ergebnisse je Modus auf deinem Gerät.
+Die Bestenliste findest du im Menü unter **Spiel**. Sie speichert die zehn besten Ergebnisse je Modus auf deinem Gerät.
 
 ## Auf dem Smartphone installieren
 
@@ -30,13 +30,13 @@ Das Spiel ist eine Web-App (PWA) und läuft unter `https://baydiver.github.io/ge
 
 ## Die Karte
 
-Das Feld hat 25 × 37 Felder. Die Gegner kommen aus der **Quelle** im oberen Teil, laufen der Reihe nach über die Wegpunkte **1 bis 4** und wollen durch das **Tor** im unteren Teil. Um jeden Wegpunkt, auch um Quelle und Tor, liegen mindestens 6 freie Felder bis zum Rand, du kannst also rundherum bauen. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf. Du startest mit 10 Gold.
+Das Spielfeld füllt den ganzen Bildschirm und hat 21 × 33 bebaubare Felder. Oben und unten liegt außerhalb des Spielfelds ein Felsrand. Darin sitzen die **Quelle**, aus der die Gegner kommen, und das **Tor**, durch das sie das Feld verlassen wollen. Ein schmaler Gang verbindet beide mit dem Spielfeld. Felsrand, Gang und die Felder direkt am Eingang lassen sich nicht bebauen, Quelle und Tor kann man also nicht zubauen. Dazwischen laufen die Gegner der Reihe nach über die Wegpunkte **1 bis 4**. Um jeden dieser Wegpunkte liegen mindestens 6 freie Felder bis zum Rand. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf. Du startest mit 10 Gold.
 
 ## Ablauf einer Runde
 
 1. **Edelsteine setzen:** Tippe ein freies Feld einmal an, es wird markiert, und eine gestrichelte Linie zeigt den neuen Weg. Ein zweites Tippen auf dasselbe Feld setzt dort einen Edelstein, Sorte und Stufe entscheidet der Zufall. Das wiederholst du fünfmal. Mit der Maus reicht ein Klick.
-2. **Einen behalten:** Wähle einen der fünf neuen Edelsteine aus und tippe auf **Behalten**, **Verschmelzen** oder **Fusion**. Die anderen vier erstarren zu Fels.
-3. **Welle starten:** Mit **Welle starten** oder der Leertaste laufen die Gegner los. Deine Edelsteine greifen automatisch an.
+2. **Einen behalten:** Tippe einen der fünf neuen Edelsteine an. Direkt daneben erscheint ein kleines Fenster mit **Behalten**, **Verschmelzen** oder **Fusion**. Die anderen vier erstarren zu Fels.
+3. **Welle starten:** Der Knopf auf der Quelle zeigt jetzt **Start**. Antippen, dann **Welle starten**, oder die Leertaste drücken. Die Gegner laufen los. Deine Edelsteine greifen automatisch an.
 
 Während einer Welle kannst du nichts setzen, keinen Fels entfernen und nichts versetzen. Schürfstufe erhöhen, verschmelzen, veredeln, ausbauen und Fusionen aus vorhandenen Edelsteinen gehen dagegen jederzeit.
 
@@ -45,7 +45,7 @@ Während einer Welle kannst du nichts setzen, keinen Fels entfernen und nichts v
 Fels und Edelsteine blockieren das Feld, sie sind deine Mauern. Solange nichts im Weg steht, laufen die Gegner in gerader Linie von Wegpunkt zu Wegpunkt. Diese Linien bilden ein Kreuz aus Dreiecken und schneiden sich in der Mitte zweimal. Steht etwas im Weg, nehmen die Gegner den kürzesten Umweg. Je länger du den Weg machst, desto länger sind sie in Reichweite.
 
 - Den Weg ganz versperren geht nicht. Ein Feld, das ihn abschneiden würde, wird beim ersten Antippen rot markiert.
-- Wegpunkte, Quelle und Tor kannst du nicht bebauen.
+- Wegpunkte, Felsrand, Gang und die Felder am Eingang kannst du nicht bebauen.
 - Fels lässt sich zwischen den Wellen **kostenlos entfernen**: Fels antippen, dann **Fels entfernen**.
 - **Motten** fliegen geradewegs von Wegpunkt zu Wegpunkt, das Labyrinth hält sie nicht auf.
 
@@ -89,8 +89,8 @@ Liegen die Zutaten eines Rezepts gleichzeitig auf dem Feld, wählst du eine davo
 Es gibt Fusionen aus **3, 4 und 5 Edelsteinen**. **Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept:** Sieben Sorten mal fünf Stufen ergeben 35 Edelsteine, und die neun Rezepte verwenden jeden davon genau einmal. Edelsteine der Stufe VI stecken in keinem Rezept. Sie sind für sich stark und dienen zum Ausbau.
 
 - Zutaten können ältere Edelsteine sein oder solche aus der laufenden Runde. Ist ein neuer Edelstein beteiligt, zählt die Fusion als deine Wahl für diese Runde.
-- In der Auswahlphase trägt jeder neue Edelstein eine kleine Zahl, in der Leiste und auf dem Feld. **Grün** heißt: Fusion sofort möglich. **Grau** heißt: Diese Fusion hast du schon gebaut. Ein **↑** markiert doppelte Steine, die zur nächsten Stufe verschmelzen können, ausgefüllt in derselben Runde, umrandet auf dem Feld.
-- Die **Details** (Knopf **Edelstein**) listen für jeden Edelstein und Fusionsturm das passende Rezept mit Zutaten und Häkchen.
+- In der Auswahlphase trägt jeder neue Edelstein auf dem Feld eine kleine Zahl. **Grün** heißt: Fusion sofort möglich. **Grau** heißt: Diese Fusion hast du schon gebaut. Ein **↑** markiert doppelte Steine, die zur nächsten Stufe verschmelzen können, ausgefüllt in derselben Runde, umrandet auf dem Feld.
+- Die **Details** (im Fenster am Stein oder im Menü unter **Edelstein**) listen für jeden Edelstein und Fusionsturm das passende Rezept mit Zutaten und Häkchen.
 
 **Ausbau:** Fusionstürme haben fünf Ausbaustufen, jede bringt ×1,8 Schaden und etwas mehr Reichweite.
 
@@ -138,7 +138,7 @@ Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr, und für jed
 - **Schürfstufe:** bessere Edelsteine beim Setzen (Tabelle unten)
 - **Veredeln** ab Welle 20: einen Edelstein eine Stufe anheben
 - **Ausbaustufen 4 und 5** der Fusionstürme sowie alle Ausbaustufen der Meisterstücke
-- **Versetzen:** Einen vorhandenen Edelstein oder Fusionsturm auf ein anderes freies Feld setzen, zwischen den Wellen. Das erste Versetzen kostet 200 Gold, danach verdoppelt sich der Preis jedes Mal: 400, 800, 1.600 und so weiter. Antippen, **Versetzen**, dann zweimal auf das Zielfeld tippen. **Abbrechen** oder ein Tipp auf den Edelstein selbst bricht ab.
+- **Versetzen:** Einen vorhandenen Edelstein oder Fusionsturm auf ein anderes freies Feld setzen, zwischen den Wellen. Das erste Versetzen kostet 200 Gold, danach verdoppelt sich der Preis jedes Mal: 400, 800, 1.600 und so weiter. Stein antippen, im Fenster **Versetzen** wählen, dann zweimal auf das Zielfeld tippen. **Abbrechen** oder ein Tipp auf den Edelstein selbst bricht ab.
 
 | Schürfstufe | Kosten | I | II | III | IV | V | VI |
 |---|---|---|---|---|---|---|---|
@@ -178,16 +178,19 @@ Nach Welle 50 der Kampagne steht das Finale bereit. Vorher kannst du noch umbaue
 
 ## Bedienung
 
-Oben stehen Welle, Leben, Gold und Schürfstufe, rechts daneben das **Menü**: Spielregeln, Bestenliste, Installieren, Vollbild, Vibration, Neues Spiel. Unter dem Feld zeigt die Aktionsleiste, was gerade zu tun ist, mit den passenden Knöpfen.
+Das Spielfeld nimmt den ganzen Bildschirm ein, drumherum gibt es keine Leisten.
 
-**Zoomen:** Mit zwei Fingern auseinanderziehen vergrößert das Spielfeld bis zum Vierfachen, zusammenziehen verkleinert es. Im vergrößerten Feld verschiebst du die Ansicht mit einem Finger. Solange vergrößert ist, setzt **Zoom 1×** in der Aktionsleiste die Ansicht zurück. Auf dem Feld selbst liegen keine Knöpfe. Am Computer geht es mit dem Mausrad.
+- **Oben links** stehen Welle und Leben, **oben rechts** Gold und Schürfstufe. **Unten** steht, was gerade zu tun ist, etwa „Edelstein 3 von 5“ oder „Welle 12 läuft · 7 von 14 übrig“.
+- **Der Knopf auf der Quelle** öffnet das Menü. Ist die nächste Welle bereit, heißt er **Start** und pulsiert, sonst **Menü**. Ist die Quelle beim Zoomen aus dem Bild, bleibt er oben in der Mitte sichtbar.
+- **Das Menü** zeigt Welle, Leben, Gold und Schürfstufe groß an, darunter **Welle starten**, **Tempo**, **Pause** und **Zoom 1×**. Fünf Reiter führen weiter:
+  - **Edelstein:** Werte, Wirkung, Rezept und Bilanz des ausgewählten Steins
+  - **Rezepte:** das Rezeptbuch, ein grüner Punkt zeigt eine bereite Fusion
+  - **Schürfen:** Wahrscheinlichkeiten und Ausbau der Schürfstufe
+  - **Welle:** die nächste Welle oder das Finale
+  - **Spiel:** Spielregeln, Bestenliste, Installieren, Vollbild, Vibration, Neues Spiel
+- **Ein Edelstein, Turm oder Fels**, den du antippst, zeigt seine Aktionen in einem kleinen Fenster direkt daneben: Behalten, Verschmelzen, Fusion, Ausbauen, Veredeln, Versetzen, Fels entfernen und **Details**. Ein Tipp aufs freie Feld schließt es.
 
-Die vier Knöpfe ganz unten öffnen Details von unten herein:
-
-- **Edelstein:** Werte, Wirkung, Rezept und Bilanz des ausgewählten Edelsteins
-- **Rezepte:** das Rezeptbuch, ein grüner Punkt zeigt eine bereite Fusion
-- **Schürfen:** Wahrscheinlichkeiten und Ausbau der Schürfstufe, ein Punkt zeigt, dass genug Gold da ist
-- **Welle:** die nächste Welle oder das Finale
+**Zoomen:** Mit zwei Fingern auseinanderziehen vergrößert das Spielfeld bis zum Vierfachen, zusammenziehen verkleinert es. Im vergrößerten Feld verschiebst du die Ansicht mit einem Finger. **Zoom 1×** im Menü setzt die Ansicht zurück. Am Computer geht es mit dem Mausrad.
 
 Mit Tastatur:
 
