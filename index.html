@@ -79,10 +79,12 @@ kbd{display:none;font:700 12px/1 "Alegreya Sans",sans-serif;border:1px solid cur
 #dB::-webkit-scrollbar{display:none}
 #dB button{flex:none}
 .slots{display:flex;gap:4px;flex:none}
-.slot{width:36px;height:36px;min-height:36px;border-radius:9px;border:1px dashed var(--line);display:grid;place-items:center;padding:0;background:transparent}
+.slot{position:relative;width:36px;height:36px;min-height:36px;border-radius:9px;border:1px dashed var(--line);display:grid;place-items:center;padding:0;background:transparent}
 .slot.full{border:1px solid var(--line);background:var(--bg)}
 .slot.on{border:2px solid var(--acc)}
 .slot canvas{width:30px;height:30px}
+.sb{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--bg);font:700 13px/18px "Alegreya Sans",sans-serif;font-style:normal;padding:0 4px;pointer-events:none}
+.sb.rdy{background:var(--acc);color:#fff}
 .prog{flex:none;width:110px;height:10px;border-radius:5px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
 .prog i{display:block;height:100%;background:var(--acc)}
 #tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
@@ -195,7 +197,7 @@ dd{margin:0;font-weight:500}
    <li>Einen davon <b>behältst</b> du, die anderen vier erstarren zu <b>Fels</b>.</li>
    <li>Fels und Kristalle versperren den Weg. Die Gegner laufen von der Quelle oben über die Wegpunkte 1 bis 4 zum Tor unten. Solange nichts im Weg steht, gehen sie geradeaus, sonst nehmen sie den kürzesten Umweg. Beim ersten Antippen zeigt eine gestrichelte Linie, wie der Weg danach verläuft. Ganz zumauern lässt sich der Weg nicht.</li>
    <li>Zwei gleiche Kristalle derselben Runde <b>verschmelzen</b> zu einer Stufe höher, vier gleiche sogar zu zwei Stufen höher. Auch zwei gleiche Kristalle, die schon auf dem Feld stehen, kannst du jederzeit verschmelzen.</li>
-   <li>Drei bestimmte Kristalle ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Fusionstürme baust du zweimal aus, indem du ihnen einen passenden höheren Kristall gibst. Zwei bestimmte Fusionstürme und ein Kristall ergeben ein <b>Meisterstück</b>.</li>
+   <li>Drei bestimmte Kristalle ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Fusionstürme baust du zweimal aus, indem du ihnen einen passenden höheren Kristall gibst. Zwei bestimmte Fusionstürme und ein Kristall ergeben ein <b>Meisterstück</b>. Eine Zahl an den neuen Kristallen zeigt, in wie vielen Rezepten sie stecken, rot heißt: Fusion jetzt möglich. Die Details jedes Kristalls listen seine Rezepte auf.</li>
    <li>Gold gibt es für jeden besiegten Gegner und jede überstandene Welle. Damit erhöhst du die <b>Schürfstufe</b> für bessere Kristalle. Fels kannst du zwischen den Wellen kostenlos entfernen.</li>
   </ol>
   <p class="keys">Zoomen: mit zwei Fingern auseinanderziehen oder die Knöpfe + und − nutzen. Mit einem Finger verschiebst du das vergrößerte Feld. Der Spielstand wird vor jeder Welle gespeichert, und wechselst du die App, pausiert das Spiel.</p>
@@ -483,6 +485,11 @@ function fusionsFor(t){
  }
  return out;
 }
+const haveSet=()=>new Set(S.towers.map(t=>t.sp?'@'+t.sp:t.type+t.tier));
+function usesOf(t,dt=0){if(!t)return[];if(t.sp)return dt?[]:RECIPES.filter(r=>r.parts.some(p=>p[0]==='@'+t.sp));const ti=t.tier+dt;return ti>6?[]:RECIPES.filter(r=>r.parts.some(p=>!isSp(p)&&p[0]===t.type&&p[1]===ti))}
+function upTargets(t){if(!t||t.sp)return[];return S.towers.filter(o=>{if(!o.sp)return false;const n=upNeed(o);return n&&n[0]===t.type&&t.tier>=n[1]})}
+function recipeHint(t){if(!t)return'';const f=fusionsFor(t);if(f.length)return'Fusion möglich: '+f.map(x=>x.R.n).join(', ');const u=usesOf(t);return u.length?'Zutat für '+u.map(r=>r.n).join(', '):''}
+function recRow(r,have){const own=r.parts.map(p=>have.has(partKey(p)));return`<div class="rec${own.every(Boolean)?' rdy':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}</b><small>${r.fx}</small><div class="chips">${r.parts.map((p,j)=>`<span class="chip${own[j]?' own':''}" style="--c:${partCol(p)}"><i></i>${partName(p)}</span>`).join('')}</div></div></div>`}
 function rockify(o){S.towers=S.towers.filter(t=>t!==o);S.g[o.i]=1;crumble(o.i);if(sel&&sel.t===o)sel=null}
 function finish(keep){
  for(const id of S.placed){const o=byId(id);if(o&&o!==keep)rockify(o)}
@@ -820,6 +827,7 @@ function draw(){
   if(t.cur&&S.phase==='choose'){const pu=reduce.matches?.5:.5+.5*Math.sin(RT*4);ctx.strokeStyle=alpha(COL.acc,.5+pu*.5);ctx.lineWidth=.07;ctx.beginPath();ctx.arc(t.x,t.y,.47,0,7);ctx.stroke()}
   let sc=1;if(t.born!=null&&RT-t.born<.3){const a=(RT-t.born)/.3;sc=1.25-.25*a;if(a<.4)sc=a/.4*1.25}
   const spr=towerSprite(t);ctx.drawImage(spr,t.x-.8*sc,t.y-.8*sc,1.6*sc,1.6*sc);
+  if(t.cur&&S.phase==='choose'&&t.bdg){ctx.fillStyle=t.bdg.rd?COL.acc:COL.ink;ctx.beginPath();ctx.arc(t.x+.36,t.y-.36,.2,0,7);ctx.fill();txtPx(String(t.bdg.n),t.x+.36,t.y-.35,.28,t.bdg.rd?'#fff':COL.bg)}
  }
  for(const t of S.towers){if(t.s&&t.s.mode==='beam'&&t.bt&&!t.bt.dead&&S.phase==='wave'){const w=.05+.03*t.ramp;ctx.strokeStyle=alpha(t.s.col,.8);ctx.lineWidth=w*1.8;ctx.beginPath();ctx.moveTo(t.x,t.y-.15);ctx.lineTo(t.bt.x,t.bt.y);ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=w*.6;ctx.stroke()}}
  if(sel&&sel.t&&S.towers.includes(sel.t)){const t=sel.t,s=t.s;ctx.fillStyle=alpha(COL.ink,.07);ctx.strokeStyle=alpha(COL.ink,.55);ctx.lineWidth=.035;ctx.setLineDash([.15,.12]);
@@ -881,9 +889,11 @@ function ui(){
  $('sLives').textContent=S.lives;$('stLives').classList.toggle('low',S.lives<=5);$('sGold').textContent=fmt(S.gold);$('sMine').textContent=S.mine;
  const t=selT();let ti='',su='',b='',sl='';
  if(S.phase==='build'||S.phase==='choose'){
-  sl='<div class="slots">'+[0,1,2,3,4].map(j=>{const o=S.placed[j]!=null?byId(S.placed[j]):null;return o?`<button class="slot full${t===o?' on':''}" data-act="pick" data-v="${o.id}" aria-label="${tName(o)}"><canvas data-ic="${o.type}:${o.tier}"></canvas></button>`:'<span class="slot"></span>'}).join('')+'</div>';
+  sl='<div class="slots">'+[0,1,2,3,4].map(j=>{const o=S.placed[j]!=null?byId(S.placed[j]):null;if(!o)return'<span class="slot"></span>';const n=usesOf(o).length,rd=fusionsFor(o).length>0;o.bdg=n?{n,rd}:null;
+   return`<button class="slot full${t===o?' on':''}" data-act="pick" data-v="${o.id}" aria-label="${tName(o)}${n?', Zutat für '+n+' Rezept'+(n>1?'e':''):''}${rd?', Fusion möglich':''}"><canvas data-ic="${o.type}:${o.tier}"></canvas>${n?`<i class="sb${rd?' rdy':''}">${n}</i>`:''}</button>`}).join('')+'</div>';
  }
- if(t){const s=t.s;ti=tName(t);su=(t.sp?'Fusion':TIER[t.tier-1])+' · '+fmt(s.dmg)+(s.mode==='beam'?'/s':' Schaden')+(s.mode==='beam'?'':' · '+dec(1/s.cd,2)+'/s')}
+ if(t){const s=t.s;ti=tName(t);su=(t.sp?'Fusion':TIER[t.tier-1])+' · '+fmt(s.dmg)+(s.mode==='beam'?'/s':' Schaden')+(s.mode==='beam'?'':' · '+dec(1/s.cd,2)+'/s');
+  const h=recipeHint(t);if(h&&(S.phase==='build'||S.phase==='choose'||h.startsWith('Fusion')))su=h}
  else if(selRock()){ti='Fels';su=S.phase==='wave'?'Entfernen geht zwischen den Wellen':'Lässt sich kostenlos entfernen'}
  else if(S.phase==='build'){ti='Kristall '+(S.placed.length+1)+' von 5';su=matchMedia('(pointer: fine)').matches?'Klicke auf ein freies Feld':'Zweimal tippen zum Setzen'}
  else if(S.phase==='choose'){ti='Einen behalten';su='Die anderen vier werden Fels'}
@@ -926,6 +936,14 @@ function effects(s){
  if(s.aShred)L.push(`Schwächungsfeld: Gegner im Umkreis haben ${pct(s.aShred)} weniger Rüstung`);
  return L;
 }
+function recipeBlock(t){
+ const have=haveSet(),u=usesOf(t),nx=usesOf(t,1),up=upTargets(t);
+ let h=`<h3 class="rgrp">${t.sp?'Weiter kombinieren':'Rezepte mit diesem Kristall'}</h3>`;
+ h+=u.length?u.map(r=>recRow(r,have)).join(''):`<p class="muted">${t.sp?(SPECIALS[t.sp].m?'Ein Meisterstück lässt sich nicht weiter kombinieren, nur ausbauen.':'Dieser Fusionsturm steckt in keinem Meisterstück.'):'Dieser Kristall steckt in keinem Rezept.'}</p>`;
+ if(nx.length)h+=`<p class="muted">Eine Stufe höher, als ${TYPES[t.type].n} ${ROMAN[t.tier]}, ist er Zutat für ${nx.map(r=>r.n).join(', ')}.</p>`;
+ if(up.length)h+=`<p class="muted">Kann ${[...new Set(up.map(o=>tName(o)))].join(', ')} ausbauen.</p>`;
+ return h;
+}
 function renderSel(){
  const el=$('selBody'),t=selT();
  if(selRock()){el.innerHTML=`<p><b>Fels</b></p><p class="muted">Versperrt den Weg wie ein Kristall, schießt aber nicht.</p><div class="acts">${S.phase==='wave'?'<span class="muted">Entfernen geht nur zwischen den Wellen.</span>':btn('rock','Fels entfernen')}</div>`;return}
@@ -940,7 +958,7 @@ function renderSel(){
  ${t.sp?`<dt>Ausbau</dt><dd>${upNeed(t)?'braucht '+TYPES[upNeed(t)[0]].n+' '+ROMAN[upNeed(t)[1]-1]+' auf dem Feld':'fertig ausgebaut'}</dd>`:''}
  <dt>Bilanz</dt><dd id="selBil">${fmt(t.kills)} besiegt · ${fmt(t.dmg)} Schaden</dd></dl>
  <ul class="fxl">${effects(s).map(x=>`<li>${x}</li>`).join('')}</ul>
- <div class="acts">${actionsFor(t)}</div>`;
+ <div class="acts">${actionsFor(t)}</div>${recipeBlock(t)}`;
  paintIcons(el);
 }
 function renderWave(){
@@ -957,7 +975,7 @@ function renderMine(){
 }
 let bookKey='';
 function renderBook(){
- const have=new Set(S.towers.map(t=>t.sp?'@'+t.sp:t.type+t.tier)),ready=RECIPES.filter(r=>r.parts.every(p=>have.has(partKey(p))));
+ const have=haveSet(),ready=RECIPES.filter(r=>r.parts.every(p=>have.has(partKey(p))));
  $('tb-rec').classList.toggle('hot',ready.length>0);
  const key=[...have].sort().join()+(COL.dark?1:0);if(key===bookKey)return;bookKey=key;
  let g0=0;

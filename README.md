@@ -93,6 +93,8 @@ Liegen drei bestimmte Kristalle gleichzeitig auf dem Feld, kannst du sie zu eine
 
 - Zutaten können ältere Kristalle sein oder Kristalle aus der laufenden Runde. Ist ein neuer Kristall der Runde beteiligt, zählt die Fusion als deine Wahl für diese Runde, und die übrigen neuen Kristalle werden zu Fels.
 - Fusionen nur aus älteren Kristallen gehen jederzeit, auch während einer Welle.
+- **Welche Rezepte ein Kristall ermöglicht:** In der Auswahlphase trägt jeder der fünf neuen Kristalle eine kleine Zahl, in der Aktionsleiste und auf dem Feld. Sie zeigt, in wie vielen Rezepten er steckt. Ist sie rot, ist eine Fusion sofort möglich. Für den gewählten Kristall nennt die Aktionsleiste die Rezepte beim Namen, etwa „Zutat für Magmaherz, Orkanherz“.
+- Die **Details** (Knopf **Kristall**) listen für jeden Kristall und jeden Fusionsturm die Rezepte mit Zutaten und Häkchen auf. Dazu kommt, wofür er eine Stufe höher taugt und welchen Fusionsturm er ausbauen kann.
 - Fusionstürme lassen sich **zweimal ausbauen**, und zwar mit Kristallen statt mit Gold. Gebraucht wird ein Kristall der ersten Kristall-Zutat, eine Stufe höher als im Rezept, beim zweiten Ausbau zwei Stufen höher. Ein höherer Kristall derselben Sorte geht auch. Er wird dabei zu Fels. Jeder Ausbau bringt ×1,8 Schaden und etwas mehr Reichweite.
 
 ### Einfache Fusionen
