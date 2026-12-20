@@ -1,6 +1,6 @@
 # Kristallwacht
 
-Ein Labyrinth-Tower-Defense für eine Person, gebaut fürs Smartphone im Hochformat und als App installierbar. Jede Runde setzt du fünf zufällige Kristalle, behältst einen davon und baust aus dem Rest ein Felsenlabyrinth, durch das die Gegner zum Tor laufen müssen. Halte 40 Wellen durch.
+Ein Labyrinth-Tower-Defense für eine Person, gebaut fürs Smartphone im Hochformat und als App installierbar. Jede Runde setzt du fünf zufällige Kristalle, behältst einen davon und baust aus dem Rest ein Felsenlabyrinth, durch das die Gegner zum Tor laufen müssen. Halte 50 Wellen durch.
 
 ## Auf dem Smartphone installieren
 
@@ -31,7 +31,7 @@ Danach liegt **Kristallwacht** mit eigenem Symbol auf dem Startbildschirm. Die A
 
 ## Ziel
 
-Die Gegner kommen oben aus der **Quelle**, laufen der Reihe nach über die Wegpunkte **1 bis 4** und wollen unten durch das **Tor**. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss kostet fünf. Du startest mit 20 Leben und 10 Gold. Nach Welle 40 hast du gewonnen und kannst endlos weiterspielen.
+Die Gegner kommen oben aus der **Quelle**, laufen der Reihe nach über die Wegpunkte **1 bis 4** und wollen unten durch das **Tor**. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss kostet fünf. Du startest mit 20 Leben und 10 Gold. Nach Welle 50 hast du gewonnen und kannst endlos weiterspielen. Hattest du schon mit der älteren Fassung alle 40 Wellen geschafft, geht es mit Welle 41 weiter.
 
 ## Ablauf einer Runde
 
@@ -137,16 +137,18 @@ Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr. Für jede ü
 
 Die **Schürfstufe** bestimmt, wie wahrscheinlich bessere Kristalle beim Setzen sind:
 
-| Schürfstufe | Kosten | I | II | III | IV |
-|---|---|---|---|---|---|
-| 1 | Start | 100 % | | | |
-| 2 | 20 Gold | 75 % | 25 % | | |
-| 3 | 40 Gold | 55 % | 35 % | 10 % | |
-| 4 | 70 Gold | 40 % | 40 % | 20 % | |
-| 5 | 100 Gold | 30 % | 40 % | 25 % | 5 % |
-| 6 | 140 Gold | 20 % | 40 % | 30 % | 10 % |
-| 7 | 180 Gold | 15 % | 30 % | 40 % | 15 % |
-| 8 | 230 Gold | 10 % | 25 % | 40 % | 25 % |
+| Schürfstufe | Kosten | I | II | III | IV | V |
+|---|---|---|---|---|---|---|
+| 1 | Start | 100 % | | | | |
+| 2 | 20 Gold | 75 % | 25 % | | | |
+| 3 | 40 Gold | 55 % | 35 % | 10 % | | |
+| 4 | 70 Gold | 40 % | 40 % | 20 % | | |
+| 5 | 100 Gold | 30 % | 40 % | 25 % | 5 % | |
+| 6 | 140 Gold | 20 % | 40 % | 30 % | 10 % | |
+| 7 | 180 Gold | 15 % | 30 % | 40 % | 15 % | |
+| 8 | 230 Gold | 10 % | 25 % | 40 % | 25 % | |
+| 9 | 300 Gold | 5 % | 20 % | 40 % | 30 % | 5 % |
+| 10 | 400 Gold | | 15 % | 35 % | 40 % | 10 % |
 
 ## Gegner
 
@@ -158,9 +160,10 @@ Die **Schürfstufe** bestimmt, wie wahrscheinlich bessere Kristalle beim Setzen 
 | Milben | Ein großer Schwarm schwacher Gegner, Flächenschaden hilft |
 | Motten | Fliegen über das Labyrinth hinweg |
 | Zähe | Heilen sich ständig, außer sie sind vergiftet |
+| Spalter | Ab Welle 41. Zerfällt beim Tod in drei schnelle Brutlinge, die weiterlaufen |
 | Koloss | Boss in jeder zehnten Welle. Kostet 5 Leben, wenn er durchkommt |
 
-Ab Welle 16 tragen alle Gegner nach und nach etwas mehr Rüstung. In Welle 40 kommen zwei Kolosse.
+Ab Welle 16 tragen alle Gegner nach und nach etwas mehr Rüstung. Ab Welle 41 sind die Wellen größer. Im Finale, Welle 50, kommen zwei Kolosse.
 
 ## Bedienung
 
@@ -204,7 +207,8 @@ In der Claude-Vorschau (Artifact) speichert das Spiel zusätzlich in deinem Clau
 - Behalte für Fusionstürme passende höhere Kristalle, statt sie zu verschmelzen, dann kannst du sie später ausbauen.
 - Gift ist das Mittel gegen Zähe, Quarz und Schatten gegen Panzerkäfer, Glut und Dorn gegen Milbenschwärme, Wind gegen Motten.
 - Echo und Resonanzsäule wirken am besten direkt neben deinen stärksten Türmen.
-- Früh in die Schürfstufe zu investieren lohnt sich, weil höhere Stufen auch die Fusionsrezepte erreichbar machen.
+- Früh in die Schürfstufe zu investieren lohnt sich, weil höhere Stufen auch die Fusionsrezepte erreichbar machen. Die Stufen 9 und 10 bringen sogar Kristalle der Stufe V und sind ein gutes Ziel für das viele Gold im späten Spiel.
+- Gegen Spalter helfen Flächenschaden und Ketten, weil die Brutlinge dicht beieinander laufen.
 
 ## Dateien
 

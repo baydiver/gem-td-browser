@@ -37,6 +37,7 @@
 --t2:light-dark(#c39a66,#8a6a48);
 --t3:light-dark(#8c5f37,#c09060);
 --t4:light-dark(#4b2c18,#f0c891);
+--t5:light-dark(#c93c1f,#ff8a6b);
 --good:light-dark(#2d6e45,#86d6a2);
 --bad:light-dark(#b0281c,#ff8a7a);
 }
@@ -113,6 +114,7 @@ dd{margin:0;font-weight:500}
 .odds i:nth-child(2){background:var(--t2);color:#fff}
 .odds i:nth-child(3){background:var(--t3);color:#fff}
 .odds i:nth-child(4){background:var(--t4);color:var(--bg)}
+.odds i:nth-child(5){background:var(--t5);color:#fff}
 .rgrp{font:800 18px/1.2 "Alegreya SC",Georgia,serif;margin:14px 0 4px}
 .rec{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .rec canvas{width:44px;height:44px}
@@ -187,7 +189,7 @@ dd{margin:0;font-weight:500}
 <div class="ov" id="ovHelp">
  <div class="dlg" role="dialog" aria-labelledby="hTitle">
   <h2 id="hTitle">Kristallwacht</h2>
-  <p>Halte 40 Wellen lang das Tor. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf.</p>
+  <p>Halte 50 Wellen lang das Tor. Jeder Gegner, der durchkommt, kostet ein Leben, ein Koloss fünf.</p>
   <ol>
    <li>Jede Runde setzt du <b>5 Kristalle</b> auf freie Felder. Sorte und Stufe bestimmt der Zufall. Tippe ein Feld einmal an für die Vorschau, ein zweites Mal zum Setzen.</li>
    <li>Einen davon <b>behältst</b> du, die anderen vier erstarren zu <b>Fels</b>.</li>
@@ -224,7 +226,7 @@ const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),stage=$('stage');
 
 /* ===== Spieldaten ===== */
-const COLS=19,ROWS=27,N=COLS*ROWS,STEP=1/60,MAXW=40,KEY='kristallwacht-save-3',BEST='kristallwacht-best-1',PREF='kristallwacht-prefs-1';
+const COLS=19,ROWS=27,N=COLS*ROWS,STEP=1/60,MAXW=50,KEY='kristallwacht-save-3',BEST='kristallwacht-best-1',PREF='kristallwacht-prefs-1';
 const WP=[[9,0],[2,6],[16,18],[16,6],[2,18],[9,26]],LAST=WP.length-1;
 const WPSET=new Set(WP.map(([x,y])=>y*COLS+x));
 const ROMAN=['I','II','III','IV','V','VI'];
@@ -295,15 +297,18 @@ const KINDS={
  schwarm:{n:'Milben',d:'Ein ganzer Schwarm. Flächenschaden hilft.',hp:.32,spd:1.15,cnt:28,gap:.32,gold:.5,r:.16,col:'#6e4a2c',sh:'mite'},
  flug:{n:'Motten',d:'Fliegen geradewegs von Wegpunkt zu Wegpunkt, das Labyrinth hilft nicht.',hp:.6,spd:1,cnt:10,gap:.9,gold:1.2,r:.26,col:'#463870',sh:'moth',fly:1},
  heil:{n:'Zähe',d:'Heilen sich ständig, außer sie sind vergiftet.',hp:1.1,spd:.9,cnt:12,gap:.8,gold:1.1,r:.28,col:'#2d5a4b',sh:'blob',regen:.035},
+ teil:{n:'Spalter',d:'Zerfällt beim Tod in drei schnelle Brutlinge.',hp:1.3,spd:.85,cnt:10,gap:1,gold:1.2,r:.3,col:'#7a4a2a',sh:'egg',split:3},
+ brut:{n:'Brutling',d:'Schneller Nachwuchs eines Spalters.',hp:.2,spd:1.35,cnt:0,gap:.3,gold:.4,r:.15,col:'#a8653c',sh:'mite'},
  boss:{n:'Koloss',d:'Bosswelle. Kommt er durch, kostet das 5 Leben.',hp:15,spd:.55,cnt:1,gap:1.5,gold:20,r:.48,col:'#2c1c26',sh:'golem',armor:.2,lives:5}
 };
 const PLAN=('lauf flink lauf schwarm flug panzer heil flink schwarm boss '+
  'lauf panzer flink flug heil schwarm panzer flug flink boss '+
  'heil schwarm panzer flug flink lauf heil flug panzer boss '+
- 'flink schwarm flug heil panzer flink flug schwarm heil boss').split(' ');
-const ENDLESS=['lauf','flink','panzer','schwarm','flug','heil'];
-const ODDS=[[100,0,0,0],[75,25,0,0],[55,35,10,0],[40,40,20,0],[30,40,25,5],[20,40,30,10],[15,30,40,15],[10,25,40,25]];
-const MINECOST=[20,40,70,100,140,180,230];
+ 'flink schwarm flug heil panzer flink flug schwarm heil boss '+
+ 'teil flink panzer flug teil schwarm heil flug teil boss').split(' ');
+const ENDLESS=['lauf','flink','panzer','schwarm','flug','heil','teil'];
+const ODDS=[[100,0,0,0],[75,25,0,0],[55,35,10,0],[40,40,20,0],[30,40,25,5],[20,40,30,10],[15,30,40,15],[10,25,40,25],[5,20,40,30,5],[0,15,35,40,10]];
+const MINECOST=[20,40,70,100,140,180,230,300,400];
 const SPEEDS=[1,2,4];
 
 /* ===== Zustand ===== */
@@ -366,6 +371,7 @@ function load(o){
   if(!o||o.v!==3||typeof o.g!=='string'||o.g.length!==N)return false;
   S={...o,g:Array.from(o.g,Number),towers:o.towers.map(t=>({...t})),placed:o.placed.slice()};
   if(S.phase==='wave')S.phase='ready';
+  if(S.phase==='won'&&S.wave<=MAXW&&!S.endless)S.phase='build';
   E=[];P=[];F=[];W=null;sel=null;CHK=null;refreshAll();return true;
  }catch(e){return false}
 }
@@ -446,7 +452,7 @@ function refreshStats(){
 }
 function refreshAll(){TI=new Map(S.towers.map(t=>[t.i,t]));refreshStats();computeRoutes();rocksDirty=true;ui()}
 function tName(t){return t.sp?SPECIALS[t.sp].n+(t.lvl>1?' '+ROMAN[t.lvl-1]:''):TYPES[t.type].n+' '+ROMAN[t.tier-1]}
-function rollTier(){const o=ODDS[S.mine-1];let r=rnd()*100;for(let k=0;k<4;k++){r-=o[k];if(r<0)return k+1}return 1}
+function rollTier(){const o=ODDS[S.mine-1];let r=rnd()*100;for(let k=0;k<o.length;k++){r-=o[k];if(r<0)return k+1}return 1}
 
 function placeAt(i){
  if(S.phase!=='build'||S.placed.length>=5)return;
@@ -500,24 +506,25 @@ function upNeed(t){if(!t||!t.sp||t.lvl>=3)return null;const[ty,ti]=SPECIALS[t.sp
 function upCrystal(t){const n=upNeed(t);if(!n)return null;let best=null,bs=1e9;for(const o of S.towers){if(o.cur||o.sp||o.type!==n[0]||o.tier<n[1])continue;const sc=o.tier*100+Math.hypot(o.x-t.x,o.y-t.y);if(sc<bs){bs=sc;best=o}}return best}
 function doUp(t){const o=upCrystal(t);if(!o){const n=upNeed(t);if(n)toast('Dafür fehlt ein '+TYPES[n[0]].n+' '+ROMAN[n[1]-1]+' auf dem Feld.');return}
  F.push({t:'link',x0:o.x,y0:o.y,x1:t.x,y1:t.y,col:TYPES[o.type].c,life:.6,max:.6});rockify(o);t.lvl++;ring(t.x,t.y,.3,1.4,SPECIALS[t.sp].c2,.6);vib([30,50,30]);sel={t};refreshAll();save();toast(tName(t)+' ausgebaut.')}
-function doMine(){if(S.mine>=8)return;const c=MINECOST[S.mine-1];if(S.gold<c){toast('Nicht genug Gold.');return}S.gold-=c;S.mine++;save();ui();toast('Schürfstufe '+S.mine+'.')}
+function doMine(){if(S.mine>=ODDS.length)return;const c=MINECOST[S.mine-1];if(S.gold<c){toast('Nicht genug Gold.');return}S.gold-=c;S.mine++;save();ui();toast('Schürfstufe '+S.mine+'.')}
 function doRock(i){if(S.phase==='wave'||S.g[i]!==1)return;S.g[i]=0;burst(cx(i)+.5,cy(i)+.5,COL.rock,12,1.4);sel=null;refreshAll();save()}
 
 /* ===== Wellen ===== */
+function hpAt(n){const b=n<=30?6+1.6*n**2.25:(6+1.6*30**2.25)*(n/30)**2;return b*(1.35-.35*Math.min(n,40)/40)*(n>MAXW?1.09**(n-MAXW):1)}
 function waveDef(n){
- const k=n<=PLAN.length?PLAN[n-1]:(n%10===0?'boss':ENDLESS[(n*7)%ENDLESS.length]),K=KINDS[k];
- let hp=(6+1.6*n**2.25)*K.hp*(n<MAXW?1.35-.35*n/MAXW:1);if(n>MAXW)hp*=1.09**(n-MAXW);
- const cnt=k==='boss'?(n>=MAXW?2+Math.floor((n-MAXW)/10):1):K.cnt+(n>20?2:0)+(n>MAXW?4:0);
- return{k,K,n,hp:Math.round(hp),cnt,spd:2*K.spd,armor:Math.min(.6,(K.armor||0)+Math.max(0,n-15)*.006),gap:K.gap,gold:Math.max(1,Math.round((1+n/6)*K.gold)),lives:K.lives||1};
+ const k=n<=PLAN.length?PLAN[n-1]:(n%10===0?'boss':ENDLESS[(n*3)%ENDLESS.length]),K=KINDS[k];
+ const hp=hpAt(n)*K.hp;
+ const cnt=k==='boss'?(n>=MAXW?2+Math.floor((n-MAXW)/10):1):K.cnt+(n>20?2:0)+(n>40?2:0)+(n>MAXW?2:0);
+ return{k,K,n,hp:Math.round(hp),cnt,spd:2*K.spd,armor:Math.min(.6,(K.armor||0)+Math.max(0,n-15)*.005),gap:K.gap,gold:Math.max(1,Math.round((1+n/6)*K.gold)),lives:K.lives||1};
 }
 function startWave(){
  if(S.phase!=='ready')return;CHK=JSON.stringify(saveObj());
- W={def:waveDef(S.wave),spawned:0,spawnT:0,killed:0,leaked:0};E=[];P=[];S.phase='wave';setPause(false);lockWake(true);ui();
+ W={def:waveDef(S.wave),spawned:0,spawnT:0,killed:0,leaked:0};W.total=W.def.cnt;E=[];P=[];S.phase='wave';setPause(false);lockWake(true);ui();
 }
-function spawn(){
- const D=W.def,K=D.K,r=K.fly?R.air:R.ground;
- E.push({k:D.k,K,hp:D.hp,max:D.hp,spd:D.spd*(.94+Math.random()*.12),armor:D.armor,gold:D.gold,lives:D.lives,route:r,d:0,seg:0,x:r.pts[0][0],y:r.pts[0][1],ang:Math.PI/2,
-  slowA:0,slowT:0,aSlow:0,shred:0,shredT:0,aShred:0,stunT:0,markA:0,markT:0,poison:null,burn:null,ph:Math.random()*6,boss:D.k==='boss',dead:false,hitT:0});
+function spawn(o){
+ const D=W.def,k=o&&o.k||D.k,K=KINDS[k],r=o&&o.route||(K.fly?R.air:R.ground),hp=o?o.hp:D.hp;
+ E.push({k,K,hp,max:hp,spd:2*K.spd*(.94+Math.random()*.12),armor:o?o.armor:D.armor,gold:o?o.gold:D.gold,lives:K.lives||1,route:r,d:o?o.d:0,seg:0,x:o?o.x:r.pts[0][0],y:o?o.y:r.pts[0][1],ang:o?o.ang:Math.PI/2,
+  slowA:0,slowT:0,aSlow:0,shred:0,shredT:0,aShred:0,stunT:0,markA:0,markT:0,poison:null,burn:null,ph:Math.random()*6,boss:k==='boss',dead:false,hitT:0});
 }
 function endWave(){
  const bonus=8+S.wave;S.gold+=bonus;
@@ -536,6 +543,7 @@ function dealDamage(e,amt,src,pierce){
 function kill(e,src){
  e.dead=true;S.gold+=e.gold;S.kills++;W.killed++;if(src)src.kills++;
  burst(e.x,e.y,e.K.col,e.boss?30:8,e.boss?3:1.6);txt(e.x,e.y-.3,'+'+e.gold,'#ffd56e');if(e.boss)vib(60);
+ if(e.K.split){for(let q=0;q<e.K.split;q++)spawn({k:'brut',hp:Math.max(1,Math.round(e.max*.22)),armor:e.armor*.5,gold:Math.max(1,Math.round(e.gold*.4)),route:e.route,d:Math.max(0,e.d-.18*q),x:e.x,y:e.y,ang:e.ang});W.total+=e.K.split}
  if(e.poison&&e.poison.t>0)for(const o of E){if(o.dead||o===e)continue;if(Math.hypot(o.x-e.x,o.y-e.y)<1.3&&(!o.poison||o.poison.t<=0||o.poison.dps<e.poison.dps)){o.poison={dps:e.poison.dps,t:Math.max(2.5,e.poison.t),src:e.poison.src}}}
 }
 function applyHit(t,s,e,mult){
@@ -777,6 +785,9 @@ function drawEnemy(e){
    const fl=reduce.matches?.8:.45+.55*Math.abs(Math.sin(e.ph*3));c.fillStyle=alpha(mix(K.col,'#fff',.45),.92);
    for(const s of[-1,1]){c.save();c.scale(1,s*fl);c.beginPath();c.ellipse(-r*.1,r*.75,r*.55,r*.75,-.5,0,7);c.fill();c.stroke();c.restore()}
    c.fillStyle=body;c.beginPath();c.ellipse(0,0,r*.85,r*.3,0,0,7);c.fill();c.fillStyle=eye;c.beginPath();c.arc(r*.6,0,r*.12,0,7);c.fill();
+  }else if(K.sh==='egg'){
+   c.fillStyle=body;c.beginPath();c.ellipse(0,0,r*1.05,r*.85,0,0,7);c.fill();c.stroke();c.strokeStyle=belly;c.lineWidth=.035;c.beginPath();c.moveTo(-r*.65,-r*.1);c.lineTo(-r*.3,r*.18);c.lineTo(0,-r*.16);c.lineTo(r*.28,r*.16);c.lineTo(r*.55,-r*.06);c.stroke();
+   c.fillStyle=eye;for(const s of[-1,1]){c.beginPath();c.arc(r*.72,s*r*.22,r*.1,0,7);c.fill()}
   }else if(K.sh==='blob'){
    c.fillStyle=body;c.beginPath();for(let k=0;k<=16;k++){const a=k/16*6.283,rr=r*(1+.08*Math.sin(a*3+e.ph*2));k?c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):c.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.fill();c.stroke();
    c.fillStyle=belly;c.beginPath();c.arc(-r*.2,-r*.2,r*.4,0,7);c.fill();c.fillStyle=eye;for(const s of[-1,1]){c.beginPath();c.arc(r*.5,s*r*.25,r*.12,0,7);c.fill()}
@@ -879,7 +890,7 @@ function ui(){
  else if(S.phase==='ready'){const d=waveDef(S.wave);ti='Welle '+S.wave+': '+d.cnt+' '+d.K.n;su='je '+fmt(d.hp)+' Leben'+(d.armor>0?' · '+pct(d.armor)+' Rüstung':'')}
  else if(S.phase==='wave'&&W){ti='Welle '+S.wave+' läuft';su='<i id="wleft"></i>'}
  else if(S.phase==='over'){ti='Das Tor ist gefallen'}
- else if(S.phase==='won'){ti='Alle 40 Wellen gehalten'}
+ else if(S.phase==='won'){ti='Alle '+MAXW+' Wellen gehalten'}
  $('dTxt').innerHTML=`<b>${ti}</b><span>${su}</span>`;
  $('dSlots').innerHTML=S.phase==='wave'&&W?'<div class="prog"><i id="wprog"></i></div>':sl;
  if(S.phase==='ready')b+=btn('start','Welle starten',{pri:1,key:'Leertaste'});
@@ -938,9 +949,9 @@ function renderWave(){
  $('waveBody').innerHTML=`<div class="wv"><b>Welle ${n}: ${d.cnt} ${d.K.n}</b><span class="muted">je ${fmt(d.hp)} Leben${d.armor>0?' · '+pct(d.armor)+' Rüstung':''}</span></div><p class="muted">${d.K.d}</p>${cur?`<p>Aktuell: ${cur.cnt} ${cur.K.n} mit je ${fmt(cur.hp)} Leben.</p>`:''}`;
 }
 function renderMine(){
- const o=ODDS[S.mine-1],c=S.mine<8?MINECOST[S.mine-1]:0;
+ const o=ODDS[S.mine-1],c=S.mine<ODDS.length?MINECOST[S.mine-1]:0;
  $('mineTitle').textContent='Schürfstufe '+S.mine;
- $('mineBody').innerHTML=`<p class="muted">So wahrscheinlich ist jede Stufe beim Setzen. V und VI gibt es nur durch Verschmelzen.</p>
+ $('mineBody').innerHTML=`<p class="muted">So wahrscheinlich ist jede Stufe beim Setzen. Stufe V gibt es ab Schürfstufe 9, Stufe VI nur durch Verschmelzen.</p>
  <div class="odds">${o.map((v,k)=>`<i style="width:${v}%">${v>=12?ROMAN[k]+' '+v+' %':''}</i>`).join('')}</div>
  ${c?btn('mine','Auf Stufe '+(S.mine+1)+' · '+c+' Gold',{dis:S.gold<c}):'<span class="muted">Höchste Stufe erreicht.</span>'}`;
 }
@@ -960,8 +971,8 @@ function tickUI(force){
  const st=S.gold+'|'+S.lives+'|'+S.wave;
  if(st!==lastStat||force){lastStat=st;$('sGold').textContent=fmt(S.gold);$('sLives').textContent=S.lives;$('stLives').classList.toggle('low',S.lives<=5);
   document.querySelectorAll('button[data-act=mine],button[data-act=up],button[data-act=rock]').forEach(b=>{const m=b.textContent.match(/(\d+) Gold/);if(m)b.disabled=S.gold<+m[1]});
-  $('tb-mine').classList.toggle('hot',S.mine<8&&S.gold>=MINECOST[S.mine-1])}
- if(S.phase==='wave'&&W){const p=$('wprog'),l=$('wleft');const done=W.killed+W.leaked;if(p)p.style.width=(done/W.def.cnt*100)+'%';if(l)l.textContent=(W.def.cnt-done)+' von '+W.def.cnt+' übrig';
+  $('tb-mine').classList.toggle('hot',S.mine<ODDS.length&&S.gold>=MINECOST[S.mine-1])}
+ if(S.phase==='wave'&&W){const p=$('wprog'),l=$('wleft');const done=W.killed+W.leaked;if(p)p.style.width=(done/W.total*100)+'%';if(l)l.textContent=(W.total-done)+' von '+W.total+' übrig';
   const t=selT(),b=$('selBil');if(t&&b)b.textContent=fmt(t.kills)+' besiegt · '+fmt(t.dmg)+' Schaden'}
 }
 function openTab(v){
@@ -993,7 +1004,7 @@ function showMenu(){
 }
 function showEnd(kind){
  const won=kind==='won',ask=kind==='ask';$('eTitle').textContent=won?'Das Tor hält!':ask?'Neues Spiel?':'Das Tor ist gefallen';
- $('eText').textContent=won?'Alle 40 Wellen abgewehrt. Du kannst weiterspielen, die Wellen werden immer stärker.':ask?'Der aktuelle Spielstand geht dabei verloren.':'Die Gegner sind durchgebrochen. Neues Labyrinth, neues Glück.';
+ $('eText').textContent=won?'Alle '+MAXW+' Wellen abgewehrt. Du kannst weiterspielen, die Wellen werden immer stärker.':ask?'Der aktuelle Spielstand geht dabei verloren.':'Die Gegner sind durchgebrochen. Neues Labyrinth, neues Glück.';
  const top=S.towers.slice().sort((a,b)=>b.dmg-a.dmg)[0];
  $('eRes').innerHTML=ask?'':`<div><b>${S.wave-1}</b><span>Wellen gehalten</span></div><div><b>${fmt(S.kills)}</b><span>Gegner besiegt</span></div><div><b>${getBest().wave}</b><span>Bestes Ergebnis</span></div>${top?`<div><b>${tName(top)}</b><span>stärkster Turm, ${fmt(top.dmg)} Schaden</span></div>`:''}`;
  $('eActs').innerHTML=won?btn('endless','Endlos weiterspielen',{pri:1})+btn('newgo','Neues Spiel'):ask?btn('newgo','Neues Spiel',{pri:1})+btn('close','Abbrechen'):btn('newgo','Neues Spiel',{pri:1});
