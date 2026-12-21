@@ -130,6 +130,18 @@ Zwei bestimmte Fusionstürme ergeben ein Meisterstück, ganz ohne weiteren Edels
 | Juwelenherz | Giftfunke, Eisfacette | Kettenblitz auf 6 Ziele, kritisch, vergiftet, bremst |
 | Schattenkrone | Schattengift, Mondklinge | Drei Ziele, kritisch, giftig, bricht Rüstung |
 | Gewitterkrone | Hagelsturm, Nachtranke | Explosive Geschosse auf 3 Ziele, giftig, bremst |
+| Polarlicht | Sternenprisma, Seelenfrost | Strahl bis ×7, löscht Rüstung, eisige Aura |
+| Sturmherz | Himmelszorn, Hagelsturm | Kettenblitz auf 11 Ziele, betäubt, wirft zurück, stark gegen Flieger |
+| Pestkrone | Nachtranke, Schattengift | Giftige Geschosse auf 8 Ziele, bricht viel Rüstung |
+
+### Großmeisterstücke
+
+Zwei Meisterstücke ergeben ein Großmeisterstück, die stärksten Türme im Spiel. Sie tragen einen zweiten, gestrichelten Ring. Ausgebaut werden sie mit Gold: 800, 1.600, 2.400 und 3.200.
+
+| Großmeisterstück | Zutaten | Wirkung |
+|---|---|---|
+| Juwelenkaiser | Juwelenherz, Schattenkrone | Kettenblitz auf 8 Ziele, kritisch, giftig, bricht Rüstung, bremst |
+| Weltenstein | Gewitterkrone, Polarlicht | Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein |
 
 ## Gold
 
@@ -172,6 +184,21 @@ Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr, und für jed
 
 Ab Welle 16 tragen alle Gegner nach und nach etwas mehr Rüstung. Ab Welle 41 sind die Wellen größer, in Welle 50 kommen zwei Kolosse.
 
+### Abwechslung in den Wellen
+
+Jedes neue Spiel würfelt seinen eigenen Wellenplan. Die ersten drei Wellen sind immer gleich, die Bosswellen kommen immer alle zehn Wellen. Dazwischen können die Gegnerart und die Anzahl wechseln, und viele Wellen haben eine Besonderheit:
+
+| Besonderheit | Bedeutung |
+|---|---|
+| Horde | Deutlich mehr, aber schwächere Gegner |
+| Elite | Weniger, dafür zähe und besser gepanzerte Gegner |
+| Eilwelle | Alle laufen 30 % schneller |
+| Dichte Welle | Die Gegner kommen dicht gedrängt |
+| Mit Begleitung | Eine zweite Gegnerart läuft dazwischen mit |
+| Koloss mit Gefolge | Der Boss bringt Läufer oder Flitzer mit |
+
+Was als Nächstes kommt, steht immer vorab in der Statuszeile und im Menü unter **Welle**.
+
 ## Schadenstest
 
 Nach Welle 50 der Kampagne steht das Finale bereit. Vorher kannst du noch umbauen, versetzen, veredeln und ausbauen. **Schadenstest starten** schickt den Prüfkoloss los. Er hat unbegrenzte Lebenskraft und keine Rüstung. Verlangsamung, Markierungen und Rüstungsbruch zählen, Betäuben, Zurückwerfen und Prozentschaden nicht. Erreicht er das Tor, steht dein Gesamtschaden fest. Er kommt in die Bestenliste, der neue Eintrag ist grün markiert.
@@ -182,7 +209,7 @@ Das Spielfeld nimmt den ganzen Bildschirm ein, drumherum gibt es keine Leisten.
 
 - **Oben links** stehen Welle und Leben, **oben rechts** Gold und Schürfstufe. **Unten** steht, was gerade zu tun ist, etwa „Edelstein 3 von 5“ oder „Welle 12 läuft · 7 von 14 übrig“.
 - **Der Knopf auf der Quelle** öffnet das Menü. Ist die nächste Welle bereit, heißt er **Start** und pulsiert, sonst **Menü**. Ist die Quelle beim Zoomen aus dem Bild, bleibt er oben in der Mitte sichtbar.
-- **Das Menü** zeigt Welle, Leben, Gold und Schürfstufe groß an, darunter **Welle starten**, **Tempo**, **Pause** und **Zoom 1×**. Fünf Reiter führen weiter:
+- **Das Menü** zeigt Welle, Leben, Gold und Schürfstufe groß an, darunter **Welle starten**, das Tempo (1×, 2×, 4×, 8×, 16× oder 32×), **Pause** und **Zoom 1×**. Fünf Reiter führen weiter:
   - **Edelstein:** Werte, Wirkung, Rezept und Bilanz des ausgewählten Steins
   - **Rezepte:** das Rezeptbuch, ein grüner Punkt zeigt eine bereite Fusion
   - **Schürfen:** Wahrscheinlichkeiten und Ausbau der Schürfstufe
@@ -199,7 +226,8 @@ Mit Tastatur:
 | Leertaste | Welle starten, während einer Welle Pause |
 | B | Ausgewählten Edelstein behalten |
 | V | Ausgewählten Edelstein verschmelzen |
-| 1, 2, 4 | Spieltempo 1×, 2×, 4× |
+| 1, 2, 4, 8 | Spieltempo 1×, 2×, 4×, 8× |
+| 6, 3 | Spieltempo 16×, 32× |
 | P | Pause |
 | Esc | Auswahl aufheben |
 
