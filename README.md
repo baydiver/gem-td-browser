@@ -45,12 +45,20 @@ Während einer Welle kannst du nichts setzen, keinen Fels entfernen und nichts v
 Zu jedem neuen Stein steht in der Karte die Fusion, zu der er gehört:
 
 - **Schon gebaut?** „Noch nicht gebaut“, „1× auf dem Feld“ oder „verbaut in Juwelenherz“. Fehlt eine schon verbaute Fusion noch für ein anderes Meisterstück, steht das ebenfalls da.
-- **Zutaten:** Jede hat eine Marke. **✓** steht auf dem Feld, **dieser** ist der gewählte Stein, **neu** liegt in derselben Runde zur Auswahl, **fehlt** ist noch nicht da.
+- **Zutaten:** Ein **grüner Haken ✓** steht nur bei Steinen, die fest auf dem Feld stehen. Neue Steine, die noch zur Auswahl liegen, sind **blau** und mit **neu** markiert, der gewählte Stein ist ganz blau. Steht ein Stein schon fest und liegt zusätzlich neu zur Auswahl, siehst du beides: „✓ auch neu“. Was gestrichelt ist, **fehlt** noch.
 - **Stand:** zum Beispiel „2 von 3 da, wenn du ihn behältst“ oder „Behalten macht die Fusion komplett“. Hast du die Fusion schon gebaut, gilt der Stand für ein weiteres Exemplar.
 
 Die Marken auf dem Feld fassen das zusammen: **2/3** heißt, mit diesem Stein hättest du zwei von drei Zutaten. **Grün** heißt, damit ist alles da. **Grau** heißt, diese Fusion hast du schon gebaut. Ein **↑** markiert doppelte Steine, die zur nächsten Stufe verschmelzen können, ausgefüllt in derselben Runde, umrandet auf dem Feld.
 
 **Vertippt?** **Auswahl zurücknehmen** stellt die fünf Steine wieder her. Das geht, bis du die Welle startest oder etwas anderes änderst. Außerdem reagieren die Knöpfe in den Fenstern über dem Feld erst, wenn das Fenster einen Moment offen ist, damit ein schneller zweiter Tipp nichts bestätigt.
+
+### Favorit
+
+Im **Rezeptbuch** (und in den Details eines Steins) hat jedes Rezept einen **Stern**. Damit markierst du eine Fusion, ein Meisterstück oder ein Großmeisterstück als Favoriten, immer eines zur Zeit.
+
+- Kommt beim Setzen ein Stein, der dir dafür noch fehlt, meldet das Spiel es sofort. Der Stein trägt auf dem Feld und in der Auswahlkarte einen **goldenen Stern**.
+- Bei Meisterstücken zählt alles bis hinunter zu den einzelnen Edelsteinen. Ist zum Beispiel Juwelenherz dein Favorit und fehlt dir die Eisfacette, bekommen auch deren fehlende Zutaten einen Stern.
+- Oben im Rezeptbuch steht der Favorit mit allem, was noch fehlt. Ist er gebaut, verschwindet die Markierung, und du kannst den nächsten wählen.
 
 ## Das Labyrinth
 
@@ -59,6 +67,7 @@ Fels und Edelsteine blockieren das Feld, sie sind deine Mauern. Solange nichts i
 - Den Weg ganz versperren geht nicht. Ein Feld, das ihn abschneiden würde, wird beim ersten Antippen rot markiert.
 - Wegpunkte, Felsrand, Gang und die Felder am Eingang kannst du nicht bebauen.
 - Fels lässt sich zwischen den Wellen **kostenlos entfernen**: Fels antippen, dann **Fels entfernen**.
+- Beim Setzen der fünf Edelsteine geht es auch **direkt auf einem Fels**: Fels antippen, dann **Edelstein setzen**. Der Weg bleibt dabei gleich. Behältst du einen anderen Stein, liegt dort wieder Fels.
 - **Motten** fliegen geradewegs von Wegpunkt zu Wegpunkt, das Labyrinth hält sie nicht auf.
 
 ## Edelsteine
