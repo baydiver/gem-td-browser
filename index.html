@@ -66,10 +66,19 @@ canvas#cv{display:block;touch-action:none}
 #gateBtn.go{animation:gate 1.4s ease-in-out infinite}
 @keyframes gate{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--acc) 35%,transparent),0 3px 12px rgba(0,0,0,.35)}}
 #pop{position:absolute;z-index:3;left:0;top:0;width:max-content;max-width:min(330px,94%);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:8px 10px}
-#pop[hidden]{display:none}
-#pop .pt{font-weight:800;font-size:17px;line-height:1.2}
-#pop .ps{color:var(--mute);font-size:14px;line-height:1.3;margin-bottom:6px}
-#pop .pb{display:flex;flex-wrap:wrap;gap:6px}
+#pick{position:absolute;z-index:3;left:50%;bottom:4px;transform:translateX(-50%);width:min(420px,calc(100% - 8px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);padding:12px 10px 10px;display:flex;flex-direction:column;max-height:calc(100% - 52px);overflow:auto}
+#pick.top{bottom:auto;top:46px}
+#pick .slots{justify-content:space-between;margin-bottom:8px}
+#pick .slot{width:52px;height:48px}
+#pick .slot canvas{width:38px;height:38px}
+#pick .rec{padding:6px 0 8px}
+#pick .pb{margin-top:auto}
+#pick .muted{margin:0 0 8px}
+.pb .more{margin-left:auto}
+#pop[hidden],#pick[hidden]{display:none}
+.win .pt{font-weight:800;font-size:17px;line-height:1.2}
+.win .ps{color:var(--mute);font-size:14px;line-height:1.3;margin-bottom:6px}
+.win .pb{display:flex;flex-wrap:wrap;gap:6px}
 button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -137,14 +146,25 @@ dd{margin:0;font-weight:500}
 .rec canvas{width:44px;height:44px}
 .rec b{display:block;line-height:1.2}
 .rec small{display:block;color:var(--mute);font-size:14px;line-height:1.3}
-.rec.rdy b::after{content:" · bereit";color:var(--ok)}
-.rec.dup{opacity:.55}
-.rec.dup b::after{content:" · schon gebaut";color:var(--mute)}
+.rec.dup canvas{opacity:.5}
+.rec.dup b{color:var(--mute)}
+.hist{font-size:14px;line-height:1.3;font-weight:700}
+.hist.done{color:var(--mute)}
+.rst{font-size:14px;line-height:1.3;margin-top:5px;font-weight:700}
+.rst.ok{color:var(--good)}
+.mx{margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.mx small{display:block;color:var(--mute);font-size:14px;line-height:1.3;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:14px;line-height:1;padding:4px 7px;border-radius:20px;border:1px solid var(--line)}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.3)}
-.chip.own{border-color:var(--ink);font-weight:700}
-.chip.own::after{content:"✓";color:var(--good)}
+.chip em{font-style:normal;font-size:13px}
+.chip.own,.chip.me{border-color:var(--ink);font-weight:700}
+.chip.own em{color:var(--good);font-weight:800}
+.chip.me{background:var(--ink);color:var(--bg)}
+.chip.new{border-color:var(--tw)}
+.chip.new em{color:var(--tw);font-weight:700}
+.chip.miss{border-style:dashed}
+.chip.miss em{color:var(--bad)}
 .best{margin:6px 0 0;padding-left:26px}
 .best li{margin:3px 0}
 .best span{color:var(--mute);font-size:15px}
@@ -179,7 +199,8 @@ dd{margin:0;font-weight:500}
   <div id="infoT"><span class="pill" id="iL"></span><span class="pill" id="iR"></span></div>
   <div class="pill" id="infoB"></div>
   <button id="gateBtn" data-act="cmd" aria-label="Menü öffnen">Menü</button>
-  <div id="pop" hidden></div>
+  <div id="pop" class="win" hidden></div>
+  <div id="pick" class="win" hidden role="group" aria-label="Einen Edelstein behalten"></div>
  </div><div id="toast" role="status"></div></div>
  <div id="scrim" data-act="sclose"></div>
  <aside id="panel" aria-label="Menü">
@@ -198,7 +219,7 @@ dd{margin:0;font-weight:500}
    <button class="tab" id="tb-game" data-act="tab" data-v="game">Spiel</button>
   </nav>
   <section id="sec-sel"><h2>Edelstein</h2><div id="selBody"></div></section>
-  <section id="sec-rec"><h2>Rezeptbuch</h2><p class="muted">Drei, vier oder fünf passende Edelsteine auf dem Feld ergeben einen Fusionsturm. Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept. Wähle einen davon aus, um die Fusion auszulösen.</p><div id="recipes"></div></section>
+  <section id="sec-rec"><h2>Rezeptbuch</h2><p class="muted">Drei, vier oder fünf passende Edelsteine auf dem Feld ergeben einen Fusionsturm. Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept. Wähle einen davon aus, um die Fusion auszulösen. ✓ steht auf dem Feld, „neu“ liegt in dieser Runde zur Auswahl. Bei schon gebauten Fusionen zählen die Zutaten für ein weiteres Mal.</p><div id="recipes"></div></section>
   <section id="sec-mine"><h2 id="mineTitle">Schürfstufe</h2><div id="mineBody"></div></section>
   <section id="sec-wave"><h2 id="waveTitle">Nächste Welle</h2><div id="waveBody"></div></section>
   <section id="sec-game"><h2>Spiel</h2><p class="muted" id="mBest"></p><div class="mlist" id="mList"></div></section>
@@ -214,13 +235,13 @@ dd{margin:0;font-weight:500}
   <h3 class="rgrp">So geht’s</h3>
   <ol>
    <li>Jede Runde setzt du <b>5 Edelsteine</b> auf freie Felder. Sorte und Stufe bestimmt der Zufall. Tippe ein Feld einmal an für die Vorschau, ein zweites Mal zum Setzen.</li>
-   <li>Einen davon <b>behältst</b> du, die anderen vier erstarren zu <b>Fels</b>.</li>
+   <li>Genau einen davon <b>behältst</b> du, die anderen vier erstarren zu <b>Fels</b>. Die Auswahlkarte zeigt zu jedem Stein, welche Fusion er ergibt, ob du sie schon gebaut oder in einem Meisterstück verbaut hast und welche Zutaten da sind oder fehlen. Bis zum Start der Welle kannst du die Auswahl zurücknehmen.</li>
    <li>Fels und Edelsteine versperren den Weg. Die Gegner kommen aus der Quelle oben, laufen über die Wegpunkte 1 bis 4 und verlassen das Feld durch das Tor unten. Quelle und Tor liegen außerhalb des Spielfelds und lassen sich nicht zubauen. Solange nichts im Weg steht, gehen sie geradeaus, sonst nehmen sie den kürzesten Umweg. Beim ersten Antippen zeigt eine gestrichelte Linie, wie der Weg danach verläuft. Ganz zumauern lässt sich der Weg nicht.</li>
    <li>Zwei gleiche Edelsteine derselben Runde <b>verschmelzen</b> zu einer Stufe höher, vier gleiche sogar zu zwei Stufen höher. Auch zwei gleiche Edelsteine, die schon auf dem Feld stehen, kannst du jederzeit verschmelzen.</li>
-   <li>Drei, vier oder fünf bestimmte Edelsteine ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept. Fusionstürme baust du zweimal mit einem passenden höheren Edelstein aus und danach zweimal mit Gold. Zwei bestimmte Fusionstürme ergeben ein <b>Meisterstück</b>. Eine Zahl an den neuen Edelsteinen zeigt, in wie vielen Rezepten sie stecken. Grün heißt: Fusion jetzt möglich, grau: diese Fusionen hast du schon gebaut. Ein ↑ zeigt einen gleichen Edelstein, mit dem er zur nächsten Stufe verschmelzen kann, ausgefüllt in derselben Runde, umrandet auf dem Feld. Die Details jedes Edelsteins listen seine Rezepte auf.</li>
-   <li>Gold gibt es für jeden besiegten Gegner und jede überstandene Welle. Damit erhöhst du die <b>Schürfstufe</b> für bessere Edelsteine, bis Stufe VI. Ab Welle 20 kannst du Edelsteine für Gold <b>veredeln</b>, also eine Stufe anheben. Fels kannst du zwischen den Wellen kostenlos entfernen. Edelsteine lassen sich gegen Gold <b>versetzen</b>: 200 Gold, danach jedes Mal doppelt so viel.</li>
+   <li>Drei, vier oder fünf bestimmte Edelsteine ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept. Fusionstürme baust du zweimal mit einem passenden höheren Edelstein aus und danach zweimal mit Gold. Zwei bestimmte Fusionstürme ergeben ein <b>Meisterstück</b>. Neue Steine zählen erst dazu, wenn du sie behalten hast. Sofort fusionieren kannst du nur, wenn alle Zutaten in derselben Runde gekommen sind. Die Marke an den neuen Edelsteinen, etwa 2/3, zeigt, wie viele Zutaten du hättest, wenn du ihn behältst. Grün heißt: damit ist alles da, grau: diese Fusion hast du schon gebaut. Ein ↑ zeigt einen gleichen Edelstein, mit dem er zur nächsten Stufe verschmelzen kann, ausgefüllt in derselben Runde, umrandet auf dem Feld. Die Details jedes Edelsteins listen seine Rezepte auf.</li>
+   <li>Gold gibt es für jeden besiegten Gegner und jede überstandene Welle. Damit erhöhst du die <b>Schürfstufe</b> für bessere Edelsteine, bis Stufe VI. Ab Schürfstufe 5 kommen dabei gezielt niedrige Zutaten, vor allem für Fusionen, die dir noch fehlen, und ab Stufe 9 liegt manchmal gleich ein fertiger Fusionsturm da. Ab Welle 20 kannst du Edelsteine für Gold <b>veredeln</b>, also eine Stufe anheben. Fels kannst du zwischen den Wellen kostenlos entfernen. Edelsteine lassen sich gegen Gold <b>versetzen</b>: 200 Gold, danach jedes Mal doppelt so viel.</li>
   </ol>
-  <p class="keys">Alle Menüs öffnest du über den Knopf auf der Quelle oben am Feld. Tippst du einen Edelstein an, erscheinen seine Aktionen direkt daneben. Zoomen: mit zwei Fingern auseinanderziehen, mit einem Finger verschiebst du das vergrößerte Feld. Der Spielstand wird vor jeder Welle gespeichert, und wechselst du die App, pausiert das Spiel.</p>
+  <p class="keys">Alle Menüs öffnest du über den Knopf auf der Quelle oben am Feld. Tippst du einen Edelstein auf dem Feld an, erscheinen seine Aktionen direkt daneben. Zoomen: mit zwei Fingern auseinanderziehen, mit einem Finger verschiebst du das vergrößerte Feld. Der Spielstand wird vor jeder Welle gespeichert, und wechselst du die App, pausiert das Spiel.</p>
   <p class="keys" id="hStore"></p>
  </div>
 </div>
@@ -294,7 +315,7 @@ const SPECIALS={
  weltenstein:{n:'Weltenstein',c:'#6d5bd8',c2:'#fff1b0',p:18,m:2,fx:'Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein',parts:[['@gkrone'],['@polarlicht']],
   s:{dmg:4200,cd:1.2,rng:5.2,multi:4,splash:2.2,sp:1,crit:[.3,3],poison:[500,4],shred:[.15,.4],slow:[.5,2.5],aSlow:.25}}
 };
-const isSp=p=>p[0][0]==='@',partKey=p=>isSp(p)?p[0]:p[0]+p[1];
+const isSp=p=>p[0][0]==='@';
 const partMatch=(p,o)=>isSp(p)?o.sp===p[0].slice(1):(!o.sp&&o.type===p[0]&&o.tier===p[1]);
 const partName=p=>isSp(p)?SPECIALS[p[0].slice(1)].n:TYPES[p[0]].n+' '+ROMAN[p[1]-1];
 const partCol=p=>isSp(p)?SPECIALS[p[0].slice(1)].c:TYPES[p[0]].c;
@@ -303,7 +324,7 @@ const RECIPES=Object.entries(SPECIALS).map(([id,v])=>({id,...v}));
 const KINDS={
  lauf:{n:'Läufer',d:'Gewöhnliche Krabbler.',hp:1,spd:1,cnt:12,gap:.8,gold:1,r:.26,col:'#5a3360',sh:'bug'},
  flink:{n:'Flitzer',d:'Schnell, aber zerbrechlich.',hp:.6,spd:1.7,cnt:14,gap:.6,gold:1,r:.22,col:'#8f3342',sh:'dart'},
- panzer:{n:'Panzerkäfer',d:'Langsam und gepanzert. Quarz schlägt durch.',hp:1.6,spd:.7,cnt:10,gap:1.1,gold:1.3,r:.32,col:'#33444f',sh:'shell',armor:.35},
+ panzer:{n:'Panzerkäfer',d:'Langsam und gepanzert. Zirkon schlägt durch.',hp:1.6,spd:.7,cnt:10,gap:1.1,gold:1.3,r:.32,col:'#33444f',sh:'shell',armor:.35},
  schwarm:{n:'Milben',d:'Ein ganzer Schwarm. Flächenschaden hilft.',hp:.32,spd:1.15,cnt:28,gap:.32,gold:.5,r:.16,col:'#6e4a2c',sh:'mite'},
  flug:{n:'Motten',d:'Fliegen geradewegs von Wegpunkt zu Wegpunkt, das Labyrinth hilft nicht.',hp:.6,spd:1,cnt:10,gap:.9,gold:1.2,r:.26,col:'#463870',sh:'moth',fly:1},
  heil:{n:'Zähe',d:'Heilen sich ständig, außer sie sind vergiftet.',hp:1,spd:.9,cnt:12,gap:.8,gold:1.1,r:.28,col:'#2d5a4b',sh:'blob',regen:.025},
@@ -319,8 +340,12 @@ const PLAN=('lauf flink lauf schwarm flug panzer heil flink schwarm boss '+
  'flink schwarm flug heil panzer flink flug schwarm heil boss '+
  'teil flink panzer flug teil schwarm heil flug teil boss').split(' ');
 const ENDLESS=['lauf','flink','panzer','schwarm','flug','heil','teil'];
-const ODDS=[[100],[80,20],[60,32,8],[45,38,17],[34,38,23,5],[25,37,28,10],[18,32,35,15],[12,28,38,22],[8,22,38,28,4],[6,16,34,36,8],[4,12,28,36,16,4],[3,8,22,35,22,10]];
-const MINECOST=[20,40,70,100,140,180,230,300,400,550,750];
+const ODDS=[[100],[80,20],[60,32,8],[45,38,17],[34,38,23,5],[25,37,28,10],[18,32,35,15],[12,28,38,22],[8,22,38,28,4],[6,16,34,36,8],[4,12,28,36,16,4],[3,8,22,35,22,10],[3,7,18,33,26,13],[2,6,15,31,29,17],[2,5,12,28,31,22]];
+const MINECOST=[20,40,70,100,140,180,230,300,400,550,750,1000,1400,2000];
+/* Ab Schürfstufe 9 liegt manchmal gleich ein fertiger Fusionsturm aus 3 Edelsteinen da (in %),
+   ab Stufe 5 kommen Zutaten der Stufen I bis III zusätzlich gezielt (in %). */
+const DROPFROM=9,DROP=[2,3,4,6,8,10,12],AIMFROM=5,AIM=[6,8,10,12,14,16,18,20,22,23,24];
+const dropPct=m=>m<DROPFROM?0:DROP[Math.min(DROP.length-1,m-DROPFROM)],aimPct=m=>m<AIMFROM?0:AIM[Math.min(AIM.length-1,m-AIMFROM)];
 const SPEEDS=[1,2,4,8,16,32];
 
 /* ===== Zustand ===== */
@@ -349,11 +374,11 @@ const byId=id=>S.towers.find(t=>t.id===id);
 
 function newGame(mode){
  mode=mode==='endlos'?'endlos':'kampagne';
- S={v:6,mode,final:false,moves:0,testDmg:0,rs:(Math.random()*2147483647)|0,wave:1,lives:mode==='endlos'?99:20,gold:10,mine:1,phase:'build',ws:1+Math.floor(Math.random()*1e6),g:freshGrid(),towers:[],placed:[],nid:1,kills:0,leaks:0,endless:false};
- E=[];P=[];F=[];W=null;sel=null;CHK=null;refreshAll();save();
+ S={v:6,mode,final:false,moves:0,testDmg:0,rs:(Math.random()*2147483647)|0,wave:1,lives:mode==='endlos'?99:20,gold:10,mine:1,phase:'build',ws:1+Math.floor(Math.random()*1e6),g:freshGrid(),towers:[],placed:[],nid:1,kills:0,leaks:0,endless:false,hist:{},into:{}};
+ UNDO=null;E=[];P=[];F=[];W=null;sel=null;CHK=null;refreshAll();save();
 }
 function saveObj(){
- return{v:6,ws:S.ws||0,mode:S.mode||'kampagne',final:!!S.final,moves:S.moves||0,testDmg:Math.round(S.testDmg||0),t:Date.now(),rs:S.rs,wave:S.wave,lives:S.lives,gold:S.gold,mine:S.mine,phase:S.phase,g:S.g.join(''),placed:S.placed.slice(),nid:S.nid,kills:S.kills,leaks:S.leaks,endless:S.endless,
+ return{v:6,ws:S.ws||0,mode:S.mode||'kampagne',final:!!S.final,moves:S.moves||0,testDmg:Math.round(S.testDmg||0),t:Date.now(),rs:S.rs,wave:S.wave,lives:S.lives,gold:S.gold,mine:S.mine,phase:S.phase,g:S.g.join(''),placed:S.placed.slice(),nid:S.nid,kills:S.kills,leaks:S.leaks,endless:S.endless,hist:{...S.hist},into:JSON.parse(JSON.stringify(S.into||{})),
   towers:S.towers.map(t=>({id:t.id,i:t.i,type:t.type,tier:t.tier,sp:t.sp,lvl:t.lvl,cur:t.cur,kills:t.kills,dmg:Math.round(t.dmg)}))};
 }
 function snap(){return S.phase==='wave'&&CHK?JSON.parse(CHK):saveObj()}
@@ -394,6 +419,7 @@ function load(o){
   if(S.phase==='wave')S.phase='ready';
   S.mode=S.mode||'kampagne';S.moves=S.moves||0;if(!S.ws)S.ws=1+Math.floor(Math.random()*1e6);
   if(S.phase==='won'){S.final=true;S.phase='ready'}
+  if(!S.hist||!S.into)deriveHist();UNDO=null;
   E=[];P=[];F=[];W=null;sel=null;CHK=null;refreshAll();return true;
  }catch(e){return false}
 }
@@ -483,61 +509,103 @@ function refreshAll(){TI=new Map(S.towers.map(t=>[t.i,t]));refreshStats();comput
 function tName(t){return t.sp?SPECIALS[t.sp].n+(t.lvl>1?' '+ROMAN[t.lvl-1]:''):TYPES[t.type].n+' '+ROMAN[t.tier-1]}
 function rollTier(){const o=ODDS[S.mine-1];let r=rnd()*100;for(let k=0;k<o.length;k++){r-=o[k];if(r<0)return k+1}return 1}
 
+/* Zieht den nächsten Edelstein: selten ein fertiger Fusionsturm, manchmal gezielt eine niedrige Zutat, sonst rein nach Schürfstufe. */
+function pickBy(L,w){let sum=0;for(const x of L)sum+=w(x);let r=rnd()*sum;for(const x of L){r-=w(x);if(r<0)return x}return L[L.length-1]}
+const SMALL=RECIPES.filter(r=>!r.m&&r.parts.length===3);
+const LOWPARTS=RECIPES.flatMap(r=>r.parts.filter(p=>!isSp(p)&&p[1]<=3).map(p=>({r,p})));
+function drawGemFor(){
+ const d=dropPct(S.mine),a=aimPct(S.mine);
+ if(a){const r=rnd()*100;
+  if(r<d){const R0=pickBy(SMALL,x=>wanted(x.id)?2:1),p=R0.parts[0];return{type:p[0],tier:p[1],sp:R0.id}}
+  if(r<d+a){const x=pickBy(LOWPARTS,({r:q,p})=>(wanted(q.id)?3:1)*(S.towers.some(o=>partMatch(p,o))?1:2)*(4-p[1]));return{type:x.p[0],tier:x.p[1],sp:null}}}
+ return{type:TKEYS[Math.floor(rnd()*TKEYS.length)],tier:rollTier(),sp:null};
+}
 function placeAt(i){
  if(S.phase!=='build'||S.placed.length>=5)return;
  if(S.g[i]||NOBUILD.has(i))return;
  if(!canPlace(i)){toast('Hier wäre der Weg versperrt.');return}
- const type=TKEYS[Math.floor(rnd()*TKEYS.length)],tier=rollTier();
- const t={id:S.nid++,i,type,tier,sp:null,lvl:1,cur:true,kills:0,dmg:0,born:RT};
+ const{type,tier,sp}=drawGemFor();
+ const t={id:S.nid++,i,type,tier,sp,lvl:1,cur:true,kills:0,dmg:0,born:RT};
  S.towers.push(t);S.g[i]=2;S.placed.push(t.id);vib(12);
- burst(cx(i)+.5,cy(i)+.5,TYPES[type].c,10,1.6);
- if(S.placed.length>=5){S.phase='choose';sel={t};toast('Wähle den Edelstein, den du behältst.')}
+ burst(cx(i)+.5,cy(i)+.5,sp?SPECIALS[sp].c:TYPES[type].c,sp?22:10,sp?2.2:1.6);if(sp)ring(cx(i)+.5,cy(i)+.5,.2,1.4,SPECIALS[sp].c,.8);
+ if(S.placed.length>=5){S.phase='choose';sel={t}}
+ if(sp)toast('Fertiger Fusionsturm: '+SPECIALS[sp].n+'!');else if(S.phase==='choose')toast('Wähle den Edelstein, den du behältst.');
  refreshAll();save();
 }
 function mergeAdd(t){
  if(!t||!t.cur||S.phase!=='choose'||t.sp||t.tier>=6)return 0;
- const n=S.placed.map(byId).filter(o=>o&&o.type===t.type&&o.tier===t.tier).length;
+ const n=S.placed.map(byId).filter(o=>o&&!o.sp&&o.type===t.type&&o.tier===t.tier).length;
  return n>=4?2:n>=2?1:0;
 }
 function fusionsFor(t){
  if(!t||(t.cur&&S.phase!=='choose'))return[];
- const pool=S.towers.filter(o=>o!==t&&(!o.cur||S.phase==='choose'));const out=[];
+ const pool=S.towers.filter(o=>o!==t&&!!o.cur===!!t.cur);const out=[];
  for(const Rc of RECIPES){
   const idx=Rc.parts.findIndex(p=>partMatch(p,t));if(idx<0)continue;
   const used=[t];let ok=true;
   for(let j=0;j<Rc.parts.length;j++){if(j===idx)continue;const pp=Rc.parts[j];
-   const c=pool.filter(o=>partMatch(pp,o)&&!used.includes(o)).sort((a,b)=>(b.cur?1:0)-(a.cur?1:0));
+   const c=pool.filter(o=>partMatch(pp,o)&&!used.includes(o));
    if(!c.length){ok=false;break}used.push(c[0])}
   if(ok)out.push({R:Rc,parts:used});
  }
  return out;
 }
-const haveSet=()=>new Set(S.towers.map(t=>t.sp?'@'+t.sp:t.type+t.tier));
+/* Baubuch: S.hist zählt, wie oft eine Fusion entstanden ist, S.into, worin sie verbaut wurde. */
+function logMade(id){S.hist[id]=(S.hist[id]||0)+1;for(const p of SPECIALS[id].parts)if(isSp(p)){const k=p[0].slice(1),o=S.into[k]=S.into[k]||{};o[id]=(o[id]||0)+1}}
+function deriveHist(){S.hist={};S.into={};const rec=id=>{logMade(id);for(const p of SPECIALS[id].parts)if(isSp(p))rec(p[0].slice(1))};for(const t of S.towers)if(t.sp&&!t.cur)rec(t.sp)}
+const onField=id=>S.towers.filter(o=>!o.cur&&o.sp===id).length;
+const needFor=id=>RECIPES.filter(r=>r.m&&!S.hist[r.id]&&r.parts.some(p=>p[0]==='@'+id));
+/* gewünscht: noch nie gebaut, oder schon verbaut und für ein anderes, noch ungebautes Meisterstück nötig */
+const wanted=id=>!S.hist[id]||(!onField(id)&&needFor(id).length>0);
+function histText(id){const n=S.hist[id]||0;if(!n)return'Noch nicht gebaut';const f=onField(id),L=[];if(f)L.push(f+'× auf dem Feld');
+ for(const[m,c]of Object.entries(S.into[id]||{}))L.push((c>1?c+'× ':'')+'verbaut in '+SPECIALS[m].n);
+ if(!L.length)L.push(n+'×');let h='Schon gebaut: '+L.join(', ');if(!f&&needFor(id).length)h+='. Fehlt noch für '+needFor(id).map(r=>r.n).join(' und ');return h}
+/* Stand eines Rezepts, auf Wunsch aus Sicht des Edelsteins t. field: auf dem Feld, fresh: anderer neuer Stein dieser Runde */
+function recInfo(r,t){
+ const cur=!!(t&&t.cur),parts=r.parts.map(p=>({p,me:!!t&&partMatch(p,t),field:S.towers.some(o=>o!==t&&!o.cur&&partMatch(p,o)),fresh:S.towers.some(o=>o!==t&&o.cur&&partMatch(p,o))}));
+ const need=parts.length,have=parts.filter(x=>x.field||x.me).length,onF=parts.filter(x=>x.field||(x.me&&!cur)).length,dbl=cur&&parts.some(x=>x.me&&x.field);
+ return{r,cur,parts,need,have,onF,dbl,now:cur?parts.every(x=>x.me||x.fresh):onF===need,done:have===need,built:!!S.hist[r.id],want:wanted(r.id)};
+}
+function recState(q){const n=q.need,ag=q.built?'nochmal ':'';
+ if(q.cur&&q.now)return['ok','Alle '+n+' Zutaten aus dieser Runde: sofort '+ag+'möglich'];
+ if(q.cur&&q.dbl)return[q.onF===n?'ok':'','Diese Zutat hast du schon. '+(q.onF===n?'Auf dem Feld ist alles '+ag+'bereit':q.onF+' von '+n+' auf dem Feld')];
+ if(q.cur&&q.done)return['ok','Behalten macht die Fusion '+ag+'komplett'];
+ if(q.cur)return['',q.have+' von '+n+' da, wenn du ihn behältst'];
+ if(q.now)return['ok','Alle '+n+' Zutaten auf dem Feld: '+(q.built?'nochmal ':'')+'möglich'];
+ return['',(q.built?'Für ein weiteres Mal: ':'')+q.onF+' von '+n+' auf dem Feld']}
+const chipOf=(x,q)=>{const[c,m]=x.me?['me',x.field?'dieser, schon da':'dieser']:x.field?['own','✓']:x.fresh?['new',q.cur||S.phase==='choose'||S.phase==='build'?'neu':'✓']:['miss','fehlt'];
+ return`<span class="chip ${c}" style="--c:${partCol(x.p)}"><i></i>${partName(x.p)}<em>${m}</em></span>`};
 function usesOf(t,dt=0){if(!t)return[];if(t.sp)return dt?[]:RECIPES.filter(r=>r.parts.some(p=>p[0]==='@'+t.sp));const ti=t.tier+dt;return ti>6?[]:RECIPES.filter(r=>r.parts.some(p=>!isSp(p)&&p[0]===t.type&&p[1]===ti))}
 function upTargets(t){if(!t||t.sp)return[];return S.towers.filter(o=>{if(!o.sp)return false;const n=upNeed(o);return n&&n[0]===t.type&&t.tier>=n[1]})}
-const builtSet=()=>new Set(S.towers.filter(t=>t.sp).map(t=>t.sp));
 function twinInfo(o){if(!o||o.sp||o.tier>=6)return null;const same=x=>x!==o&&!x.sp&&x.type===o.type&&x.tier===o.tier;
  const round=o.cur?S.placed.map(byId).filter(x=>x&&same(x)).length:0,field=S.towers.some(x=>same(x)&&!x.cur);return round||field?{round,field}:null}
-function fusionInfo(o){const b=builtSet(),f=fusionsFor(o),u=usesOf(o);return{f,fresh:f.filter(x=>!b.has(x.R.id)),dup:f.filter(x=>b.has(x.R.id)),u,uf:u.filter(r=>!b.has(r.id))}}
-function badgeOf(o){const fi=fusionInfo(o),tw=twinInfo(o),n=fi.uf.length||fi.u.length;
- return{n,cls:fi.fresh.length?'ok':fi.uf.length?'':'dim',tw:tw?(tw.round?'r':'f'):'',fi,twi:tw}}
-function recipeHint(t){if(!t)return'';const fi=fusionInfo(t),tw=twinInfo(t),L=[];
- if(fi.fresh.length)L.push('Fusion möglich: '+fi.fresh.map(x=>x.R.n).join(', '));
- if(tw)L.push(tw.round?'↑ verschmelzbar zu '+ROMAN[Math.min(6,t.tier+(mergeAdd(t)||1))-1]:'↑ gleicher Edelstein steht schon auf dem Feld');
- if(!fi.fresh.length){if(fi.uf.length)L.push('Zutat für '+fi.uf.map(r=>r.n).join(', '));else if(fi.u.length)L.push('Rezepte schon gebaut: '+fi.u.map(r=>r.n).join(', '))}
- return L.join(' · ')}
-function recRow(r,have){const own=r.parts.map(p=>have.has(partKey(p))),dup=have.has('@'+r.id);return`<div class="rec${dup?' dup':own.every(Boolean)?' rdy':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}</b><small>${r.fx}</small><div class="chips">${r.parts.map((p,j)=>`<span class="chip${own[j]?' own':''}" style="--c:${partCol(p)}"><i></i>${partName(p)}</span>`).join('')}</div></div></div>`}
+const rank=q=>(q.now?8:0)+(q.done&&!q.dbl?4:0)+(q.want?2:0)+q.have/q.need;
+function badgeOf(o){const Q=usesOf(o).map(r=>recInfo(r,o)).sort((a,b)=>rank(b)-rank(a)),q=Q[0],tw=twinInfo(o);
+ return{n:q?(q.now?q.need:q.have)+'/'+q.need:'',cls:!q?'':q.now||(q.done&&!q.dbl)?'ok':q.want?'':'dim',tw:tw?(tw.round?'r':'f'):''}}
+function twinText(t){const tw=twinInfo(t);return!tw?'':tw.round?'↑ In dieser Runde verschmelzbar zu '+ROMAN[Math.min(6,t.tier+(mergeAdd(t)||1))-1]:t.cur?'↑ Gleicher Edelstein steht schon auf dem Feld':''}
+function recipeHint(t){if(!t)return'';const L=usesOf(t).map(r=>{const q=recInfo(r,t),miss=q.parts.filter(x=>!x.me&&!x.field).map(x=>partName(x.p));
+  return`<b>${r.n}</b>: ${q.now?recState(q)[1]:q.have+' von '+q.need+' da'+(miss.length?', es '+(miss.length>1?'fehlen ':'fehlt ')+miss.join(', '):'')}. ${histText(r.id)}.`});
+ const tw=twinText(t);if(tw)L.push(tw);return L.join('<br>')}
+function recRow(r,t,o={}){const q=recInfo(r,t),[c,st]=recState(q);
+ return`<div class="rec${q.want?'':' dup'}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}</b>${o.fx?`<small>${o.fx}</small>`:''}<div class="hist${q.built?' done':''}">${histText(r.id)}</div><div class="chips">${q.parts.map(x=>chipOf(x,q)).join('')}</div><div class="rst ${c}">${st}</div></div></div>`}
 function rockify(o){S.towers=S.towers.filter(t=>t!==o);S.g[o.i]=1;crumble(o.i);if(sel&&sel.t===o)sel=null}
 function finish(keep){
  for(const id of S.placed){const o=byId(id);if(o&&o!==keep)rockify(o)}
- keep.cur=false;S.placed=[];S.phase='ready';sel={t:keep};refreshAll();save();
+ keep.cur=false;S.placed=[];S.phase='ready';sel={t:keep};refreshAll();if(UNDO){UNDO.id=keep.id;UNDO.sig=stateSig()}ui();save();
 }
-function doKeep(t){if(t&&t.cur&&S.phase==='choose'){finish(t);vib(20);toast(tName(t)+' bleibt.')}}
-function doMerge(t){const a=mergeAdd(t);if(!a)return;const twin=S.placed.map(byId).filter(o=>o&&o!==t&&o.type===t.type&&o.tier===t.tier);t.tier=Math.min(6,t.tier+a);
+/* Eine Auswahl lässt sich zurücknehmen, solange danach nichts anderes geändert wurde. */
+let UNDO=null;
+const stateSig=()=>[S.phase,S.wave,S.gold,S.mine,S.moves,S.rs,S.g.join(''),S.towers.map(t=>[t.id,t.i,t.type,t.tier,t.sp,t.lvl].join()).join(';')].join('|');
+function markUndo(){UNDO={o:JSON.stringify(saveObj()),t:sel&&sel.t?sel.t.id:0}}
+const canUndo=()=>!!UNDO&&S.phase==='ready'&&UNDO.sig===stateSig();
+function doUndo(){if(!canUndo())return;const u=UNDO;if(!load(JSON.parse(u.o)))return;const t=byId(u.t);if(t)sel={t};ui();save();toast('Auswahl zurückgenommen. Wähle neu.')}
+function doKeep(t){if(t&&t.cur&&S.phase==='choose'){markUndo();if(t.sp)logMade(t.sp);finish(t);vib(20);toast(tName(t)+' bleibt.')}}
+function doMerge(t){const a=mergeAdd(t);if(!a)return;const twin=S.placed.map(byId).filter(o=>o&&o!==t&&!o.sp&&o.type===t.type&&o.tier===t.tier);markUndo();t.tier=Math.min(6,t.tier+a);
  for(const o of twin)F.push({t:'link',x0:o.x,y0:o.y,x1:t.x,y1:t.y,col:TYPES[t.type].c,life:.5,max:.5});
  ring(t.x,t.y,.2,1.2,TYPES[t.type].c,.6);finish(t);vib([20,40,20]);toast('Verschmolzen zu '+tName(t)+' · '+TIER[t.tier-1]+'.')}
 function doFuse(t,f){
- if(!f)return;const anyCur=f.parts.some(p=>p.cur);
+ if(!f)return;const anyCur=f.parts.some(p=>p.cur);if(anyCur)markUndo();
+ for(const p of f.parts)if(p.cur&&p.sp)logMade(p.sp);logMade(f.R.id);
  for(const p of f.parts)if(p!==t){F.push({t:'link',x0:p.x,y0:p.y,x1:t.x,y1:t.y,col:p.sp?SPECIALS[p.sp].c:TYPES[p.type].c,life:.6,max:.6});rockify(p)}
  t.sp=f.R.id;t.lvl=1;t.cd=0;ring(t.x,t.y,.2,1.6,f.R.c,.8);burst(t.x,t.y,f.R.c,24,2.4);vib([30,50,30,50,60]);
  if(anyCur)finish(t);else{sel={t};refreshAll();save()}
@@ -581,13 +649,15 @@ function mixDef(n){
 const isMix=n=>S&&S.mode==='endlos'&&n>MAXW&&n%3===0&&n%10!==0;
 const wTitle=d=>d.mix?d.name:d.cnt+' '+d.K.n+(d.tag?' · '+d.tag:'');
 const DAT={lauf:'Läufern',flink:'Flitzern',panzer:'Panzerkäfern',schwarm:'Milben',flug:'Motten'};
+/* Neue Steine lassen sich nicht mehr mit dem Feld mischen, Fusionen kommen daher später. Die frühen Wellen sind dafür etwas schwächer. */
+const easeAt=n=>n<4?1:n<6?.93:n<=20?.87:n<30?.87+(n-20)*.013:1;
 function waveDef(n){
  if(isMix(n))return mixDef(n);
  let k=n<=PLAN.length?PLAN[n-1]:(n%10===0?'boss':ENDLESS[(n*3)%ENDLESS.length]);
  const ws=S&&S.ws||0,r1=hash(ws*7+n*131+11),r2=hash(ws*13+n*17+29),r3=hash(ws*31+n*7+53),r4=hash(ws*57+n*3+71);
  // Gegnerart je Spiel teils tauschen, ab Welle 4
  if(k!=='boss'&&n>=4&&r1<.35){const pool=['lauf','flink','schwarm'].concat(n>=5?['flug']:[],n>=6?['panzer']:[],n>=7?['heil']:[],n>=30?['teil']:[]);k=pool[Math.floor(r2*pool.length)%pool.length]}
- const K=KINDS[k],base=hpAt(n),arm=Math.max(0,n-15)*.005;
+ const K=KINDS[k],base=hpAt(n)*easeAt(n),arm=Math.max(0,n-15)*.005;
  let cnt=k==='boss'?(n>=MAXW?2+Math.floor((n-MAXW)/10):1):K.cnt+(n>20?2:0)+(n>40?2:0)+(n>MAXW?2:0);
  let hp=base*K.hp,spd=2*K.spd,armor=Math.min(.6,(K.armor||0)+arm),gap=K.gap,tag='',tagD='';
  const gold=Math.max(1,Math.round((1+n/6)*K.gold));
@@ -813,6 +883,8 @@ function paintIcons(root){root.querySelectorAll('canvas[data-ic]').forEach(c=>{c
 
 function txtPx(str,x,y,size,col,align,stroke){const sc=cell*dpr*view.z,X=x*sc+view.ox,Y=y*sc+view.oy;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.font=`800 ${Math.max(11*dpr,size*sc)}px "Alegreya Sans",sans-serif`;ctx.textAlign=align||'center';ctx.textBaseline='middle';
  if(stroke){ctx.lineWidth=3*dpr;ctx.strokeStyle=stroke;ctx.strokeText(str,X,Y)}ctx.fillStyle=col;ctx.fillText(str,X,Y);ctx.restore()}
+function badgePx(str,x,y,size,bgc,col){const sc=cell*dpr*view.z,f=Math.max(9*dpr,size*sc),X=x*sc+view.ox,Y=y*sc+view.oy;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.font=`800 ${f}px "Alegreya Sans",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+ const w=ctx.measureText(str).width+f*.5,h=f*1.15;ctx.fillStyle=bgc;ctx.beginPath();ctx.roundRect(X-w/2,Y-h/2,w,h,h/2);ctx.fill();ctx.fillStyle=col;ctx.fillText(str,X,Y+f*.06);ctx.restore()}
 function makeTile(){const T=6,px=32;tile=document.createElement('canvas');tile.width=tile.height=T*px;const t=tile.getContext('2d');let sd=424242;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;t.setTransform(px,0,0,px,0,0);
  for(let n=0;n<T*T*5;n++){t.fillStyle=alpha(r()<.5?COL.speck:COL.speck2,.3+r()*.5);t.beginPath();t.arc(r()*T,r()*T,.015+r()*.04,0,7);t.fill()}}
 function renderBG(){
@@ -929,7 +1001,7 @@ function draw(){
   let sc=1;if(t.born!=null&&RT-t.born<.3){const a=(RT-t.born)/.3;sc=1.25-.25*a;if(a<.4)sc=a/.4*1.25}
   const spr=towerSprite(t);ctx.drawImage(spr,t.x-.8*sc,t.y-.8*sc,1.6*sc,1.6*sc);
   if(t.cur&&S.phase==='choose'&&t.bdg){const bd=t.bdg;
-   if(bd.n){ctx.fillStyle=bd.cls==='ok'?COL.ok:bd.cls==='dim'?COL.line:COL.ink;ctx.beginPath();ctx.arc(t.x+.36,t.y-.36,.2,0,7);ctx.fill();txtPx(String(bd.n),t.x+.36,t.y-.35,.28,bd.cls==='ok'?COL.okink:bd.cls==='dim'?COL.mute:COL.bg)}
+   if(bd.n)badgePx(bd.n,t.x+.3,t.y-.42,.34,bd.cls==='ok'?COL.ok:bd.cls==='dim'?COL.line:COL.ink,bd.cls==='ok'?COL.okink:bd.cls==='dim'?COL.mute:COL.bg)
    if(bd.tw){ctx.fillStyle=bd.tw==='r'?COL.tw:COL.panel;ctx.beginPath();ctx.arc(t.x-.36,t.y+.36,.2,0,7);ctx.fill();if(bd.tw==='f'){ctx.strokeStyle=COL.tw;ctx.lineWidth=.05;ctx.stroke()}txtPx('↑',t.x-.36,t.y+.37,.3,bd.tw==='r'?COL.twink:COL.tw)}}
  }
  for(const t of S.towers){if(t.s&&t.s.mode==='beam'&&t.bt&&!t.bt.dead&&S.phase==='wave'){const w=.05+.03*t.ramp;ctx.strokeStyle=alpha(t.s.col,.8);ctx.lineWidth=w*1.8;ctx.beginPath();ctx.moveTo(t.x,t.y-.15);ctx.lineTo(t.bt.x,t.bt.y);ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=w*.6;ctx.stroke()}}
@@ -983,13 +1055,14 @@ function selRock(){return sel&&sel.r!=null&&S.g[sel.r]===1}
 function actionsFor(t){
  let h='';if(!t)return h;
  if(t.cur&&S.phase==='choose'){h+=btn('keep','Behalten',{pri:1,key:'B'});const a=mergeAdd(t);if(a)h+=btn('merge','Verschmelzen → '+ROMAN[Math.min(6,t.tier+a)-1],{key:'V'})}
- {const b=builtSet(),fs=fusionsFor(t).map((f,j)=>[f,j]);fs.sort((x,y)=>(b.has(x[0].R.id)?1:0)-(b.has(y[0].R.id)?1:0));
-  for(const[f,j]of fs){const d=b.has(f.R.id);h+=btn('fuse','Fusion: '+f.R.n+(d?' (schon da)':''),{v:j,cls:d?'dim':''})}}
+ {const fs=fusionsFor(t).map((f,j)=>[f,j]);fs.sort((x,y)=>(wanted(y[0].R.id)?1:0)-(wanted(x[0].R.id)?1:0));
+  for(const[f,j]of fs)h+=btn('fuse','Fusion: '+f.R.n+(S.hist[f.R.id]?' (nochmal)':''),{v:j})}
  if(twinFor(t))h+=btn('fmerge','Verschmelzen → '+ROMAN[t.tier],{key:'V'});
- const n=upNeed(t);if(n){const o=upCrystal(t);h+=btn('up',o?'Ausbauen mit '+TYPES[o.type].n+' '+ROMAN[o.tier-1]:'Ausbau braucht '+TYPES[n[0]].n+' '+ROMAN[n[1]-1],{dis:!o})}
- const gc=goldUpCost(t);if(gc)h+=btn('gup','Ausbauen · '+gc+' Gold',{dis:S.gold<gc});
+ const n=t.cur?null:upNeed(t);if(n){const o=upCrystal(t);h+=btn('up',o?'Ausbauen mit '+TYPES[o.type].n+' '+ROMAN[o.tier-1]:'Ausbau braucht '+TYPES[n[0]].n+' '+ROMAN[n[1]-1],{dis:!o})}
+ const gc=t.cur?0:goldUpCost(t);if(gc)h+=btn('gup','Ausbauen · '+gc+' Gold',{dis:S.gold<gc});
  if(!t.cur&&S.phase!=='wave'&&S.phase!=='over'&&S.phase!=='done')h+=btn('move','Versetzen · '+fmt(moveCost())+' Gold',{dis:S.gold<moveCost()});
  const rc=refineCost(t);if(rc)h+=btn('refine','Veredeln → '+ROMAN[t.tier]+' · '+rc+' Gold',{dis:S.gold<rc});
+ if(canUndo()&&UNDO.id===t.id)h+=btn('undo','Auswahl zurücknehmen');
  return h;
 }
 function ui(){
@@ -1014,20 +1087,36 @@ function ui(){
  // Befehle im Menü
  let c='';
  if(S.phase==='ready')c+=btn('start',S.final?'Schadenstest starten':'Welle '+S.wave+' starten',{pri:1,key:'Leertaste'});
+ if(canUndo())c+=btn('undo','Auswahl zurücknehmen');
  if(S.phase==='wave'||S.phase==='ready')c+='<div class="spd" role="group" aria-label="Tempo">'+SPEEDS.map(v=>`<button data-act="speed" data-v="${v}" aria-pressed="${v===speed}">${v}×</button>`).join('')+'</div>';
  if(S.phase==='wave')c+=btn('pause',paused?'Weiter':'Pause',{id:'bPause',key:'P'});
  if(view.z>1.01)c+=btn('zreset','Zoom 1×');
  if(S.phase==='over'||S.phase==='done')c+=btn('newask','Neues Spiel',{pri:1});
  $('cmdActs').innerHTML=c;$('cmdActs').hidden=!c;
  // Aktionsfenster am Stein
- let ph='';
+ let ph='',pk='';
  if(moveT)ph=`<div class="pt">Versetzen: ${tName(moveT)}</div><div class="ps">Zweimal auf das Zielfeld tippen · ${fmt(moveCost())} Gold</div><div class="pb">${btn('mcancel','Abbrechen')}</div>`;
  else if(t){const st=t.s,h=recipeHint(t),line=(t.sp?(SPECIALS[t.sp].m===2?'Großmeisterstück':SPECIALS[t.sp].m?'Meisterstück':'Fusion'):TIER[t.tier-1])+' · '+fmt(st.dmg)+(st.mode==='beam'?'/s':' Schaden')+(st.mode==='beam'?'':' · '+dec(1/st.cd,2)+'/s');
-  ph=`<div class="pt">${tName(t)}</div><div class="ps">${h&&S.phase!=='wave'?h:line}</div><div class="pb">${actionsFor(t)}${btn('tab','Details',{v:'sel'})}</div>`}
+  if(t.cur&&S.phase==='choose')pk=pickHTML(t);
+  else ph=`<div class="pt">${tName(t)}</div><div class="ps">${h&&S.phase!=='wave'?h:line}</div><div class="pb">${actionsFor(t)}${btn('tab','Details',{v:'sel'})}</div>`}
  else if(selRock())ph=`<div class="pt">Fels</div><div class="ps">${S.phase==='wave'?'Entfernen geht zwischen den Wellen':'Lässt sich kostenlos entfernen'}</div>${S.phase==='wave'?'':`<div class="pb">${btn('rock','Fels entfernen')}</div>`}`;
- const pop=$('pop');pop.innerHTML=ph;pop.hidden=!ph||!!tab;popKey='';
+ setWin($('pop'),ph);popKey='';if(pk)sizePick();setWin($('pick'),pk);
  renderSel();renderWave();renderMine();renderBook();showMenuBody();tickUI(true);
 }
+/* Fenster mit Knöpfen über dem Feld. winAt merkt sich, wann zuletzt etwas unter dem Finger gewechselt hat. */
+let winAt=0,pickDock='',pickKey='';
+function setWin(el,html){const k=html+(COL.dark?1:0),hid=!html||!!tab,was=el.hidden;if(el._k!==k){el.innerHTML=html;el._k=k;paintIcons(el);if(!hid)winAt=performance.now()}
+ el.hidden=hid;if(!hid&&was)winAt=performance.now();if(hid&&el.id==='pick')pickDock=''}
+function pickHTML(t){
+ const st=t.s,u=usesOf(t),tw=twinText(t),line=(t.sp?'Fertiger Fusionsturm':TIER[t.tier-1])+' · '+fmt(st.dmg)+' Schaden · '+dec(1/st.cd,2)+'/s · Reichweite '+dec(st.rng);
+ const slots=S.placed.map(byId).filter(Boolean).map(o=>{const b=o.bdg||badgeOf(o);return`<button class="slot full${o===t?' on':''}" data-act="pick" data-v="${o.id}" aria-label="${tName(o)}" aria-pressed="${o===t}"><canvas data-ic="${o.sp?'s:'+o.sp+':1':o.type+':'+o.tier}"></canvas>${b.n?`<i class="sb ${b.cls}">${b.n}</i>`:''}${b.tw?`<i class="st ${b.tw}">↑</i>`:''}</button>`}).join('');
+ return`<div class="slots">${slots}</div><div class="pt">${tName(t)}</div><div class="ps">${line}${tw?`<br><b>${tw}</b>`:''}</div>${u.length?u.map(r=>recRow(r,t)).join(''):`<p class="muted">${t.sp?'Steckt in keinem Meisterstück.':'Steckt in keinem Rezept, ist aber für sich stark und dient zum Ausbau.'}</p>`}<div class="pb">${actionsFor(t)}${btn('tab','Details',{v:'sel',cls:'more'})}</div>`}
+/* Die Karte bekommt für die ganze Runde dieselbe Höhe, damit beim Durchblättern kein Knopf unter den Finger rutscht. */
+function sizePick(){const el=$('pick'),k=S.placed.join()+'|'+cv.clientWidth;if(k===pickKey||!cv.clientWidth)return;pickKey=k;el.style.minHeight='';el.style.visibility='hidden';const h0=el.hidden;el.hidden=false;let m=0;
+ for(const id of S.placed){const o=byId(id);if(!o)continue;el.innerHTML=pickHTML(o);m=Math.max(m,el.offsetHeight)}
+ el._k='';el.hidden=h0;el.style.visibility='';el.style.minHeight=m+'px'}
+function dockPick(toCss,bw,bh){const el=$('pick');if(el.hidden||pickDock)return;const h=el.offsetHeight,cost=(y0,y1)=>{let c=0;for(const id of S.placed){const o=byId(id);if(!o)continue;const y=toCss(o.x,o.y)[1];if(y>y0-14&&y<y1+14)c+=sel&&sel.t===o?10:1}return c};
+ pickDock=cost(46,46+h)<cost(bh-4-h,bh-4)?'t':'b';el.classList.toggle('top',pickDock==='t');winAt=performance.now()}
 let popKey='';
 function anchorOf(){if(moveT&&S.towers.includes(moveT))return[moveT.x,moveT.y];const t=selT();if(t)return[t.x,t.y];if(selRock())return[cx(sel.r)+.5,cy(sel.r)+.5];return null}
 function placeOverlays(){
@@ -1035,10 +1124,11 @@ function placeOverlays(){
  const[gx,gy]=toCss(GATEX+.5,.85),gb=$('gateBtn'),gw=gb.offsetWidth||80,gh=gb.offsetHeight||44;
  const vis=gx>=0&&gx<=bw&&gy>=0&&gy<=bh,lx=vis?Math.max(gw/2+2,Math.min(bw-gw/2-2,gx)):bw/2,ly=vis?Math.max(gh/2+2,Math.min(bh-gh/2-2,gy)):gh/2+4;
  const key=Math.round(lx)+'|'+Math.round(ly);if(gb.dataset.k!==key){gb.dataset.k=key;gb.style.left=lx+'px';gb.style.top=ly+'px'}
+ dockPick(toCss,bw,bh);
  const pop=$('pop');if(pop.hidden)return;const a=anchorOf();if(!a){pop.hidden=true;return}
  const[ax,ay]=toCss(a[0],a[1]),pw=pop.offsetWidth,phh=pop.offsetHeight,off=1.6*k/dpr;
  let px=Math.max(4,Math.min(bw-pw-4,ax-pw/2)),py=ay-off-phh;if(py<46)py=ay+off;if(py+phh>bh-4)py=Math.max(46,bh-phh-4);
- const pk=Math.round(px)+'|'+Math.round(py)+'|'+pw;if(pk!==popKey){popKey=pk;pop.style.transform=`translate(${Math.round(px)}px,${Math.round(py)}px)`}
+ const pk=Math.round(px)+'|'+Math.round(py)+'|'+pw;if(pk!==popKey){if(popKey)winAt=performance.now();popKey=pk;pop.style.transform=`translate(${Math.round(px)}px,${Math.round(py)}px)`}
 }
 function effects(s){
  const L=[];
@@ -1064,9 +1154,9 @@ function effects(s){
  return L;
 }
 function recipeBlock(t){
- const have=haveSet(),u=usesOf(t),nx=usesOf(t,1),up=upTargets(t);
+ const u=usesOf(t),nx=usesOf(t,1),up=upTargets(t);
  let h=`<h3 class="rgrp">${t.sp?'Weiter kombinieren':'Rezepte mit diesem Edelstein'}</h3>`;
- h+=u.length?u.map(r=>recRow(r,have)).join(''):`<p class="muted">${t.sp?(SPECIALS[t.sp].m?'Lässt sich nicht weiter kombinieren, nur ausbauen.':'Dieser Fusionsturm steckt in keinem Meisterstück.'):'Dieser Edelstein steckt in keinem Rezept.'}</p>`;
+ h+=u.length?u.map(r=>recRow(r,t,{fx:r.fx})).join(''):`<p class="muted">${t.sp?(SPECIALS[t.sp].m?'Lässt sich nicht weiter kombinieren, nur ausbauen.':'Dieser Fusionsturm steckt in keinem Meisterstück.'):'Dieser Edelstein steckt in keinem Rezept.'}</p>`;
  if(nx.length)h+=`<p class="muted">Eine Stufe höher, als ${TYPES[t.type].n} ${ROMAN[t.tier]}, ist er Zutat für ${nx.map(r=>r.n).join(', ')}.</p>`;
  if(up.length)h+=`<p class="muted">Kann ${[...new Set(up.map(o=>tName(o)))].join(', ')} ausbauen.</p>`;
  return h;
@@ -1086,7 +1176,7 @@ function renderSel(){
  ${!t.sp&&!t.cur&&t.tier<6?`<dt>Veredeln</dt><dd>${S.wave<REFINE_WAVE?'ab Welle '+REFINE_WAVE:refineCost(t)+' Gold für Stufe '+ROMAN[t.tier]}</dd>`:''}
  <dt>Bilanz</dt><dd id="selBil">${fmt(t.kills)} besiegt · ${fmt(t.dmg)} Schaden</dd></dl>
  <ul class="fxl">${effects(s).map(x=>`<li>${x}</li>`).join('')}</ul>
- <div class="acts">${actionsFor(t)}</div>${recipeBlock(t)}`;
+ <div class="acts">${t.cur&&S.phase==='choose'?btn('sclose','Zurück zur Auswahl'):actionsFor(t)}</div>${recipeBlock(t)}`;
  paintIcons(el);
 }
 function renderWave(){
@@ -1098,19 +1188,22 @@ function renderWave(){
 function renderMine(){
  const o=ODDS[S.mine-1],c=S.mine<ODDS.length?MINECOST[S.mine-1]:0;
  $('mineTitle').textContent='Schürfstufe '+S.mine;
+ const m=S.mine,d=dropPct(m),a=aimPct(m),nx=c?m+1:0,up=(v,w)=>nx&&w!==v?`<span class="muted"> · Stufe ${nx}: ${w} %</span>`:'';
  $('mineBody').innerHTML=`<p class="muted">So wahrscheinlich ist jede Stufe beim Setzen. Stufe V gibt es ab Schürfstufe 9, Stufe VI ab Schürfstufe 11.</p>
  <div class="odds">${o.map((v,k)=>`<i style="width:${v}%">${v>=12?ROMAN[k]+' '+v+' %':''}</i>`).join('')}</div>
+ <div class="mx"><b>Fertiger Fusionsturm: ${d?d+' % je Edelstein':'ab Schürfstufe '+DROPFROM}</b>${d?up(d,dropPct(nx)):''}<small>Statt eines Edelsteins liegt gleich eine fertige Fusion aus 3 Edelsteinen da, bevorzugt eine, die dir noch fehlt.</small></div>
+ <div class="mx"><b>Gezielte Zutat: ${a?a+' % je Edelstein':'ab Schürfstufe '+AIMFROM}</b>${a?up(a,aimPct(nx)):''}<small>Statt des normalen Zufalls kommt eine Zutat der Stufe I bis III, damit kleine Fusionen möglich bleiben. Zutaten für Fusionen, die du noch nicht gebaut hast, kommen dreimal so oft wie die übrigen.</small></div>
  ${c?btn('mine','Auf Stufe '+(S.mine+1)+' · '+c+' Gold',{dis:S.gold<c}):'<span class="muted">Höchste Stufe erreicht.</span>'}`;
 }
 let bookKey='';
 function renderBook(){
- const have=haveSet(),ready=RECIPES.filter(r=>!have.has('@'+r.id)&&r.parts.every(p=>have.has(partKey(p))));
- $('tb-rec').classList.toggle('hot',ready.length>0);
- const key=[...have].sort().join()+(COL.dark?1:0);if(key===bookKey)return;bookKey=key;
+ const Q=RECIPES.map(r=>recInfo(r,null));
+ $('tb-rec').classList.toggle('hot',Q.some(q=>q.now&&q.want));
+ const key=Q.map(q=>q.parts.map(x=>x.field?1:x.fresh?2:0).join('')).join()+JSON.stringify([S.hist,S.into])+S.phase+(COL.dark?1:0);if(key===bookKey)return;bookKey=key;
  let g0=0;
- $('recipes').innerHTML=RECIPES.map(r=>{const own=r.parts.map(p=>have.has(partKey(p))),gp=r.parts.find(p=>!isSp(p)),g=grpOf(r);
+ $('recipes').innerHTML=RECIPES.map(r=>{const gp=r.parts.find(p=>!isSp(p)),g=grpOf(r);
   const head=g!==g0?(g0=g,`<h3 class="rgrp">${GROUPS[g]}</h3>${g===4?'<p class="muted">Zwei bestimmte Fusionstürme ergeben ein Meisterstück.</p>':g===5?'<p class="muted">Zwei Meisterstücke ergeben ein Großmeisterstück, die stärksten Türme im Spiel.</p>':''}`):'';
-  return head+`<div class="rec${have.has('@'+r.id)?' dup':own.every(Boolean)?' rdy':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}</b><small>${r.fx}. ${gp?`Ausbau mit ${TYPES[gp[0]].n} ${ROMAN[Math.min(6,gp[1]+1)-1]}, dann ${ROMAN[Math.min(6,gp[1]+2)-1]}, danach mit Gold.`:'Ausbau mit Gold.'}</small><div class="chips">${r.parts.map((p,j)=>`<span class="chip${own[j]?' own':''}" style="--c:${partCol(p)}"><i></i>${partName(p)}</span>`).join('')}</div></div></div>`}).join('');
+  return head+recRow(r,null,{fx:`${r.fx}. ${gp?`Ausbau mit ${TYPES[gp[0]].n} ${ROMAN[Math.min(6,gp[1]+1)-1]}, dann ${ROMAN[Math.min(6,gp[1]+2)-1]}, danach mit Gold.`:'Ausbau mit Gold.'}`})}).join('');
  paintIcons($('recipes'));
 }
 let lastStat='';
@@ -1126,7 +1219,7 @@ function tickUI(force){
 function openTab(v){
  v=v||lastTab||'sel';tab=v;lastTab=v;document.querySelectorAll('#panel section').forEach(s=>s.classList.toggle('act',s.id==='sec-'+v));
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.id==='tb-'+v)));
- $('panel').classList.add('open');$('scrim').classList.add('on');$('pop').hidden=true;$('gateBtn').classList.remove('go');
+ $('panel').classList.add('open');$('scrim').classList.add('on');$('pop').hidden=true;$('pick').hidden=true;pickDock='';$('gateBtn').classList.remove('go');
 }
 let lastTab='wave';
 function closeTab(){tab=null;$('panel').classList.remove('open');$('scrim').classList.remove('on');document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed','false'));if(S)ui()}
@@ -1175,8 +1268,13 @@ function setPause(p){paused=p;const b=$('bPause');if(b)b.innerHTML=(p?'Weiter':'
 async function lockWake(on){try{if(on&&'wakeLock'in navigator&&!wake&&document.visibilityState==='visible'){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}else if(!on&&wake){await wake.release();wake=null}}catch(e){wake=null}}
 async function toggleFs(){try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen({navigationUI:'hide'});try{await screen.orientation.lock('portrait')}catch(e){}}}catch(e){toast('Vollbild ist hier nicht möglich.')}}
 
+/* Schutz vor versehentlichem Bestätigen: Ein Knopf in einem Fenster über dem Feld zählt nur,
+   wenn der Finger auf genau diesem Knopf aufgesetzt hat und das Fenster da schon kurz stand. */
+let press=null;const CALM=350,FREE=new Set(['tab','pick','mcancel']);
+document.addEventListener('pointerdown',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act]');press={b,ok:performance.now()-winAt>=CALM}},true);
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v,t=selT();
+ if(ev.detail&&b.closest('.win')&&(!press||press.b!==b||(!press.ok&&!FREE.has(a))))return;
  if(a==='speed')setSpeed(+v);
  else if(a==='pause')setPause(!paused);
  else if(a==='menu')showMenu();
@@ -1192,6 +1290,7 @@ document.addEventListener('click',ev=>{
  else if(a==='vib'){prefs.vib=!prefs.vib;savePrefs();b.textContent='Vibration: '+(prefs.vib?'an':'aus');vib(30)}
  else if(a==='start'){tab=null;$('panel').classList.remove('open');$('scrim').classList.remove('on');startWave()}
  else if(a==='keep')doKeep(t);
+ else if(a==='undo'){closeTab();doUndo()}
  else if(a==='merge')doMerge(t);
  else if(a==='fuse'){closeTab();doFuse(t,fusionsFor(t)[+v])}
  else if(a==='up')doUp(t);
@@ -1290,7 +1389,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
 document.fonts&&document.fonts.ready.then(()=>{bgKey='';bookKey='';if(S)ui()});
 
 /* Schnittstelle für automatisierte Tests */
-window.__kw={NOBUILD,migrate,load,get moveT(){return moveT},set moveT(v){moveT=v},canMove,doMove,moveCost,newGame,get scores(){return scoreMem},COLS,ROWS,WP,doGoldUp,goldUpCost,doRefine,refineCost,get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
+window.__kw={ODDS,MINECOST,RECIPES,drawGemFor,wanted,recInfo,recState,histText,deriveHist,canUndo,doUndo,badgeOf,saveObj,NOBUILD,migrate,load,get moveT(){return moveT},set moveT(v){moveT=v},canMove,doMove,moveCost,newGame,get scores(){return scoreMem},COLS,ROWS,WP,doGoldUp,goldUpCost,doRefine,refineCost,get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
 
 function start(data){
  try{localStorage.setItem('kw-test','1');localStorage.removeItem('kw-test')}catch(e){storeOK=false}

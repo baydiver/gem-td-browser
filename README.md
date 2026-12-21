@@ -35,10 +35,22 @@ Das Spielfeld füllt den ganzen Bildschirm und hat 21 × 39 bebaubare Felder. Au
 ## Ablauf einer Runde
 
 1. **Edelsteine setzen:** Tippe ein freies Feld einmal an, es wird markiert, und eine gestrichelte Linie zeigt den neuen Weg. Ein zweites Tippen auf dasselbe Feld setzt dort einen Edelstein, Sorte und Stufe entscheidet der Zufall. Das wiederholst du fünfmal. Mit der Maus reicht ein Klick.
-2. **Einen behalten:** Tippe einen der fünf neuen Edelsteine an. Direkt daneben erscheint ein kleines Fenster mit **Behalten**, **Verschmelzen** oder **Fusion**. Die anderen vier erstarren zu Fels.
+2. **Einen behalten:** Nach dem fünften Stein öffnet sich die **Auswahlkarte** am unteren oder oberen Rand, dort, wo sie deine neuen Steine möglichst nicht verdeckt. Oben in der Karte wechselst du zwischen den fünf Steinen, darunter stehen Werte und Rezept, unten **Behalten**, **Verschmelzen** oder **Fusion**. Genau einer der fünf bleibt, die anderen erstarren zu Fels.
 3. **Welle starten:** Der Knopf auf der Quelle zeigt jetzt **Start**. Antippen, dann **Welle starten**, oder die Leertaste drücken. Die Gegner laufen los. Deine Edelsteine greifen automatisch an.
 
 Während einer Welle kannst du nichts setzen, keinen Fels entfernen und nichts versetzen. Schürfstufe erhöhen, verschmelzen, veredeln, ausbauen und Fusionen aus vorhandenen Edelsteinen gehen dagegen jederzeit.
+
+### Was die Auswahlkarte zeigt
+
+Zu jedem neuen Stein steht in der Karte die Fusion, zu der er gehört:
+
+- **Schon gebaut?** „Noch nicht gebaut“, „1× auf dem Feld“ oder „verbaut in Juwelenherz“. Fehlt eine schon verbaute Fusion noch für ein anderes Meisterstück, steht das ebenfalls da.
+- **Zutaten:** Jede hat eine Marke. **✓** steht auf dem Feld, **dieser** ist der gewählte Stein, **neu** liegt in derselben Runde zur Auswahl, **fehlt** ist noch nicht da.
+- **Stand:** zum Beispiel „2 von 3 da, wenn du ihn behältst“ oder „Behalten macht die Fusion komplett“. Hast du die Fusion schon gebaut, gilt der Stand für ein weiteres Exemplar.
+
+Die Marken auf dem Feld fassen das zusammen: **2/3** heißt, mit diesem Stein hättest du zwei von drei Zutaten. **Grün** heißt, damit ist alles da. **Grau** heißt, diese Fusion hast du schon gebaut. Ein **↑** markiert doppelte Steine, die zur nächsten Stufe verschmelzen können, ausgefüllt in derselben Runde, umrandet auf dem Feld.
+
+**Vertippt?** **Auswahl zurücknehmen** stellt die fünf Steine wieder her. Das geht, bis du die Welle startest oder etwas anderes änderst. Außerdem reagieren die Knöpfe in den Fenstern über dem Feld erst, wenn das Fenster einen Moment offen ist, damit ein schneller zweiter Tipp nichts bestätigt.
 
 ## Das Labyrinth
 
@@ -84,13 +96,14 @@ Mit jeder Stufe steigt die Reichweite ein wenig. Die Punkte unter einem Edelstei
 
 ## Fusionen
 
-Liegen die Zutaten eines Rezepts gleichzeitig auf dem Feld, wählst du eine davon und tippst auf **Fusion**. Der gewählte Edelstein wird zum Fusionsturm, die übrigen Zutaten werden zu Fels.
+Stehen alle Zutaten eines Rezepts auf dem Feld, wählst du eine davon und tippst auf **Fusion**. Der gewählte Edelstein wird zum Fusionsturm, die übrigen Zutaten werden zu Fels.
 
 Es gibt Fusionen aus **3, 4 und 5 Edelsteinen**. **Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept:** Sieben Sorten mal fünf Stufen ergeben 35 Edelsteine, und die neun Rezepte verwenden jeden davon genau einmal. Edelsteine der Stufe VI stecken in keinem Rezept. Sie sind für sich stark und dienen zum Ausbau.
 
-- Zutaten können ältere Edelsteine sein oder solche aus der laufenden Runde. Ist ein neuer Edelstein beteiligt, zählt die Fusion als deine Wahl für diese Runde.
-- In der Auswahlphase trägt jeder neue Edelstein auf dem Feld eine kleine Zahl. **Grün** heißt: Fusion sofort möglich. **Grau** heißt: Diese Fusion hast du schon gebaut. Ein **↑** markiert doppelte Steine, die zur nächsten Stufe verschmelzen können, ausgefüllt in derselben Runde, umrandet auf dem Feld.
-- Die **Details** (im Fenster am Stein oder im Menü unter **Edelstein**) listen für jeden Edelstein und Fusionsturm das passende Rezept mit Zutaten und Häkchen.
+- **Pro Runde kommt nur ein Stein dazu.** Neue Steine lassen sich nicht mit Steinen auf dem Feld mischen. Fehlt dir noch einer, behältst du ihn und fusionierst danach vom Feld aus, auch noch vor der Welle.
+- **Sofort in der Auswahl** geht eine Fusion nur, wenn alle Zutaten in derselben Runde gekommen sind. Sie zählt dann als deine Wahl für diese Runde.
+- Jede Fusion darfst du mehrmals bauen, zum Beispiel zwei Eisfacetten. Für die nächste brauchst du alle Zutaten noch einmal.
+- Die **Details** (im Fenster am Stein oder im Menü unter **Edelstein**) und das **Rezeptbuch** im Menü zeigen für jedes Rezept denselben Stand wie die Auswahlkarte: gebaut, verbaut, vorhanden oder fehlend.
 
 **Ausbau:** Fusionstürme haben fünf Ausbaustufen, jede bringt ×1,8 Schaden und etwas mehr Reichweite.
 
@@ -166,6 +179,19 @@ Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr, und für jed
 | 10 | 400 Gold | 6 % | 16 % | 34 % | 36 % | 8 % | |
 | 11 | 550 Gold | 4 % | 12 % | 28 % | 36 % | 16 % | 4 % |
 | 12 | 750 Gold | 3 % | 8 % | 22 % | 35 % | 22 % | 10 % |
+| 13 | 1.000 Gold | 3 % | 7 % | 18 % | 33 % | 26 % | 13 % |
+| 14 | 1.400 Gold | 2 % | 6 % | 15 % | 31 % | 29 % | 17 % |
+| 15 | 2.000 Gold | 2 % | 5 % | 12 % | 28 % | 31 % | 22 % |
+
+Höhere Schürfstufen bringen zwei weitere Vorteile. Beide gelten je gesetztem Edelstein, die Tabelle oben gilt für alle übrigen Steine:
+
+| Schürfstufe | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gezielte Zutat | 6 % | 8 % | 10 % | 12 % | 14 % | 16 % | 18 % | 20 % | 22 % | 23 % | 24 % |
+| Fertiger Fusionsturm | | | | | 2 % | 3 % | 4 % | 6 % | 8 % | 10 % | 12 % |
+
+- **Gezielte Zutat:** Es kommt sicher ein Edelstein der Stufe I bis III, Stufe I am häufigsten. So bleiben kleine Fusionen auch spät im Spiel möglich. Zutaten für Fusionen, die du noch nicht gebaut hast oder noch für ein Meisterstück brauchst, kommen dreimal so oft wie die übrigen. Zutaten, die noch nicht auf dem Feld stehen, kommen doppelt so oft.
+- **Fertiger Fusionsturm:** Statt eines Edelsteins liegt gleich Giftfunke, Eisfacette, Schattengift oder Mondklinge da, doppelt so oft eine, die dir noch fehlt. Behalten musst du ihn wie jeden anderen Stein.
 
 ## Gegner
 
@@ -215,7 +241,8 @@ Das Spielfeld nimmt den ganzen Bildschirm ein, drumherum gibt es keine Leisten.
   - **Schürfen:** Wahrscheinlichkeiten und Ausbau der Schürfstufe
   - **Welle:** die nächste Welle oder das Finale
   - **Spiel:** Spielregeln, Bestenliste, Installieren, Vollbild, Vibration, Neues Spiel
-- **Ein Edelstein, Turm oder Fels**, den du antippst, zeigt seine Aktionen in einem kleinen Fenster direkt daneben: Behalten, Verschmelzen, Fusion, Ausbauen, Veredeln, Versetzen, Fels entfernen und **Details**. Ein Tipp aufs freie Feld schließt es.
+- **Die fünf neuen Steine** einer Runde wählst du in der Auswahlkarte, siehe oben.
+- **Ein Edelstein, Turm oder Fels auf dem Feld**, den du antippst, zeigt seine Aktionen in einem kleinen Fenster direkt daneben: Verschmelzen, Fusion, Ausbauen, Veredeln, Versetzen, Fels entfernen und **Details**. Ein Tipp aufs freie Feld schließt es.
 
 **Zoomen:** Mit zwei Fingern auseinanderziehen vergrößert das Spielfeld bis zum Vierfachen, zusammenziehen verkleinert es. Im vergrößerten Feld verschiebst du die Ansicht mit einem Finger. **Zoom 1×** im Menü setzt die Ansicht zurück. Am Computer geht es mit dem Mausrad.
 
@@ -241,7 +268,7 @@ Das Spiel speichert vor jeder Welle auf dem Gerät. Schließt du die App währen
 - Baue das Labyrinth so, dass der Weg in Schleifen an deinen stärksten Türmen vorbeiführt. Für den Schadenstest zählt jede zusätzliche Schleife.
 - Die Motten fliegen genau die geraden Linien zwischen den Wegpunkten. Lass dort ein paar Edelsteine in Reichweite stehen.
 - Peridot ist das Mittel gegen Zähe, Zirkon und Onyx gegen Panzerkäfer, Citrin gegen Milbenschwärme, Türkis gegen Motten.
-- Baue lieber verschiedene Fusionen als zweimal dieselbe. Jeder Edelstein passt nur in ein Rezept, und Meisterstücke brauchen zwei bestimmte Fusionstürme.
+- Baue zuerst verschiedene Fusionen. Jeder Edelstein passt nur in ein Rezept, und Meisterstücke brauchen zwei bestimmte Fusionstürme.
 - Früh in die Schürfstufe zu investieren lohnt sich. Später ist Gold gut angelegt in Veredeln, Ausbaustufen und einzelnen, gezielten Versetzungen.
 
 ## Dateien
