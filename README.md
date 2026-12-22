@@ -77,7 +77,7 @@ Es gibt sieben Sorten. Die Werte gelten für Stufe I.
 | Edelstein | Schaden | Angriffe je s | Reichweite | Besonderheit |
 |---|---|---|---|---|
 | Mondstein | 8 | 1,00 | 3,0 | Verlangsamt um 24 % für 2 s, je Stufe 4 % mehr |
-| Peridot | 5 | 1,00 | 3,2 | Gift über 4 s, springt beim Tod auf Gegner in der Nähe über |
+| Peridot | 14 | 0,67 | 3,2 | Kräftiger Treffer, dazu Gift, das bleibt und sich stapelt (siehe unten) |
 | Citrin | 9 | 0,91 | 3,0 | Kettenblitz auf 2 weitere Ziele, ab Stufe III 3, ab Stufe V 4 |
 | Zirkon | 14 | 0,71 | 3,6 | Chance auf kritische Treffer, ignoriert Rüstung |
 | Tansanit | 6 | 1,25 | 2,8 | Markiert Ziele (sie nehmen mehr Schaden) und macht die 8 Nachbarfelder schneller |
@@ -96,6 +96,25 @@ Es gibt sieben Sorten. Die Werte gelten für Stufe I.
 | VI | Ewig | ×52 |
 
 Mit jeder Stufe steigt die Reichweite ein wenig. Die Punkte unter einem Edelstein zeigen seine Stufe. Welche Stufen beim Setzen vorkommen, bestimmt die Schürfstufe (siehe unten). Auf jeder Schürfstufe bleiben auch die niedrigeren Stufen möglich, nur seltener.
+
+### Gift
+
+Der Treffer selbst macht sofort Schaden. Dazu kommt Gift, das **jede Sekunde** wirkt und bleibt, bis der Gegner tot ist oder durchs Tor kommt. Jeder weitere Treffer macht das Gift stärker, **ohne Obergrenze**. Beim Peridot sind das je Treffer 20 % des Grundschadens:
+
+| Peridot | Treffer | Gift je Sekunde | jeder weitere Treffer | nach 3 Treffern | nach 50 Treffern |
+|---|---|---|---|---|---|
+| I | 14 | 1 | +0,2 | 1,4 | 10,8 |
+| II | 32 | 2 | +0,4 | 2,8 | 21,6 |
+| III | 70 | 3 | +0,6 | 4,2 | 32,4 |
+| IV | 154 | 5 | +1 | 7 | 54 |
+| V | 336 | 8 | +1,6 | 11,2 | 86,4 |
+| VI | 728 | 14 | +2,8 | 19,6 | 151,2 |
+
+- Fusionstürme mit Gift treffen viel öfter oder viele Gegner zugleich. Bei ihnen legt jeder weitere Treffer 10 % dazu. Die genauen Werte stehen in den Details.
+- Treffen verschiedene Gifttürme denselben Gegner, zählt der stärkste Grundschaden, und alle Treffer stapeln zusammen.
+- Gift ignoriert Rüstung. Stirbt ein vergifteter Gegner, springt der Grundschaden auf Nachbarn über, die noch kein Gift haben.
+- Zähe heilen sich nicht mehr, sobald sie einmal vergiftet sind.
+- Bei Kolossen siehst du den Giftschaden als grüne Zahl. Je länger dein Labyrinth, desto stärker wird Gift, es ist das Mittel gegen Bosse.
 
 ### Verschmelzen und Veredeln
 
@@ -211,7 +230,7 @@ Höhere Schürfstufen bringen zwei weitere Vorteile. Beide gelten je gesetztem E
 | Panzerkäfer | Langsam, mit 35 % Rüstung. Zirkon schlägt durch, Onyx bricht die Rüstung |
 | Milben | Ein großer Schwarm schwacher Gegner, Ketten und Explosionen helfen |
 | Motten | Fliegen über das Labyrinth hinweg, Türkis trifft sie doppelt |
-| Zähe | Heilen sich ständig, außer sie sind vergiftet |
+| Zähe | Heilen sich ständig, bis sie das erste Mal vergiftet werden |
 | Spalter | Ab Welle 41. Zerfällt beim Tod in drei schnelle Brutlinge |
 | Koloss | Boss in jeder zehnten Welle. Kostet 5 Leben, wenn er durchkommt |
 | Jungkoloss | Nur in gemischten Endlos-Wellen. Kleinerer Boss, kostet 3 Leben |
@@ -276,7 +295,7 @@ Das Spiel speichert vor jeder Welle auf dem Gerät. Schließt du die App währen
 - In der **Mitte des Feldes** kreuzen sich die Wege von 1 nach 2 und von 3 nach 4. Die Gegner kommen dort zweimal vorbei, Edelsteine in der Mitte arbeiten doppelt.
 - Baue das Labyrinth so, dass der Weg in Schleifen an deinen stärksten Türmen vorbeiführt. Für den Schadenstest zählt jede zusätzliche Schleife.
 - Die Motten fliegen genau die geraden Linien zwischen den Wegpunkten. Lass dort ein paar Edelsteine in Reichweite stehen.
-- Peridot ist das Mittel gegen Zähe, Zirkon und Onyx gegen Panzerkäfer, Citrin gegen Milbenschwärme, Türkis gegen Motten.
+- Peridot ist das Mittel gegen Kolosse und Zähe, Zirkon und Onyx gegen Panzerkäfer, Citrin gegen Milbenschwärme, Türkis gegen Motten.
 - Baue zuerst verschiedene Fusionen. Jeder Edelstein passt nur in ein Rezept, und Meisterstücke brauchen zwei bestimmte Fusionstürme.
 - Früh in die Schürfstufe zu investieren lohnt sich. Später ist Gold gut angelegt in Veredeln, Ausbaustufen und einzelnen, gezielten Versetzungen.
 

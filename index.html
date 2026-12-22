@@ -290,7 +290,7 @@ const TIER=['Roh','Matt','Klar','Funkelnd','Strahlend','Ewig'];
 const TM=[1,2.3,5,11,24,52];
 const TYPES={
  frost:{n:'Mondstein',c:'#8cc8ec',hi:'#eaf7ff',lo:'#2a6c96',dmg:8,cd:1,rng:3},
- gift:{n:'Peridot',c:'#86b82a',hi:'#e2f7a4',lo:'#3d5a0e',dmg:5,cd:1,rng:3.2},
+ gift:{n:'Peridot',c:'#86b82a',hi:'#e2f7a4',lo:'#3d5a0e',dmg:14,cd:1.5,rng:3.2},
  blitz:{n:'Citrin',c:'#f0b429',hi:'#fff1b0',lo:'#8a5a00',dmg:9,cd:1.1,rng:3},
  quarz:{n:'Zirkon',c:'#e6eaee',hi:'#ffffff',lo:'#7f8994',dmg:14,cd:1.4,rng:3.6},
  echo:{n:'Tansanit',c:'#6d5bd8',hi:'#d9d1ff',lo:'#2f2478',dmg:6,cd:.8,rng:2.8},
@@ -300,39 +300,39 @@ const TYPES={
 const TKEYS=Object.keys(TYPES);
 const SPECIALS={
  giftfunke:{n:'Giftfunke',c:'#b6d84a',c2:'#fff1b0',p:5,fx:'Kettenblitz, der vergiftet',parts:[['gift',1],['wind',1],['blitz',2]],
-  s:{dmg:34,cd:.9,rng:3.4,mode:'chain',chain:3,fall:.85,poison:[10,4]}},
+  s:{dmg:40,cd:.9,rng:3.4,mode:'chain',chain:3,fall:.85,poison:[1.5,.1]}},
  eisfacette:{n:'Eisfacette',c:'#bfe3f7',c2:'#ffffff',p:6,fx:'Kritisch, verlangsamt und markiert',parts:[['quarz',1],['echo',1],['frost',2]],
   s:{dmg:50,cd:1.1,rng:3.6,crit:[.25,3],slow:[.35,2],mark:[.15,3]}},
  schattengift:{n:'Schattengift',c:'#5e6b3a',c2:'#b4adc0',p:7,fx:'Giftwelle auf alle im Umkreis, bricht Rüstung',parts:[['schatten',1],['blitz',1],['gift',2]],
-  s:{dmg:18,cd:1,rng:3.1,mode:'pulse',poison:[14,4],shred:[.05,.2]}},
+  s:{dmg:24,cd:1,rng:3.1,mode:'pulse',poison:[1.5,.1],shred:[.05,.2]}},
  mondklinge:{n:'Mondklinge',c:'#4a5470',c2:'#eaf7ff',p:4,fx:'Kritisch, bricht Rüstung, bremst',parts:[['frost',1],['schatten',2],['quarz',2]],
   s:{dmg:80,cd:1.4,rng:3.7,crit:[.25,3],shred:[.06,.25],slow:[.25,1.5]}},
  hagel:{n:'Hagelsturm',c:'#9fdcf2',c2:'#fff1b0',p:12,fx:'Große Explosion, verlangsamt, stark gegen Flieger',parts:[['wind',2],['frost',3],['blitz',3],['quarz',3]],
   s:{dmg:220,cd:1,rng:4,splash:1.6,sp:1,slow:[.3,2],air:2}},
  nachtranke:{n:'Nachtranke',c:'#4f6b2e',c2:'#d9d1ff',p:9,fx:'Giftige Geschosse auf 5 Ziele, bricht Rüstung',parts:[['echo',2],['gift',3],['schatten',3],['wind',3]],
-  s:{dmg:140,cd:1,rng:3.8,multi:5,poison:[50,4],shred:[.08,.3]}},
+  s:{dmg:150,cd:1,rng:3.8,multi:5,poison:[5,.1],shred:[.08,.3]}},
  sternprisma:{n:'Sternenprisma',c:'#c8b8ff',c2:'#fff6c4',p:3,fx:'Strahl bis ×5, löscht Rüstung, Frost-Aura',parts:[['echo',3],['frost',4],['quarz',4],['blitz',5],['schatten',5]],
   s:{dmg:700,cd:0,rng:4.6,mode:'beam',ramp:.6,rampMax:5,shred:[.3,.3],aSlow:.2}},
  seelenfrost:{n:'Seelenfrost',c:'#7fd0e8',c2:'#6d5bd8',p:8,fx:'Welle auf alle im Umkreis: frisst 3 % Lebenskraft, vergiftet, bremst',parts:[['gift',4],['wind',4],['schatten',4],['frost',5],['echo',5]],
-  s:{dmg:900,cd:1,rng:4.2,mode:'pulse',pct:.03,slow:[.35,2],poison:[150,4]}},
+  s:{dmg:900,cd:1,rng:4.2,mode:'pulse',pct:.03,slow:[.35,2],poison:[10,.1]}},
  himmelszorn:{n:'Himmelszorn',c:'#ffe14d',c2:'#22b0a0',p:10,fx:'Kettenblitz auf 9 Ziele, kritisch, betäubt, wirft zurück',parts:[['blitz',4],['echo',4],['gift',5],['quarz',5],['wind',5]],
   s:{dmg:1800,cd:.9,rng:4.6,mode:'chain',chain:8,fall:.92,crit:[.2,3],push:[.15,1],stun:[.12,.5]}},
  juwelenherz:{n:'Juwelenherz',c:'#ff8fb0',c2:'#bfe3f7',p:12,m:1,fx:'Kettenblitz auf 6 Ziele, kritisch, vergiftet, bremst',parts:[['@giftfunke'],['@eisfacette']],
-  s:{dmg:110,cd:.8,rng:4,mode:'chain',chain:5,fall:.88,crit:[.2,3],slow:[.3,2],poison:[20,4]}},
+  s:{dmg:110,cd:.8,rng:4,mode:'chain',chain:5,fall:.88,crit:[.2,3],slow:[.3,2],poison:[2.5,.1]}},
  skrone:{n:'Schattenkrone',c:'#8a6bd8',c2:'#3b3640',p:6,m:1,fx:'Drei Ziele, kritisch, giftig, bricht Rüstung',parts:[['@schattengift'],['@mondklinge']],
-  s:{dmg:160,cd:1,rng:4,multi:3,crit:[.25,3],poison:[30,4],shred:[.08,.3]}},
+  s:{dmg:160,cd:1,rng:4,multi:3,crit:[.25,3],poison:[4,.1],shred:[.08,.3]}},
  gkrone:{n:'Gewitterkrone',c:'#ffd23a',c2:'#4f6b2e',p:10,m:1,fx:'Explosive Geschosse auf 3 Ziele, giftig, bremst',parts:[['@hagel'],['@nachtranke']],
-  s:{dmg:520,cd:.9,rng:4.4,multi:3,splash:1.4,sp:.8,poison:[90,4],shred:[.08,.3],slow:[.3,2]}},
+  s:{dmg:520,cd:.9,rng:4.4,multi:3,splash:1.4,sp:.8,poison:[8,.1],shred:[.08,.3],slow:[.3,2]}},
  polarlicht:{n:'Polarlicht',c:'#9be0d0',c2:'#c8b8ff',p:9,m:1,fx:'Strahl bis ×7, löscht Rüstung, eisige Aura',parts:[['@sternprisma'],['@seelenfrost']],
   s:{dmg:1300,cd:0,rng:5,mode:'beam',ramp:.8,rampMax:7,shred:[.4,.4],aSlow:.3}},
  sturmherz:{n:'Sturmherz',c:'#ffe14d',c2:'#9fdcf2',p:12,m:1,fx:'Kettenblitz auf 11 Ziele, betäubt, wirft zurück, stark gegen Flieger',parts:[['@himmelszorn'],['@hagel']],
   s:{dmg:2700,cd:.85,rng:4.8,mode:'chain',chain:10,fall:.93,stun:[.2,.6],push:[.2,1],air:2}},
  pestkrone:{n:'Pestkrone',c:'#7fa63a',c2:'#b4adc0',p:10,m:1,fx:'Giftige Geschosse auf 8 Ziele, bricht viel Rüstung',parts:[['@nachtranke'],['@schattengift']],
-  s:{dmg:240,cd:.8,rng:4.4,multi:8,poison:[110,4],shred:[.12,.4]}},
+  s:{dmg:260,cd:.8,rng:4.4,multi:8,poison:[8,.1],shred:[.12,.4]}},
  kaiser:{n:'Juwelenkaiser',c:'#ff8fb0',c2:'#ffd56e',p:16,m:2,fx:'Kettenblitz auf 8 Ziele, kritisch, giftig, bricht Rüstung, bremst',parts:[['@juwelenherz'],['@skrone']],
-  s:{dmg:420,cd:.7,rng:4.8,mode:'chain',chain:7,fall:.92,crit:[.3,3.5],poison:[80,4],shred:[.12,.4],slow:[.35,2]}},
+  s:{dmg:420,cd:.7,rng:4.8,mode:'chain',chain:7,fall:.92,crit:[.3,3.5],poison:[10,.1],shred:[.12,.4],slow:[.35,2]}},
  weltenstein:{n:'Weltenstein',c:'#6d5bd8',c2:'#fff1b0',p:18,m:2,fx:'Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein',parts:[['@gkrone'],['@polarlicht']],
-  s:{dmg:4200,cd:1.2,rng:5.2,multi:4,splash:2.2,sp:1,crit:[.3,3],poison:[500,4],shred:[.15,.4],slow:[.5,2.5],aSlow:.25}}
+  s:{dmg:4200,cd:1.2,rng:5.2,multi:4,splash:2.2,sp:1,crit:[.3,3],poison:[75,.1],shred:[.15,.4],slow:[.5,2.5],aSlow:.25}}
 };
 const isSp=p=>p[0][0]==='@';
 const partMatch=(p,o)=>isSp(p)?o.sp===p[0].slice(1):(!o.sp&&o.type===p[0]&&o.tier===p[1]);
@@ -494,12 +494,14 @@ function computeRoutes(){
 function canPlace(i){if(i<0||S.g[i]||NOBUILD.has(i))return false;S.g[i]=1;const ok=reachable(S.g);S.g[i]=0;return ok}
 
 /* ===== Türme ===== */
+/* Grundschaden des Gifts je Stufe. Er wächst langsamer als der Trefferschaden, weil sich Gift auf langen Wegen immer weiter stapelt. */
+const GIFT=[1,2,3,5,8,14];
 function baseStats(t){
  const B=TYPES[t.type],k=t.tier,m=TM[k-1];
  const s={dmg:B.dmg*m,cd:B.cd,rng:B.rng+.12*(k-1),mode:'shot',col:B.c,col2:B.hi};
  if(t.type==='glut'){s.splash=1+.1*k;s.sp=.5}
  if(t.type==='frost')s.slow=[.2+.04*k,2];
- if(t.type==='gift')s.poison=[4*m,4];
+ if(t.type==='gift')s.poison=[GIFT[k-1],.2];
  if(t.type==='blitz'){s.mode='chain';s.chain=2+Math.floor((k-1)/2);s.fall=.8}
  if(t.type==='quarz'){s.crit=[.2+.02*k,2.5+.25*k];s.pierce=1}
  if(t.type==='echo'){s.mark=[.08+.03*k,3];s.aSpd=.06+.04*k;s.aR=1.6}
@@ -732,15 +734,28 @@ function lose(){S.phase='over';setBest(S.wave-1);CHK=null;lockWake(false);vib([8
 
 /* ===== Kampf ===== */
 function dealDamage(e,amt,src,pierce){
- if(e.dead)return;if(e.K.probe){const a0=amt*(1+(e.markT>0?e.markA:0))*(1+Math.max(e.shredT>0?e.shred:0,e.aShred||0));S.testDmg+=a0;if(src)src.dmg+=a0;e.hitT=.12;return}
+ if(e.dead)return;if(e.K.probe){const a0=amt*(1+(e.markT>0?e.markA:0))*(1+Math.max(e.shredT>0?e.shred:0,e.aShred||0));S.testDmg+=a0;if(src)src.dmg+=a0;e.hitT=.12;return a0}
  const arm=e.armor-Math.max(e.shredT>0?e.shred:0,e.aShred||0);amt*=(1-(pierce?Math.min(0,arm):arm))*(1+(e.markT>0?e.markA:0));e.hp-=amt;e.hitT=.12;
- if(src)src.dmg+=amt;if(e.hp<=0)kill(e,src);
+ if(src)src.dmg+=amt;if(e.hp<=0)kill(e,src);return amt;
+}
+/* Gift bleibt, bis der Gegner tot oder durchs Tor ist, und wirkt einmal je Sekunde. Der erste Treffer gibt den Grundschaden b,
+   jeder weitere legt den Anteil sh davon dazu, ohne Grenze. Treffen verschiedene Türme, zählt der stärkste Grundschaden plus alle Anteile. */
+function addPoison(e,t,b,sh){
+ const q=e.poison||(e.poison={top:0,add:0,n:0,next:1,b:0,sh,src:t,by:new Map()}),top=(1-sh)*b;
+ if(top>q.top){q.top=top;q.b=b;q.sh=sh;q.src=t}
+ q.add+=sh*b;q.n++;q.by.set(t,(q.by.get(t)||0)+sh*b);
+}
+function tickPoison(e,dt){
+ const q=e.poison;q.next-=dt;if(q.next>0)return;q.next+=1;
+ const all=q.top+q.add,m=q.src,d=dealDamage(e,all,m,true);
+ if(e.boss||e.K.probe)txt(e.x+1.05,e.y+.1,dmgf(d),'#8be04a');
+ if(d&&q.by.size>1){m.dmg-=d*q.add/all;for(const[t,w]of q.by)t.dmg+=d*w/all}
 }
 function kill(e,src){
  e.dead=true;S.gold+=e.gold;S.kills++;W.killed++;if(src)src.kills++;
  burst(e.x,e.y,e.K.col,e.boss?30:8,e.boss?3:1.6);txt(e.x,e.y-.3,'+'+e.gold,'#ffd56e');if(e.boss)vib(60);
  if(e.K.split){for(let q=0;q<e.K.split;q++)spawn({k:'brut',hp:Math.max(1,Math.round(e.max*.22)),armor:e.armor*.5,gold:Math.max(1,Math.round(e.gold*.4)),route:e.route,d:Math.max(0,e.d-.18*q),x:e.x,y:e.y,ang:e.ang});W.total+=e.K.split}
- if(e.poison&&e.poison.t>0)for(const o of E){if(o.dead||o===e)continue;if(Math.hypot(o.x-e.x,o.y-e.y)<1.3&&(!o.poison||o.poison.t<=0||o.poison.dps<e.poison.dps)){o.poison={dps:e.poison.dps,t:Math.max(2.5,e.poison.t),src:e.poison.src}}}
+ if(e.poison)for(const o of E)if(!o.dead&&o!==e&&!o.poison&&Math.hypot(o.x-e.x,o.y-e.y)<1.3)addPoison(o,e.poison.src,e.poison.b,e.poison.sh);
 }
 function applyHit(t,s,e,mult){
  if(e.dead)return;let dmg=s.dmg*mult,crit=false;
@@ -753,7 +768,7 @@ function applyHit(t,s,e,mult){
  if(crit)txt(e.x,e.y-.45,'Krit!',s.col2||'#fff');
  if(e.dead)return;
  if(s.slow&&(e.slowT<=0||e.slowA<=s.slow[0])){e.slowA=s.slow[0];e.slowT=s.slow[1]}
- if(s.poison&&(!e.poison||e.poison.t<=0||e.poison.dps<=s.poison[0]*mult))e.poison={dps:s.poison[0]*mult,t:s.poison[1],src:t};
+ if(s.poison)addPoison(e,t,s.poison[0]*mult,s.poison[1]);
  if(s.burn&&(!e.burn||e.burn.t<=0||e.burn.dps<=s.burn[0]))e.burn={dps:s.burn[0],t:s.burn[1],src:t};
  if(s.stun&&!e.K.probe&&Math.random()<s.stun[0])e.stunT=Math.max(e.stunT,e.boss?s.stun[1]/2:s.stun[1]);
  if(s.push&&!e.K.probe&&Math.random()<s.push[0]){e.d=Math.max(0,e.d-(e.boss?s.push[1]/2:s.push[1]));e.seg=0}
@@ -781,9 +796,9 @@ function update(dt){
   const a=r.pts[e.seg],b=r.pts[e.seg+1],L=r.cum[e.seg+1]-r.cum[e.seg],f=L>0?Math.min(1,(e.d-r.cum[e.seg])/L):0;
   e.x=a[0]+(b[0]-a[0])*f;e.y=a[1]+(b[1]-a[1])*f;
   let ta=Math.atan2(b[1]-a[1],b[0]-a[0]),da=ta-e.ang;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;e.ang+=da*Math.min(1,dt*10);
-  if(e.poison&&e.poison.t>0){e.poison.t-=dt;dealDamage(e,e.poison.dps*dt,e.poison.src,true)}
+  if(e.poison)tickPoison(e,dt);
   if(!e.dead&&e.burn&&e.burn.t>0){e.burn.t-=dt;dealDamage(e,e.burn.dps*dt,e.burn.src,true)}
-  if(!e.dead&&e.K.regen&&!(e.poison&&e.poison.t>0))e.hp=Math.min(e.max,e.hp+e.max*e.K.regen*dt);
+  if(!e.dead&&e.K.regen&&!e.poison)e.hp=Math.min(e.max,e.hp+e.max*e.K.regen*dt);
   if(!e.dead&&e.d>=r.len&&e.K.probe){e.dead=true;continue}
   if(!e.dead&&e.d>=r.len){e.dead=true;S.lives-=e.lives;S.leaks+=e.lives;W.leaked++;flash=.5;vib(e.boss?150:40);txt(EXIT[0],ROWS-1.8,'−'+e.lives,'#ff6b47');
    if(S.lives<=0){S.lives=0;E=E.filter(x=>!x.dead);lose();return}}
@@ -1004,7 +1019,7 @@ function drawEnemy(e){
  c.restore();
  const yb=e.y-r-(K.fly?.3:.18);
  if(e.slowT>0||e.aSlow>0){c.strokeStyle='rgba(150,225,255,.9)';c.lineWidth=.04;c.beginPath();c.arc(e.x,e.y-(K.fly?.12:0),r+.07,0,7);c.stroke()}
- if(e.poison&&e.poison.t>0){c.fillStyle='#8be04a';for(let k=0;k<3;k++){const a=e.ph+k*2.1;c.beginPath();c.arc(e.x+Math.cos(a)*(r+.08),e.y+Math.sin(a)*(r+.08),.045,0,7);c.fill()}}
+ if(e.poison){c.fillStyle='#8be04a';const n=Math.min(9,2+Math.ceil(Math.sqrt(e.poison.n))),pr=.045+.03*Math.max(0,e.poison.next-.8)/.2;for(let k=0;k<n;k++){const a=e.ph+k*6.283/n;c.beginPath();c.arc(e.x+Math.cos(a)*(r+.08),e.y+Math.sin(a)*(r+.08),pr,0,7);c.fill()}}
  if(e.burn&&e.burn.t>0){c.fillStyle='#ffa53a';for(let k=0;k<2;k++){const a=-e.ph*1.3+k*3.1;c.beginPath();c.arc(e.x+Math.cos(a)*(r+.05),e.y+Math.sin(a)*(r+.05)-.05,.05,0,7);c.fill()}}
  if(e.stunT>0){c.fillStyle='#fff2a8';for(let k=0;k<3;k++){const a=RT*6+k*2.1;c.beginPath();c.arc(e.x+Math.cos(a)*.18,yb-.08+Math.sin(a)*.05,.04,0,7);c.fill()}}
  if((e.shredT>0&&e.shred>0)||e.aShred>0){c.fillStyle='#7a5ea3';poly(c,[[e.x-.38,yb-.03],[e.x-.29,yb+.12],[e.x-.47,yb+.12]]);c.fill()}
@@ -1163,6 +1178,7 @@ function placeOverlays(){
  let px=Math.max(4,Math.min(bw-pw-4,ax-pw/2)),py=ay-off-phh;if(py<46)py=ay+off;if(py+phh>bh-4)py=Math.max(46,bh-phh-4);
  const pk=Math.round(px)+'|'+Math.round(py)+'|'+pw;if(pk!==popKey){if(popKey)winAt=performance.now();popKey=pk;pop.style.transform=`translate(${Math.round(px)}px,${Math.round(py)}px)`}
 }
+const dmgf=v=>v<20&&Math.abs(v-Math.round(v))>.04?dec(v):fmt(v);
 function effects(s){
  const L=[];
  if(s.mode==='chain')L.push(`Springt auf ${s.chain} weitere Ziele (je ${pct(s.fall)} Schaden)`);
@@ -1171,7 +1187,7 @@ function effects(s){
  if(s.splash)L.push(`Explosion, Radius ${dec(s.splash)} (${pct(s.sp)} Schaden)`);
  if(s.slow)L.push(`Verlangsamt um ${pct(s.slow[0])} für ${String(s.slow[1]).replace('.',',')} s`);
  if(s.aSlow)L.push(`Frost-Aura: ${pct(s.aSlow)} langsamer im Umkreis`);
- if(s.poison)L.push(`Gift: ${fmt(s.poison[0])} je Sekunde für ${s.poison[1]} s, springt beim Tod über`);
+ if(s.poison)L.push(`Gift: ${dmgf(s.poison[0])} Schaden je Sekunde, bleibt bis zum Tod oder bis zum Tor`,`Jeder weitere Treffer: +${dmgf(s.poison[0]*s.poison[1])} je Sekunde, ohne Grenze`,'Gift ignoriert Rüstung und springt beim Tod auf Nachbarn ohne Gift über');
  if(s.burn)L.push(`Brand: ${fmt(s.burn[0])} je Sekunde für ${s.burn[1]} s`);
  if(s.crit)L.push(`${pct(s.crit[0])} Chance auf ×${String(s.crit[1]).replace('.',',')} Schaden`);
  if(s.pierce)L.push('Ignoriert Rüstung');
@@ -1427,7 +1443,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
 document.fonts&&document.fonts.ready.then(()=>{bgKey='';bookKey='';if(S)ui()});
 
 /* Schnittstelle für automatisierte Tests */
-window.__kw={favNeed,favHit,favText,ODDS,MINECOST,RECIPES,drawGemFor,wanted,recInfo,recState,histText,deriveHist,canUndo,doUndo,badgeOf,saveObj,NOBUILD,migrate,load,get moveT(){return moveT},set moveT(v){moveT=v},canMove,doMove,moveCost,newGame,get scores(){return scoreMem},COLS,ROWS,WP,doGoldUp,goldUpCost,doRefine,refineCost,get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
+window.__kw={applyHit,TYPES,SPECIALS,KINDS,favNeed,favHit,favText,ODDS,MINECOST,RECIPES,drawGemFor,wanted,recInfo,recState,histText,deriveHist,canUndo,doUndo,badgeOf,saveObj,NOBUILD,migrate,load,get moveT(){return moveT},set moveT(v){moveT=v},canMove,doMove,moveCost,newGame,get scores(){return scoreMem},COLS,ROWS,WP,doGoldUp,goldUpCost,doRefine,refineCost,get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
 
 function start(data){
  try{localStorage.setItem('kw-test','1');localStorage.removeItem('kw-test')}catch(e){storeOK=false}
