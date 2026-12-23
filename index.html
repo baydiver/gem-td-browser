@@ -148,8 +148,20 @@ dd{margin:0;font-weight:500}
 .rec canvas{width:44px;height:44px}
 .rec b{display:block;line-height:1.2}
 .rec small{display:block;color:var(--mute);font-size:14px;line-height:1.3}
+.role{display:inline-flex;align-items:center;gap:4px;font:700 13px/1.2 "Alegreya Sans",sans-serif;padding:2px 7px 2px 5px;border-radius:20px;border:1px solid currentColor;white-space:nowrap;vertical-align:middle}
+.role svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.r-boss{color:var(--bad)}
+.r-luft{color:var(--tw)}
+.r-masse{color:var(--good)}
+.rec b .role,.pt .role{margin-left:6px}
+.need{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0}
+.need span{white-space:nowrap}
+.roles{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0 14px}
+.roles p{margin:0 0 6px}
+.roles p:last-child{margin:0}
 .rec.dup canvas{opacity:.5}
 .rec.dup b{color:var(--mute)}
+.rec.dup .role{opacity:.75}
 .hist{font-size:14px;line-height:1.3;font-weight:700}
 .hist.done{color:var(--mute)}
 .rst{font-size:14px;line-height:1.3;margin-top:5px;font-weight:700}
@@ -257,7 +269,8 @@ button.fav[aria-pressed=true] .star{fill:var(--fav);stroke:var(--favink)}
    <li>Genau einen davon <b>behältst</b> du, die anderen vier erstarren zu <b>Fels</b>. Die Auswahlkarte zeigt zu jedem Stein, welche Fusion er ergibt, ob du sie schon gebaut oder in einem Meisterstück verbaut hast und welche Zutaten da sind oder fehlen. Bis zum Start der Welle kannst du die Auswahl zurücknehmen. Im Rezeptbuch markierst du mit dem Stern einen <b>Favoriten</b>, passende neue Steine bekommen dann einen goldenen Stern.</li>
    <li>Fels und Edelsteine versperren den Weg. Die Gegner kommen aus der Quelle oben, laufen über die Wegpunkte 1 bis 4 und verlassen das Feld durch das Tor unten. Quelle und Tor liegen außerhalb des Spielfelds und lassen sich nicht zubauen. Solange nichts im Weg steht, gehen sie geradeaus, sonst nehmen sie den kürzesten Umweg. Beim ersten Antippen zeigt eine gestrichelte Linie, wie der Weg danach verläuft. Ganz zumauern lässt sich der Weg nicht.</li>
    <li>Zwei gleiche Edelsteine derselben Runde <b>verschmelzen</b> zu einer Stufe höher, vier gleiche sogar zu zwei Stufen höher. Auch zwei gleiche Edelsteine, die schon auf dem Feld stehen, kannst du jederzeit verschmelzen.</li>
-   <li>Drei, vier oder fünf bestimmte Edelsteine ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept. Fusionstürme baust du zweimal mit einem passenden höheren Edelstein aus und danach zweimal mit Gold. Zwei bestimmte Fusionstürme ergeben ein <b>Meisterstück</b>. Neue Steine zählen erst dazu, wenn du sie behalten hast. Sofort fusionieren kannst du nur, wenn alle Zutaten in derselben Runde gekommen sind. Die Marke an den neuen Edelsteinen, etwa 2/3, zeigt, wie viele Zutaten du hättest, wenn du ihn behältst. Grün heißt: damit ist alles da, grau: diese Fusion hast du schon gebaut. Ein ↑ zeigt einen gleichen Edelstein, mit dem er zur nächsten Stufe verschmelzen kann, ausgefüllt in derselben Runde, umrandet auf dem Feld. Die Details jedes Edelsteins listen seine Rezepte auf.</li>
+   <li>Drei, vier oder fünf bestimmte Edelsteine ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept. Fusionstürme baust du zweimal mit einem passenden höheren Edelstein aus und danach zweimal mit Gold. Zwei bestimmte Fusionstürme ergeben ein <b>Meisterstück</b>, die Hälfte ihrer Ausbauten zählt dabei weiter. Neue Steine zählen erst dazu, wenn du sie behalten hast. Sofort fusionieren kannst du nur, wenn alle Zutaten in derselben Runde gekommen sind. Die Marke an den neuen Edelsteinen, etwa 2/3, zeigt, wie viele Zutaten du hättest, wenn du ihn behältst. Grün heißt: damit ist alles da, grau: diese Fusion hast du schon gebaut. Ein ↑ zeigt einen gleichen Edelstein, mit dem er zur nächsten Stufe verschmelzen kann, ausgefüllt in derselben Runde, umrandet auf dem Feld. Die Details jedes Edelsteins listen seine Rezepte auf.</li>
+   <li>Jeder Fusionsturm hat eine von drei <b>Ausrichtungen</b>: <b>Kolossjäger</b> für Bosse, <b>Flugabwehr</b> gegen Motten und <b>Flächenschaden</b> gegen Massen. Baue alle drei, das Menü zeigt unter <b>Welle</b>, was als Nächstes gefragt ist.</li>
    <li>Gold gibt es für jeden besiegten Gegner und jede überstandene Welle. Damit erhöhst du die <b>Schürfstufe</b> für bessere Edelsteine, bis Stufe VI. Ab Schürfstufe 5 kommen dabei gezielt niedrige Zutaten, vor allem für Fusionen, die dir noch fehlen, und ab Stufe 9 liegt manchmal gleich ein fertiger Fusionsturm da. Ab Welle 20 kannst du Edelsteine für Gold <b>veredeln</b>, also eine Stufe anheben. Fels kannst du zwischen den Wellen kostenlos entfernen, oder du setzt beim Setzen einen der fünf Edelsteine direkt darauf: Fels antippen, dann <b>Edelstein setzen</b>. Edelsteine lassen sich gegen Gold <b>versetzen</b>: 200 Gold, danach jedes Mal doppelt so viel.</li>
   </ol>
   <p class="keys">Alle Menüs öffnest du über den Knopf auf der Quelle oben am Feld. Tippst du einen Edelstein auf dem Feld an, erscheinen seine Aktionen direkt daneben. Zoomen: mit zwei Fingern auseinanderziehen, mit einem Finger verschiebst du das vergrößerte Feld. Der Spielstand wird vor jeder Welle gespeichert, und wechselst du die App, pausiert das Spiel.</p>
@@ -285,7 +298,7 @@ const isWall=i=>{const x=i%COLS,y=(i/COLS)|0;return(y<BAND||y>=ROWS-BAND)&&x!==G
 const NOBUILD=new Set();for(let i=0;i<N;i++){const x=i%COLS,y=(i/COLS)|0;if((y<BAND||y>=ROWS-BAND)||((y===BAND||y===ROWS-BAND-1)&&Math.abs(x-GATEX)<=1))NOBUILD.add(i)}
 const WPSET=new Set(WP.map(([x,y])=>y*COLS+x));
 const freshGrid=()=>Array.from({length:N},(_,i)=>isWall(i)?3:0);
-const ROMAN=['I','II','III','IV','V','VI'];
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const TIER=['Roh','Matt','Klar','Funkelnd','Strahlend','Ewig'];
 const TM=[1,2.3,5,11,24,52];
 const TYPES={
@@ -298,42 +311,57 @@ const TYPES={
  wind:{n:'Türkis',c:'#22b0a0',hi:'#c4f7ef',lo:'#0c5850',dmg:5,cd:.5,rng:3.2}
 };
 const TKEYS=Object.keys(TYPES);
-const SPECIALS={
- giftfunke:{n:'Giftfunke',c:'#b6d84a',c2:'#fff1b0',p:5,fx:'Kettenblitz, der vergiftet',parts:[['gift',1],['wind',1],['blitz',2]],
-  s:{dmg:40,cd:.9,rng:3.4,mode:'chain',chain:3,fall:.85,poison:[1.5,.1]}},
- eisfacette:{n:'Eisfacette',c:'#bfe3f7',c2:'#ffffff',p:6,fx:'Kritisch, verlangsamt und markiert',parts:[['quarz',1],['echo',1],['frost',2]],
-  s:{dmg:50,cd:1.1,rng:3.6,crit:[.25,3],slow:[.35,2],mark:[.15,3]}},
- schattengift:{n:'Schattengift',c:'#5e6b3a',c2:'#b4adc0',p:7,fx:'Giftwelle auf alle im Umkreis, bricht Rüstung',parts:[['schatten',1],['blitz',1],['gift',2]],
-  s:{dmg:24,cd:1,rng:3.1,mode:'pulse',poison:[1.5,.1],shred:[.05,.2]}},
- mondklinge:{n:'Mondklinge',c:'#4a5470',c2:'#eaf7ff',p:4,fx:'Kritisch, bricht Rüstung, bremst',parts:[['frost',1],['schatten',2],['quarz',2]],
-  s:{dmg:80,cd:1.4,rng:3.7,crit:[.25,3],shred:[.06,.25],slow:[.25,1.5]}},
- hagel:{n:'Hagelsturm',c:'#9fdcf2',c2:'#fff1b0',p:12,fx:'Große Explosion, verlangsamt, stark gegen Flieger',parts:[['wind',2],['frost',3],['blitz',3],['quarz',3]],
-  s:{dmg:220,cd:1,rng:4,splash:1.6,sp:1,slow:[.3,2],air:2}},
- nachtranke:{n:'Nachtranke',c:'#4f6b2e',c2:'#d9d1ff',p:9,fx:'Giftige Geschosse auf 5 Ziele, bricht Rüstung',parts:[['echo',2],['gift',3],['schatten',3],['wind',3]],
-  s:{dmg:150,cd:1,rng:3.8,multi:5,poison:[5,.1],shred:[.08,.3]}},
- sternprisma:{n:'Sternenprisma',c:'#c8b8ff',c2:'#fff6c4',p:3,fx:'Strahl bis ×5, löscht Rüstung, Frost-Aura',parts:[['echo',3],['frost',4],['quarz',4],['blitz',5],['schatten',5]],
-  s:{dmg:700,cd:0,rng:4.6,mode:'beam',ramp:.6,rampMax:5,shred:[.3,.3],aSlow:.2}},
- seelenfrost:{n:'Seelenfrost',c:'#7fd0e8',c2:'#6d5bd8',p:8,fx:'Welle auf alle im Umkreis: frisst 3 % Lebenskraft, vergiftet, bremst',parts:[['gift',4],['wind',4],['schatten',4],['frost',5],['echo',5]],
-  s:{dmg:900,cd:1,rng:4.2,mode:'pulse',pct:.03,slow:[.35,2],poison:[10,.1]}},
- himmelszorn:{n:'Himmelszorn',c:'#ffe14d',c2:'#22b0a0',p:10,fx:'Kettenblitz auf 9 Ziele, kritisch, betäubt, wirft zurück',parts:[['blitz',4],['echo',4],['gift',5],['quarz',5],['wind',5]],
-  s:{dmg:1800,cd:.9,rng:4.6,mode:'chain',chain:8,fall:.92,crit:[.2,3],push:[.15,1],stun:[.12,.5]}},
- juwelenherz:{n:'Juwelenherz',c:'#ff8fb0',c2:'#bfe3f7',p:12,m:1,fx:'Kettenblitz auf 6 Ziele, kritisch, vergiftet, bremst',parts:[['@giftfunke'],['@eisfacette']],
-  s:{dmg:110,cd:.8,rng:4,mode:'chain',chain:5,fall:.88,crit:[.2,3],slow:[.3,2],poison:[2.5,.1]}},
- skrone:{n:'Schattenkrone',c:'#8a6bd8',c2:'#3b3640',p:6,m:1,fx:'Drei Ziele, kritisch, giftig, bricht Rüstung',parts:[['@schattengift'],['@mondklinge']],
-  s:{dmg:160,cd:1,rng:4,multi:3,crit:[.25,3],poison:[4,.1],shred:[.08,.3]}},
- gkrone:{n:'Gewitterkrone',c:'#ffd23a',c2:'#4f6b2e',p:10,m:1,fx:'Explosive Geschosse auf 3 Ziele, giftig, bremst',parts:[['@hagel'],['@nachtranke']],
-  s:{dmg:520,cd:.9,rng:4.4,multi:3,splash:1.4,sp:.8,poison:[8,.1],shred:[.08,.3],slow:[.3,2]}},
- polarlicht:{n:'Polarlicht',c:'#9be0d0',c2:'#c8b8ff',p:9,m:1,fx:'Strahl bis ×7, löscht Rüstung, eisige Aura',parts:[['@sternprisma'],['@seelenfrost']],
-  s:{dmg:1300,cd:0,rng:5,mode:'beam',ramp:.8,rampMax:7,shred:[.4,.4],aSlow:.3}},
- sturmherz:{n:'Sturmherz',c:'#ffe14d',c2:'#9fdcf2',p:12,m:1,fx:'Kettenblitz auf 11 Ziele, betäubt, wirft zurück, stark gegen Flieger',parts:[['@himmelszorn'],['@hagel']],
-  s:{dmg:2700,cd:.85,rng:4.8,mode:'chain',chain:10,fall:.93,stun:[.2,.6],push:[.2,1],air:2}},
- pestkrone:{n:'Pestkrone',c:'#7fa63a',c2:'#b4adc0',p:10,m:1,fx:'Giftige Geschosse auf 8 Ziele, bricht viel Rüstung',parts:[['@nachtranke'],['@schattengift']],
-  s:{dmg:260,cd:.8,rng:4.4,multi:8,poison:[8,.1],shred:[.12,.4]}},
- kaiser:{n:'Juwelenkaiser',c:'#ff8fb0',c2:'#ffd56e',p:16,m:2,fx:'Kettenblitz auf 8 Ziele, kritisch, giftig, bricht Rüstung, bremst',parts:[['@juwelenherz'],['@skrone']],
-  s:{dmg:420,cd:.7,rng:4.8,mode:'chain',chain:7,fall:.92,crit:[.3,3.5],poison:[10,.1],shred:[.12,.4],slow:[.35,2]}},
- weltenstein:{n:'Weltenstein',c:'#6d5bd8',c2:'#fff1b0',p:18,m:2,fx:'Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein',parts:[['@gkrone'],['@polarlicht']],
-  s:{dmg:4200,cd:1.2,rng:5.2,multi:4,splash:2.2,sp:1,crit:[.3,3],poison:[75,.1],shred:[.15,.4],slow:[.5,2.5],aSlow:.25}}
+/* Drei Ausrichtungen: Türme gegen Kolosse, gegen Flieger und gegen viele Gegner auf einmal. */
+const ROLES={
+ boss:{n:'Kolossjäger',d:'Hoher Schaden auf ein Ziel, zielt zuerst auf Kolosse.',i:'<circle cx="8" cy="8" r="5"/><path d="M8 .8v4M8 11.2v4M.8 8h4M11.2 8h4"/>'},
+ luft:{n:'Flugabwehr',d:'Stark gegen Flieger und zielt zuerst auf sie.',i:'<path d="M8 13C7 8 4.5 4.5 1 3.5c.5 5 3 8 7 9.5zM8 13c1-5 3.5-8.5 7-9.5-.5 5-3 8-7 9.5z"/>'},
+ masse:{n:'Flächenschaden',d:'Trifft viele Gegner auf einmal.',i:'<circle cx="8" cy="8" r="1.5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3M3 3l2.2 2.2M10.8 10.8L13 13M13 3l-2.2 2.2M5.2 10.8L3 13"/>'}
 };
+const roleTag=r=>`<span class="role r-${r}"><svg viewBox="0 0 16 16" aria-hidden="true">${ROLES[r].i}</svg>${ROLES[r].n}</span>`;
+const SPECIALS={
+ giftfunke:{role:'luft',n:'Giftfunke',c:'#b6d84a',c2:'#fff1b0',p:5,fx:'Kettenblitz, der vergiftet, stark gegen Flieger',parts:[['gift',1],['wind',1],['blitz',2]],
+  s:{dmg:32,cd:.9,rng:3.4,mode:'chain',chain:3,fall:.85,poison:[1.5,.1],air:4}},
+ eisfacette:{role:'boss',n:'Eisfacette',c:'#bfe3f7',c2:'#ffffff',p:6,fx:'Stark gegen Kolosse, kritisch, verlangsamt und markiert',parts:[['quarz',1],['echo',1],['frost',2]],
+  s:{dmg:50,cd:1.1,rng:3.6,crit:[.25,3],slow:[.35,2],mark:[.15,3],boss:2.5}},
+ schattengift:{role:'masse',n:'Schattengift',c:'#5e6b3a',c2:'#b4adc0',p:7,fx:'Giftwelle auf alle im Umkreis, bricht Rüstung',parts:[['schatten',1],['blitz',1],['gift',2]],
+  s:{dmg:24,cd:1,rng:3.1,mode:'pulse',poison:[1.5,.1],shred:[.05,.2]}},
+ mondklinge:{role:'boss',n:'Mondklinge',c:'#4a5470',c2:'#eaf7ff',p:4,fx:'Stark gegen Kolosse, kritisch, bricht Rüstung, bremst',parts:[['frost',1],['schatten',2],['quarz',2]],
+  s:{dmg:80,cd:1.4,rng:3.7,crit:[.25,3],shred:[.06,.25],slow:[.25,1.5],boss:2.5}},
+ hagel:{role:'luft',n:'Hagelsturm',c:'#9fdcf2',c2:'#fff1b0',p:12,fx:'Große Explosion, verlangsamt, stark gegen Flieger',parts:[['wind',2],['frost',3],['blitz',3],['quarz',3]],
+  s:{dmg:120,cd:1,rng:4,splash:1.6,sp:1,slow:[.3,2],air:4}},
+ nachtranke:{role:'masse',n:'Nachtranke',c:'#4f6b2e',c2:'#d9d1ff',p:9,fx:'Giftige Geschosse auf 5 Ziele, bricht Rüstung',parts:[['echo',2],['gift',3],['schatten',3],['wind',3]],
+  s:{dmg:150,cd:1,rng:3.8,multi:5,poison:[5,.1],shred:[.08,.3]}},
+ sternprisma:{role:'boss',n:'Sternenprisma',c:'#c8b8ff',c2:'#fff6c4',p:3,fx:'Strahl bis ×5, stark gegen Kolosse, löscht Rüstung, Frost-Aura',parts:[['echo',3],['frost',4],['quarz',4],['blitz',5],['schatten',5]],
+  s:{dmg:700,cd:0,rng:4.6,mode:'beam',ramp:.6,rampMax:5,shred:[.3,.3],aSlow:.2,boss:2}},
+ seelenfrost:{role:'masse',n:'Seelenfrost',c:'#7fd0e8',c2:'#6d5bd8',p:8,fx:'Welle auf alle im Umkreis: frisst 2 % Lebenskraft, vergiftet, bremst',parts:[['gift',4],['wind',4],['schatten',4],['frost',5],['echo',5]],
+  s:{dmg:700,cd:1,rng:4.2,mode:'pulse',pct:.02,slow:[.35,2],poison:[10,.1]}},
+ himmelszorn:{role:'luft',n:'Himmelszorn',c:'#ffe14d',c2:'#22b0a0',p:10,fx:'Kettenblitz auf 9 Ziele, stark gegen Flieger, kritisch, betäubt, wirft zurück',parts:[['blitz',4],['echo',4],['gift',5],['quarz',5],['wind',5]],
+  s:{dmg:650,cd:.9,rng:4.6,mode:'chain',chain:8,fall:.92,crit:[.2,3],push:[.15,1],stun:[.12,.5],air:4.5}},
+ juwelenherz:{role:'luft',n:'Juwelenherz',c:'#ff8fb0',c2:'#bfe3f7',p:12,m:1,fx:'Kettenblitz auf 6 Ziele, stark gegen Flieger, kritisch, vergiftet, bremst',parts:[['@giftfunke'],['@eisfacette']],
+  s:{dmg:95,cd:.8,rng:4,mode:'chain',chain:5,fall:.88,crit:[.2,3],slow:[.3,2],poison:[2.5,.1],air:5}},
+ skrone:{role:'masse',n:'Schattenkrone',c:'#8a6bd8',c2:'#3b3640',p:6,m:1,fx:'Giftige Geschosse auf 6 Ziele, kritisch, bricht Rüstung',parts:[['@schattengift'],['@mondklinge']],
+  s:{dmg:230,cd:1,rng:4,multi:6,crit:[.25,3],poison:[4,.1],shred:[.08,.3]}},
+ gkrone:{role:'masse',n:'Gewitterkrone',c:'#ffd23a',c2:'#4f6b2e',p:10,m:1,fx:'Explosive Geschosse auf 3 Ziele, giftig, bremst',parts:[['@hagel'],['@nachtranke']],
+  s:{dmg:520,cd:.9,rng:4.4,multi:3,splash:1.4,sp:.8,poison:[8,.1],shred:[.08,.3],slow:[.3,2]}},
+ polarlicht:{role:'boss',n:'Polarlicht',c:'#9be0d0',c2:'#c8b8ff',p:9,m:1,fx:'Strahl bis ×7, stark gegen Kolosse, löscht Rüstung, eisige Aura',parts:[['@sternprisma'],['@seelenfrost']],
+  s:{dmg:1300,cd:0,rng:5,mode:'beam',ramp:.8,rampMax:7,shred:[.4,.4],aSlow:.3,boss:1.8}},
+ sturmherz:{role:'luft',n:'Sturmherz',c:'#ffe14d',c2:'#9fdcf2',p:12,m:1,fx:'Kettenblitz auf 11 Ziele, betäubt, wirft zurück, stark gegen Flieger',parts:[['@himmelszorn'],['@hagel']],
+  s:{dmg:1150,cd:.85,rng:4.8,mode:'chain',chain:10,fall:.93,stun:[.2,.6],push:[.2,1],air:5.5}},
+ pestkrone:{role:'masse',n:'Pestkrone',c:'#7fa63a',c2:'#b4adc0',p:10,m:1,fx:'Giftige Geschosse auf 8 Ziele, bricht viel Rüstung',parts:[['@nachtranke'],['@schattengift']],
+  s:{dmg:380,cd:.8,rng:4.4,multi:8,poison:[8,.1],shred:[.12,.4]}},
+ kolossbrecher:{role:'boss',n:'Kolossbrecher',c:'#c2453a',c2:'#ffe2b0',p:4,m:1,fx:'Schwerer Schlag auf ein Ziel, dreifach gegen Kolosse, kritisch, bricht viel Rüstung, markiert',parts:[['@eisfacette'],['@mondklinge']],
+  s:{dmg:450,cd:1.6,rng:4.4,boss:3,crit:[.3,3],shred:[.15,.4],mark:[.15,4]}},
+ kaiser:{role:'luft',n:'Juwelenkaiser',c:'#ff8fb0',c2:'#ffd56e',p:16,m:2,fx:'Kettenblitz auf 8 Ziele, stark gegen Flieger, kritisch, giftig, bricht Rüstung, bremst',parts:[['@juwelenherz'],['@skrone']],
+  s:{dmg:380,cd:.7,rng:4.8,mode:'chain',chain:7,fall:.92,crit:[.3,3.5],poison:[10,.1],shred:[.12,.4],slow:[.35,2],air:5}},
+ weltenstein:{role:'masse',n:'Weltenstein',c:'#6d5bd8',c2:'#fff1b0',p:18,m:2,fx:'Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein',parts:[['@gkrone'],['@polarlicht']],
+  s:{dmg:2600,cd:1.2,rng:5.2,multi:4,splash:2.2,sp:1,crit:[.3,3],poison:[30,.1],shred:[.15,.4],slow:[.5,2.5],aSlow:.25}},
+ titan:{role:'boss',n:'Titanenklinge',c:'#e0523f',c2:'#fff3d6',p:8,m:2,fx:'Der stärkste Schlag im Spiel auf ein Ziel, gewaltig gegen Kolosse, kritisch, bricht Rüstung, bremst',parts:[['@kolossbrecher'],['@polarlicht']],
+  s:{dmg:5500,cd:1.5,rng:5.4,boss:3.5,crit:[.35,3.5],shred:[.25,.6],mark:[.25,4],slow:[.4,2]}}
+};
+/* Ausbau: Fusionen bis V, Meisterstücke bis VIII, Großmeisterstücke bis X. Bis V bringt jede Stufe ×1,8, danach ×1,5. */
+const maxLvl=id=>[5,8,10][SPECIALS[id].m||0],lvlMul=l=>1.8**Math.min(4,l-1)*1.5**Math.max(0,l-5);
+/* Beim Verbinden zweier Türme zählt die Hälfte aller Ausbauten beider Teile weiter, aufgerundet. */
+const startLvl=(id,parts)=>Math.min(maxLvl(id),1+Math.ceil(parts.reduce((a,p)=>a+(p&&p.sp?p.lvl-1:0),0)/2));
 const isSp=p=>p[0][0]==='@';
 const partMatch=(p,o)=>isSp(p)?o.sp===p[0].slice(1):(!o.sp&&o.type===p[0]&&o.tier===p[1]);
 const partName=p=>isSp(p)?SPECIALS[p[0].slice(1)].n:TYPES[p[0]].n+' '+ROMAN[p[1]-1];
@@ -512,11 +540,11 @@ function baseStats(t){
 }
 function rawStats(t){
  if(!t.sp)return baseStats(t);
- const B=SPECIALS[t.sp],L=t.lvl-1,m=1.8**L,s={...B.s,col:B.c,col2:B.c2};
- s.mode=s.mode||'shot';s.dmg*=m;s.rng+=.25*L;
+ const B=SPECIALS[t.sp],L=t.lvl-1,m=lvlMul(t.lvl),s={...B.s,role:B.role,col:B.c,col2:B.c2};
+ s.mode=s.mode||'shot';s.dmg*=m;s.rng+=.25*Math.min(L,6);
  if(s.poison)s.poison=[s.poison[0]*m,s.poison[1]];
  if(s.burn)s.burn=[s.burn[0]*m,s.burn[1]];
- if(s.aDmg)s.aDmg+=.1*L;if(s.aSpd)s.aSpd+=.05*L;if(s.aSlow)s.aSlow+=.05*L;
+ if(s.aDmg)s.aDmg+=.1*L;if(s.aSpd)s.aSpd+=.05*L;if(s.aSlow)s.aSlow+=.05*Math.min(L,4);
  return s;
 }
 function refreshStats(){
@@ -565,7 +593,7 @@ function fusionsFor(t){
   const idx=Rc.parts.findIndex(p=>partMatch(p,t));if(idx<0)continue;
   const used=[t];let ok=true;
   for(let j=0;j<Rc.parts.length;j++){if(j===idx)continue;const pp=Rc.parts[j];
-   const c=pool.filter(o=>partMatch(pp,o)&&!used.includes(o));
+   const c=pool.filter(o=>partMatch(pp,o)&&!used.includes(o)).sort((a,b)=>(b.lvl||1)-(a.lvl||1));
    if(!c.length){ok=false;break}used.push(c[0])}
   if(ok)out.push({R:Rc,parts:used});
  }
@@ -591,14 +619,15 @@ function favDone(id){if(!id||id!==S.fav)return'';S.fav=null;return' Dein Favorit
 function recInfo(r,t){
  const cur=!!(t&&t.cur),parts=r.parts.map(p=>({p,me:!!t&&partMatch(p,t),field:S.towers.some(o=>o!==t&&!o.cur&&partMatch(p,o)),fresh:S.towers.some(o=>o!==t&&o.cur&&partMatch(p,o))}));
  const need=parts.length,have=parts.filter(x=>x.field||x.me).length,onF=parts.filter(x=>x.field||(x.me&&!cur)).length,dbl=cur&&parts.some(x=>x.me&&x.field);
- return{r,cur,parts,need,have,onF,dbl,now:cur?parts.every(x=>x.me||x.fresh):onF===need,done:have===need,built:!!S.hist[r.id],want:wanted(r.id)};
+ const lv=r.m&&!cur?startLvl(r.id,r.parts.map(p=>t&&partMatch(p,t)?t:S.towers.filter(o=>!o.cur&&partMatch(p,o)).sort((a,b)=>b.lvl-a.lvl)[0])):1;
+ return{lv,r,cur,parts,need,have,onF,dbl,now:cur?parts.every(x=>x.me||x.fresh):onF===need,done:have===need,built:!!S.hist[r.id],want:wanted(r.id)};
 }
 function recState(q){const n=q.need,ag=q.built?'nochmal ':'';
  if(q.cur&&q.now)return['ok','Alle '+n+' Zutaten aus dieser Runde: sofort '+ag+'möglich'];
  if(q.cur&&q.dbl)return[q.onF===n?'ok':'','Diese Zutat hast du schon. '+(q.onF===n?'Auf dem Feld ist alles '+ag+'bereit':q.onF+' von '+n+' auf dem Feld')];
  if(q.cur&&q.done)return['ok','Behalten macht die Fusion '+ag+'komplett'];
  if(q.cur)return['',q.have+' von '+n+' da, wenn du ihn behältst'];
- if(q.now)return['ok','Alle '+n+' Zutaten auf dem Feld: '+(q.built?'nochmal ':'')+'möglich'];
+ if(q.now)return['ok','Alle '+n+' Zutaten auf dem Feld: '+(q.built?'nochmal ':'')+'möglich'+(q.lv>1?', startet dank Ausbau auf Stufe '+ROMAN[q.lv-1]:'')];
  return['',(q.built?'Für ein weiteres Mal: ':'')+q.onF+' von '+n+' auf dem Feld']}
 const chipOf=(x,q)=>{const mine=x.me&&q.cur,fixed=x.field||(x.me&&!q.cur);
  const c=fixed?'own':mine?'new me':x.fresh?'new':'miss',m=(fixed?'<em>✓</em>':'')+(mine?`<em class="nw">${fixed?'dieser ist doppelt':'dieser, neu'}</em>`:x.me?'<em class="me">dieser</em>':x.fresh?`<em class="nw">${fixed?'auch neu':'neu'}</em>`:fixed?'':'<em>fehlt</em>');
@@ -617,7 +646,7 @@ function recipeHint(t){if(!t)return'';const L=usesOf(t).map(r=>{const q=recInfo(
  const tw=twinText(t),fv=favText(t);if(fv)L.unshift(STARI+'<b class="fvt">'+fv+'</b>');if(tw)L.push(tw);return L.join('<br>')}
 function recRow(r,t,o={}){const q=recInfo(r,t),[c,st]=recState(q);
  const f=r.id===S.fav;
- return`<div class="rec${q.want?'':' dup'}${o.star?' ws':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}${f&&!o.star?STARI:''}</b>${o.fx?`<small>${o.fx}</small>`:''}<div class="hist${q.built?' done':''}">${histText(r.id)}</div><div class="chips">${q.parts.map(x=>chipOf(x,q)).join('')}</div><div class="rst ${c}">${st}</div></div>${o.star?`<button class="fav" data-act="fav" data-v="${r.id}" aria-pressed="${f}" aria-label="${r.n} ${f?'nicht mehr als Favorit':'als Favorit markieren'}">${STARI}</button>`:''}</div>`}
+ return`<div class="rec${q.want?'':' dup'}${o.star?' ws':''}"><canvas data-ic="s:${r.id}:1"></canvas><div><b>${r.n}${f&&!o.star?STARI:''}${roleTag(r.role)}</b>${o.fx?`<small>${o.fx}</small>`:''}<div class="hist${q.built?' done':''}">${histText(r.id)}</div><div class="chips">${q.parts.map(x=>chipOf(x,q)).join('')}</div><div class="rst ${c}">${st}</div></div>${o.star?`<button class="fav" data-act="fav" data-v="${r.id}" aria-pressed="${f}" aria-label="${r.n} ${f?'nicht mehr als Favorit':'als Favorit markieren'}">${STARI}</button>`:''}</div>`}
 function rockify(o){S.towers=S.towers.filter(t=>t!==o);S.g[o.i]=1;crumble(o.i);if(sel&&sel.t===o)sel=null}
 function finish(keep){
  for(const id of S.placed){const o=byId(id);if(o&&o!==keep)rockify(o)}
@@ -637,15 +666,15 @@ function doFuse(t,f){
  if(!f)return;const anyCur=f.parts.some(p=>p.cur);if(anyCur)markUndo();
  for(const p of f.parts)if(p.cur&&p.sp)logMade(p.sp);logMade(f.R.id);const fv=favDone(f.R.id);
  for(const p of f.parts)if(p!==t){F.push({t:'link',x0:p.x,y0:p.y,x1:t.x,y1:t.y,col:p.sp?SPECIALS[p.sp].c:TYPES[p.type].c,life:.6,max:.6});rockify(p)}
- t.sp=f.R.id;t.lvl=1;t.cd=0;ring(t.x,t.y,.2,1.6,f.R.c,.8);burst(t.x,t.y,f.R.c,24,2.4);vib([30,50,30,50,60]);
+ t.lvl=startLvl(f.R.id,f.parts);t.sp=f.R.id;t.cd=0;ring(t.x,t.y,.2,1.6,f.R.c,.8);burst(t.x,t.y,f.R.c,24,2.4);vib([30,50,30,50,60]);
  if(anyCur)finish(t);else{sel={t};refreshAll();save()}
- toast(f.R.n+' entsteht!'+fv);
+ toast(t.lvl>1?tName(t)+' entsteht, die Ausbauten zählen weiter!'+fv:f.R.n+' entsteht!'+fv);
 }
 function twinFor(t){if(!t||t.cur||t.sp||t.tier>=6)return null;let best=null,bd=1e9;for(const o of S.towers){if(o===t||o.cur||o.sp||o.type!==t.type||o.tier!==t.tier)continue;const d=Math.hypot(o.x-t.x,o.y-t.y);if(d<bd){bd=d;best=o}}return best}
 function doFieldMerge(t){const o=twinFor(t);if(!o)return;F.push({t:'link',x0:o.x,y0:o.y,x1:t.x,y1:t.y,col:TYPES[t.type].c,life:.5,max:.5});rockify(o);t.tier++;
  ring(t.x,t.y,.2,1.2,TYPES[t.type].c,.6);vib([20,40,20]);sel={t};refreshAll();save();toast('Verschmolzen zu '+tName(t)+' · '+TIER[t.tier-1]+'.')}
 function upNeed(t){if(!t||!t.sp||t.lvl>=3)return null;const gp=SPECIALS[t.sp].parts.find(p=>!isSp(p));if(!gp)return null;return[gp[0],Math.min(6,gp[1]+t.lvl)]}
-function goldUpCost(t){if(!t||!t.sp||t.lvl>=5)return 0;if(!SPECIALS[t.sp].m&&t.lvl<3)return 0;return(SPECIALS[t.sp].m===2?800:400)*t.lvl}
+function goldUpCost(t){if(!t||!t.sp||t.lvl>=maxLvl(t.sp))return 0;const m=SPECIALS[t.sp].m;return m?(m===2?200+300*t.lvl:100+200*t.lvl):t.lvl<3?0:200*t.lvl-200}
 function doGoldUp(t){const c=goldUpCost(t);if(!c)return;if(S.gold<c){toast('Nicht genug Gold.');return}S.gold-=c;t.lvl++;ring(t.x,t.y,.3,1.4,SPECIALS[t.sp].c2,.6);vib([30,50,30]);sel={t};refreshAll();save();toast(tName(t)+' ausgebaut.')}
 const REFINE_WAVE=20;
 function refineCost(t){if(!t||t.sp||t.cur||t.tier>=6||S.wave<REFINE_WAVE)return 0;return 60*2**(t.tier-1)}
@@ -664,7 +693,7 @@ function doRock(i){if(S.phase==='wave'||S.g[i]!==1)return;S.g[i]=0;burst(cx(i)+.
 /* ===== Wellen ===== */
 function hpAt(n){const b=n<=30?6+1.6*n**2.25:(6+1.6*30**2.25)*(n/30)**2;return b*(1.35-.19*Math.min(n,40)/40)*(n>MAXW?1.09**(n-MAXW):1)}
 function mixDef(n){
- const base=hpAt(n),ent=(k,gap)=>{const K=KINDS[k];return{k,hp:Math.round(base*K.hp),armor:Math.min(.6,(K.armor||0)+Math.max(0,n-15)*.005),gold:Math.max(1,Math.round((1+n/6)*K.gold)),gap:gap??K.gap}};
+ const base=hpAt(n),ent=(k,gap)=>{const K=KINDS[k];return{k,hp:Math.round(base*K.hp*(k==='mboss'?1:massAt(n))),armor:Math.min(.6,(K.armor||0)+Math.max(0,n-15)*.005),gold:Math.max(1,Math.round((1+n/6)*K.gold)),gap:gap??K.gap}};
  const p=Math.floor(n/3)%3,seq=[];let name,desc;
  if(p===0){const g=['lauf','flink','panzer'][Math.floor(n/9)%3];name='Boden und Luft';desc='Bodentruppen und Motten kommen gleichzeitig.';
   for(let j=0;j<12;j++){seq.push(ent(g,.45));if(j%3!==2)seq.push(ent('flug',.45))}}
@@ -681,19 +710,21 @@ const wTitle=d=>d.mix?d.name:d.cnt+' '+d.K.n+(d.tag?' · '+d.tag:'');
 const DAT={lauf:'Läufern',flink:'Flitzern',panzer:'Panzerkäfern',schwarm:'Milben',flug:'Motten'};
 /* Neue Steine lassen sich nicht mehr mit dem Feld mischen, Fusionen kommen daher später. Die frühen Wellen sind dafür etwas schwächer. */
 const easeAt=n=>n<4?1:n<6?.93:n<=20?.87:n<30?.87+(n-20)*.013:1;
+/* Ab Welle 21 werden alle Gegner außer Kolossen nach und nach zäher, damit späte Massenwellen nicht nebenbei fallen. */
+const massAt=n=>1+.012*Math.max(0,Math.min(n,80)-20);
 function waveDef(n){
  if(isMix(n))return mixDef(n);
  let k=n<=PLAN.length?PLAN[n-1]:(n%10===0?'boss':ENDLESS[(n*3)%ENDLESS.length]);
  const ws=S&&S.ws||0,r1=hash(ws*7+n*131+11),r2=hash(ws*13+n*17+29),r3=hash(ws*31+n*7+53),r4=hash(ws*57+n*3+71);
  // Gegnerart je Spiel teils tauschen, ab Welle 4
  if(k!=='boss'&&n>=4&&r1<.35){const pool=['lauf','flink','schwarm'].concat(n>=5?['flug']:[],n>=6?['panzer']:[],n>=7?['heil']:[],n>=30?['teil']:[]);k=pool[Math.floor(r2*pool.length)%pool.length]}
- const K=KINDS[k],base=hpAt(n)*easeAt(n),arm=Math.max(0,n-15)*.005;
+ const K=KINDS[k],base=hpAt(n)*easeAt(n),crowd=base*massAt(n),arm=Math.max(0,n-15)*.005;
  let cnt=k==='boss'?(n>=MAXW?2+Math.floor((n-MAXW)/10):1):K.cnt+(n>20?2:0)+(n>40?2:0)+(n>MAXW?2:0);
- let hp=base*K.hp,spd=2*K.spd,armor=Math.min(.6,(K.armor||0)+arm),gap=K.gap,tag='',tagD='';
+ let hp=(k==='boss'?base:crowd)*K.hp,spd=2*K.spd,armor=Math.min(.6,(K.armor||0)+arm),gap=K.gap,tag='',tagD='';
  const gold=Math.max(1,Math.round((1+n/6)*K.gold));
  if(k==='boss'){
   if(r3<.45){const e=n>=20?'flink':'lauf',m=6+Math.floor(r4*4),E=KINDS[e];
-   const seq=[];for(let j=0;j<cnt;j++){seq.push({k:'boss',hp:Math.round(hp),armor,gold,gap:1.2});for(let q=0;q<Math.ceil(m/cnt);q++)seq.push({k:e,hp:Math.round(base*E.hp*.8),armor:Math.min(.6,arm),gold:Math.max(1,Math.round((1+n/6)*E.gold)),gap:.5})}
+   const seq=[];for(let j=0;j<cnt;j++){seq.push({k:'boss',hp:Math.round(hp),armor,gold,gap:1.2});for(let q=0;q<Math.ceil(m/cnt);q++)seq.push({k:e,hp:Math.round(crowd*E.hp*.8),armor:Math.min(.6,arm),gold:Math.max(1,Math.round((1+n/6)*E.gold)),gap:.5})}
    const c=seq.length-cnt;return{k:'mix',mix:true,K:{n:'Koloss mit Gefolge',d:'Bosswelle mit '+c+' '+DAT[e]+' als Begleitung. Der Koloss kostet 5 Leben, wenn er durchkommt.'},name:(cnt>1?cnt+' Kolosse':'Koloss')+' mit Gefolge',label:cnt+(cnt>1?' Kolosse, ':' Koloss, ')+c+' '+E.n,n,seq,cnt:seq.length,hp:Math.round(hp),armor,gap:.5,gold,lives:1,fly:false,tag:'Gefolge'}}
  }else if(n>=4){
   const jit=.85+r4*.35;cnt=Math.max(3,Math.round(cnt*jit));hp/=jit;
@@ -703,7 +734,7 @@ function waveDef(n){
   else if(r3<.56){tag='Dichte Welle';tagD='Kommen dicht gedrängt hintereinander.';gap*=.45;hp*=.95}
   else if(r3<.7){
    const opts=['lauf','flink','schwarm'].concat(n>=5?['flug']:[],n>=6?['panzer']:[]).filter(x=>x!==k),e=opts[Math.floor(r2*opts.length)%opts.length],E=KINDS[e],c1=Math.round(cnt*.75),c2=Math.max(2,Math.round(E.cnt*.35));
-   const seq=[];let a=0,b=0;while(a<c1||b<c2){if(a<c1){seq.push({k,hp:Math.round(hp),armor,gold,gap:gap*.8});a++}if(b<c2&&(a%Math.max(1,Math.round(c1/c2))===0||a>=c1)){seq.push({k:e,hp:Math.round(base*E.hp),armor:Math.min(.6,(E.armor||0)+arm),gold:Math.max(1,Math.round((1+n/6)*E.gold)),gap:E.gap*.8});b++}}
+   const seq=[];let a=0,b=0;while(a<c1||b<c2){if(a<c1){seq.push({k,hp:Math.round(hp),armor,gold,gap:gap*.8});a++}if(b<c2&&(a%Math.max(1,Math.round(c1/c2))===0||a>=c1)){seq.push({k:e,hp:Math.round(crowd*E.hp),armor:Math.min(.6,(E.armor||0)+arm),gold:Math.max(1,Math.round((1+n/6)*E.gold)),gap:E.gap*.8});b++}}
    return{k:'mix',mix:true,K:{n:K.n,d:'Mit Begleitung: '+c2+' '+E.n+' laufen dazwischen mit.'},name:K.n+' mit '+DAT[e],label:c1+' '+K.n+', '+c2+' '+E.n,n,seq,cnt:seq.length,hp:Math.round(hp),armor,gap,gold,lives:1,fly:!!(K.fly||E.fly),tag:'Begleitung'};
   }
  }
@@ -757,11 +788,14 @@ function kill(e,src){
  if(e.K.split){for(let q=0;q<e.K.split;q++)spawn({k:'brut',hp:Math.max(1,Math.round(e.max*.22)),armor:e.armor*.5,gold:Math.max(1,Math.round(e.gold*.4)),route:e.route,d:Math.max(0,e.d-.18*q),x:e.x,y:e.y,ang:e.ang});W.total+=e.K.split}
  if(e.poison)for(const o of E)if(!o.dead&&o!==e&&!o.poison&&Math.hypot(o.x-e.x,o.y-e.y)<1.3)addPoison(o,e.poison.src,e.poison.b,e.poison.sh);
 }
+const isBoss=e=>e.boss||!!e.K.probe,versus=(s,e)=>(s.air&&e.K.fly?s.air:1)*(s.boss&&isBoss(e)?s.boss:1);
+/* Kolossjäger nehmen zuerst Kolosse aufs Korn, Flugabwehr zuerst Flieger. Sonst zählt, wer am weitesten ist. */
+const first=(s,e)=>s.role==='boss'?isBoss(e):s.role==='luft'?!!e.K.fly:false,aimAt=(s,e)=>e.d/e.route.len+(first(s,e)?2:0);
 function applyHit(t,s,e,mult){
  if(e.dead)return;let dmg=s.dmg*mult,crit=false;
  if(s.crit&&Math.random()<s.crit[0]){dmg*=s.crit[1];crit=true}
- if(s.pct&&!e.K.probe)dmg+=e.hp*(e.boss?s.pct/2:s.pct);
- if(s.air&&e.K.fly)dmg*=s.air;
+ dmg*=versus(s,e);
+ if(s.pct&&!e.K.probe)dmg+=e.hp*(e.boss?s.pct/6:s.pct);
  if(s.shred){e.shred=Math.min(s.shred[1],(e.shredT>0?e.shred:0)+s.shred[0]);e.shredT=4}
  if(s.mark&&(e.markT<=0||e.markA<=s.mark[0])){e.markA=s.mark[0];e.markT=s.mark[1]}
  dealDamage(e,dmg,t,s.pierce);
@@ -773,8 +807,8 @@ function applyHit(t,s,e,mult){
  if(s.stun&&!e.K.probe&&Math.random()<s.stun[0])e.stunT=Math.max(e.stunT,e.boss?s.stun[1]/2:s.stun[1]);
  if(s.push&&!e.K.probe&&Math.random()<s.push[0]){e.d=Math.max(0,e.d-(e.boss?s.push[1]/2:s.push[1]));e.seg=0}
 }
-function target(t,r){let best=null,bp=-1;for(const e of E){if(e.dead)continue;const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r*r){const p=e.d/e.route.len;if(p>bp){bp=p;best=e}}}return best}
-function targetsN(t,r,n){const a=[];for(const e of E){if(e.dead)continue;const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r*r)a.push(e)}a.sort((x,y)=>y.d/y.route.len-x.d/x.route.len);return a.slice(0,n)}
+function target(t,r){let best=null,bp=-1;for(const e of E){if(e.dead)continue;const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r*r){const p=aimAt(t.s,e);if(p>bp){bp=p;best=e}}}return best}
+function targetsN(t,r,n){const a=[];for(const e of E){if(e.dead)continue;const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r*r)a.push(e)}a.sort((x,y)=>aimAt(t.s,y)-aimAt(t.s,x));return a.slice(0,n)}
 function chain(t,s,first){
  const hit=[first],pts=[[t.x,t.y-.2],[first.x,first.y]];applyHit(t,s,first,1);let cur=first,mult=1;
  for(let j=0;j<s.chain;j++){mult*=s.fall;let nb=null,bd=2.2*2.2;
@@ -806,8 +840,8 @@ function update(dt){
  for(const t of S.towers){
   if(t.cur)continue;const s=t.s;
   if(s.mode==='beam'){
-   let tg=t.bt;if(!tg||tg.dead||Math.hypot(tg.x-t.x,tg.y-t.y)>s.rng){const n=target(t,s.rng);if(n!==tg)t.ramp=1;tg=n;t.bt=tg}
-   if(tg){t.ramp=Math.min(s.rampMax,t.ramp+s.ramp*dt);if(s.shred){tg.shred=Math.max(tg.shredT>0?tg.shred:0,s.shred[1]);tg.shredT=1}dealDamage(tg,s.dmg*t.ramp*dt,t,false)}else t.ramp=1;
+   let tg=t.bt;const out=!tg||tg.dead||Math.hypot(tg.x-t.x,tg.y-t.y)>s.rng;if(out||!first(s,tg)){const n=target(t,s.rng);if(out||(n&&first(s,n))){if(n!==tg)t.ramp=1;tg=n;t.bt=tg}}
+   if(tg){t.ramp=Math.min(s.rampMax,t.ramp+s.ramp*dt);if(s.shred){tg.shred=Math.max(tg.shredT>0?tg.shred:0,s.shred[1]);tg.shredT=1}dealDamage(tg,s.dmg*t.ramp*versus(s,tg)*dt,t,false)}else t.ramp=1;
    continue;
   }
   t.cd-=dt;if(t.cd>0)continue;
@@ -903,7 +937,7 @@ function drawGem(c,type,tier){
  if(tier>=6){c.strokeStyle='#ffe08a';c.lineWidth=.03;c.beginPath();c.arc(0,0,r*1.25,0,7);c.stroke()}
  pips(c,tier,B.lo,'#fff8ec');
 }
-function pips(c,n,fill,rim){const sp=.1,x0=-(n-1)*sp/2;for(let k=0;k<n;k++){c.beginPath();c.arc(x0+k*sp,.42,.035,0,7);c.fillStyle=fill;c.fill();c.lineWidth=.014;c.strokeStyle=rim;c.stroke()}}
+function pips(c,n,fill,rim,wrap){const hi=wrap?Math.max(0,n-wrap):0;if(hi)n=wrap;const sp=.1,x0=-(n-1)*sp/2;for(let k=0;k<n;k++){c.beginPath();c.arc(x0+k*sp,.42,k<hi?.045:.035,0,7);c.fillStyle=k<hi?'#ff5a3c':fill;c.fill();c.lineWidth=.014;c.strokeStyle=rim;c.stroke()}}
 function drawSpecial(c,id,lvl){
  const B=SPECIALS[id],r=.46,dk=mix(B.c,'#000',.5);c.lineJoin='round';
  const g=c.createRadialGradient(0,0,0,0,0,r*1.6);g.addColorStop(0,alpha(B.c,.55));g.addColorStop(1,alpha(B.c,0));c.fillStyle=g;c.beginPath();c.arc(0,0,r*1.6,0,7);c.fill();
@@ -914,7 +948,7 @@ function drawSpecial(c,id,lvl){
  const g2=c.createRadialGradient(-.05,-.06,0,0,0,r*.36);g2.addColorStop(0,'#fff');g2.addColorStop(.5,B.c2);g2.addColorStop(1,B.c);c.fillStyle=g2;c.beginPath();c.arc(0,0,r*.34,0,7);c.fill();c.strokeStyle=dk;c.stroke();
  if(B.m){c.strokeStyle='#ffd56e';c.lineWidth=.04;c.beginPath();c.arc(0,0,r*1.1,0,7);c.stroke()}
  if(B.m===2){c.strokeStyle='#fff';c.lineWidth=.03;c.setLineDash([.1,.07]);c.beginPath();c.arc(0,0,r*1.25,0,7);c.stroke();c.setLineDash([])}
- pips(c,lvl,'#ffd56e',dk);
+ pips(c,lvl,'#ffd56e',dk,5);
 }
 function sprite(key,fn){
  const k=key+'|'+cell+'|'+dpr+'|'+zq+'|'+(COL.dark?1:0);let s=SPR.get(k);if(s)return s;
@@ -1104,7 +1138,7 @@ function actionsFor(t){
  let h='';if(!t)return h;
  if(t.cur&&S.phase==='choose'){h+=btn('keep','Behalten',{pri:1,key:'B'});const a=mergeAdd(t);if(a)h+=btn('merge','Verschmelzen → '+ROMAN[Math.min(6,t.tier+a)-1],{key:'V'})}
  {const fs=fusionsFor(t).map((f,j)=>[f,j]);fs.sort((x,y)=>(wanted(y[0].R.id)?1:0)-(wanted(x[0].R.id)?1:0));
-  for(const[f,j]of fs)h+=btn('fuse','Fusion: '+f.R.n+(S.hist[f.R.id]?' (nochmal)':''),{v:j})}
+  for(const[f,j]of fs)h+=btn('fuse','Fusion: '+f.R.n+(startLvl(f.R.id,f.parts)>1?' '+ROMAN[startLvl(f.R.id,f.parts)-1]:'')+(S.hist[f.R.id]?' (nochmal)':''),{v:j})}
  if(twinFor(t))h+=btn('fmerge','Verschmelzen → '+ROMAN[t.tier],{key:'V'});
  const n=t.cur?null:upNeed(t);if(n){const o=upCrystal(t);h+=btn('up',o?'Ausbauen mit '+TYPES[o.type].n+' '+ROMAN[o.tier-1]:'Ausbau braucht '+TYPES[n[0]].n+' '+ROMAN[n[1]-1],{dis:!o})}
  const gc=t.cur?0:goldUpCost(t);if(gc)h+=btn('gup','Ausbauen · '+gc+' Gold',{dis:S.gold<gc});
@@ -1146,7 +1180,7 @@ function ui(){
  if(moveT)ph=`<div class="pt">Versetzen: ${tName(moveT)}</div><div class="ps">Zweimal auf das Zielfeld tippen · ${fmt(moveCost())} Gold</div><div class="pb">${btn('mcancel','Abbrechen')}</div>`;
  else if(t){const st=t.s,h=recipeHint(t),line=(t.sp?(SPECIALS[t.sp].m===2?'Großmeisterstück':SPECIALS[t.sp].m?'Meisterstück':'Fusion'):TIER[t.tier-1])+' · '+fmt(st.dmg)+(st.mode==='beam'?'/s':' Schaden')+(st.mode==='beam'?'':' · '+dec(1/st.cd,2)+'/s');
   if(t.cur&&S.phase==='choose')pk=pickHTML(t);
-  else ph=`<div class="pt">${tName(t)}</div><div class="ps">${h&&S.phase!=='wave'?h:line}</div><div class="pb">${actionsFor(t)}${btn('tab','Details',{v:'sel'})}</div>`}
+  else ph=`<div class="pt">${tName(t)}${t.sp?roleTag(SPECIALS[t.sp].role):''}</div><div class="ps">${h&&S.phase!=='wave'?h:line}</div><div class="pb">${actionsFor(t)}${btn('tab','Details',{v:'sel'})}</div>`}
  else if(selRock())ph=`<div class="pt">Fels</div><div class="ps">${rockText()}</div>${S.phase==='wave'?'':`<div class="pb">${rockActs()}</div>`}`;
  setWin($('pop'),ph);popKey='';if(pk)sizePick();setWin($('pick'),pk);
  renderSel();renderWave();renderMine();renderBook();showMenuBody();tickUI(true);
@@ -1158,7 +1192,7 @@ function setWin(el,html){const k=html+(COL.dark?1:0),hid=!html||!!tab,was=el.hid
 function pickHTML(t){
  const st=t.s,u=usesOf(t),tw=twinText(t),fv=favText(t),line=(t.sp?'Fertiger Fusionsturm':TIER[t.tier-1])+' · '+fmt(st.dmg)+' Schaden · '+dec(1/st.cd,2)+'/s · Reichweite '+dec(st.rng);
  const slots=S.placed.map(byId).filter(Boolean).map(o=>{const b=o.bdg||badgeOf(o);return`<button class="slot full${o===t?' on':''}" data-act="pick" data-v="${o.id}" aria-label="${tName(o)}" aria-pressed="${o===t}"><canvas data-ic="${o.sp?'s:'+o.sp+':1':o.type+':'+o.tier}"></canvas>${b.n?`<i class="sb ${b.cls}">${b.n}</i>`:''}${b.tw?`<i class="st ${b.tw}">↑</i>`:''}${b.fav?`<i class="sf">${STARI}</i>`:''}</button>`}).join('');
- return`<div class="slots">${slots}</div><div class="pt">${tName(t)}</div><div class="ps">${line}${tw?`<br><b>${tw}</b>`:''}${fv?`<br>${STARI}<b class="fvt">${fv}</b>`:''}</div>${u.length?u.map(r=>recRow(r,t)).join(''):`<p class="muted">${t.sp?'Steckt in keinem Meisterstück.':'Steckt in keinem Rezept, ist aber für sich stark und dient zum Ausbau.'}</p>`}<div class="pb">${actionsFor(t)}${btn('tab','Details',{v:'sel',cls:'more'})}</div>`}
+ return`<div class="slots">${slots}</div><div class="pt">${tName(t)}${t.sp?roleTag(SPECIALS[t.sp].role):''}</div><div class="ps">${line}${tw?`<br><b>${tw}</b>`:''}${fv?`<br>${STARI}<b class="fvt">${fv}</b>`:''}</div>${u.length?u.map(r=>recRow(r,t)).join(''):`<p class="muted">${t.sp?'Steckt in keinem Meisterstück.':'Steckt in keinem Rezept, ist aber für sich stark und dient zum Ausbau.'}</p>`}<div class="pb">${actionsFor(t)}${btn('tab','Details',{v:'sel',cls:'more'})}</div>`}
 /* Die Karte bekommt für die ganze Runde dieselbe Höhe, damit beim Durchblättern kein Knopf unter den Finger rutscht. */
 function sizePick(){const el=$('pick'),k=S.placed.join()+'|'+cv.clientWidth+'|'+S.fav;if(k===pickKey||!cv.clientWidth)return;pickKey=k;el.style.minHeight='';el.style.visibility='hidden';const h0=el.hidden;el.hidden=false;let m=0;
  for(const id of S.placed){const o=byId(id);if(!o)continue;el.innerHTML=pickHTML(o);m=Math.max(m,el.offsetHeight)}
@@ -1194,9 +1228,12 @@ function effects(s){
  if(s.mark)L.push(`Markiert: Ziel nimmt ${pct(s.mark[0])} mehr Schaden`);
  if(s.aSpd)L.push(`Aura: Nachbarn ${pct(s.aSpd)} schneller`+(s.aDmg?`, ${pct(s.aDmg)} mehr Schaden`:''));
  if(s.stun)L.push(`${pct(s.stun[0])} Chance zu betäuben`);
- if(s.pct)L.push(`Zusätzlich ${pct(s.pct)} der aktuellen Lebenskraft (Bosse die Hälfte)`);
+ if(s.pct)L.push(`Zusätzlich ${pct(s.pct)} der aktuellen Lebenskraft, bei Kolossen ${dec(s.pct/6*100)} %`);
  if(s.multi)L.push(`Schießt auf ${s.multi} Ziele gleichzeitig`);
- if(s.air)L.push(`×${s.air} Schaden gegen Flieger`);
+ if(s.air)L.push(`×${dec(s.air)} Schaden gegen Flieger`);
+ if(s.boss)L.push(`×${dec(s.boss)} Schaden gegen Kolosse`);
+ if(s.role==='boss')L.push('Zielt zuerst auf Kolosse');
+ if(s.role==='luft')L.push('Zielt zuerst auf Flieger');
  if(s.push)L.push(`${pct(s.push[0])} Chance, Gegner ${dec(s.push[1])} Felder zurückzuwerfen`);
  if(s.shred)L.push(s.mode==='beam'?`Senkt die Rüstung des Ziels um ${pct(s.shred[1])}`:`Bricht Rüstung: −${pct(s.shred[0])} je Treffer, bis −${pct(s.shred[1])}`);
  if(s.aShred)L.push(`Schwächungsfeld: Gegner im Umkreis haben ${pct(s.aShred)} weniger Rüstung`);
@@ -1214,17 +1251,17 @@ function renderSel(){
  const el=$('selBody'),t=selT();
  if(selRock()){el.innerHTML=`<p><b>Fels</b></p><p class="muted">Versperrt den Weg wie ein Edelstein, schießt aber nicht.</p><div class="acts">${S.phase==='wave'?'<span class="muted">Entfernen geht nur zwischen den Wellen.</span>':rockActs()}</div>`;return}
  if(!t){el.innerHTML=`<p class="muted">Tippe auf einen Edelstein, um Werte und Aktionen zu sehen, oder auf einen Fels, um ihn zu entfernen.</p>`;return}
- const s=t.s,sub=t.sp?(SPECIALS[t.sp].m===2?'Großmeisterstück':SPECIALS[t.sp].m?'Meisterstück':'Fusionsturm')+' · Ausbau '+t.lvl+' von 5':TIER[t.tier-1]+(t.cur?' · neu gesetzt':'');
+ const s=t.s,sub=t.sp?(SPECIALS[t.sp].m===2?'Großmeisterstück':SPECIALS[t.sp].m?'Meisterstück':'Fusionsturm')+' · Ausbau '+t.lvl+' von '+maxLvl(t.sp):TIER[t.tier-1]+(t.cur?' · neu gesetzt':'');
  const ic=t.sp?`s:${t.sp}:${t.lvl}`:`${t.type}:${t.tier}`;
  const buff=(t.bSpd||t.bDmg)?`<dt>Aura</dt><dd>${[t.bSpd?'+'+pct(t.bSpd)+' Tempo':'',t.bDmg?'+'+pct(t.bDmg)+' Schaden':''].filter(Boolean).join(', ')}</dd>`:'';
  el.innerHTML=`<div class="selhead"><canvas data-ic="${ic}"></canvas><div><b>${tName(t)}</b><span class="muted">${sub}</span></div></div>
  <dl><dt>Schaden</dt><dd>${fmt(s.dmg)}${s.mode==='beam'?' je Sekunde':''}</dd>
  ${s.mode==='beam'?'':`<dt>Tempo</dt><dd>${dec(1/s.cd,2)} je Sekunde</dd>`}
  <dt>Reichweite</dt><dd>${dec(s.rng)} Felder</dd>${buff}
- ${t.sp?`<dt>Ausbau</dt><dd>${upNeed(t)?'braucht '+TYPES[upNeed(t)[0]].n+' '+ROMAN[upNeed(t)[1]-1]+' auf dem Feld':goldUpCost(t)?'kostet '+goldUpCost(t)+' Gold':'fertig ausgebaut'}</dd>`:''}
+ ${t.sp?`<dt>Ausbau</dt><dd>${upNeed(t)?'braucht '+TYPES[upNeed(t)[0]].n+' '+ROMAN[upNeed(t)[1]-1]+' auf dem Feld':goldUpCost(t)?'kostet '+fmt(goldUpCost(t))+' Gold, Schaden ×'+(t.lvl<5?'1,8':'1,5'):'fertig ausgebaut'}</dd>`:''}
  ${!t.sp&&!t.cur&&t.tier<6?`<dt>Veredeln</dt><dd>${S.wave<REFINE_WAVE?'ab Welle '+REFINE_WAVE:refineCost(t)+' Gold für Stufe '+ROMAN[t.tier]}</dd>`:''}
  <dt>Bilanz</dt><dd id="selBil">${fmt(t.kills)} besiegt · ${fmt(t.dmg)} Schaden</dd></dl>
- <ul class="fxl">${effects(s).map(x=>`<li>${x}</li>`).join('')}</ul>
+ ${t.sp?`<p class="need">${roleTag(SPECIALS[t.sp].role)}</p>`:''}<ul class="fxl">${effects(s).map(x=>`<li>${x}</li>`).join('')}</ul>
  <div class="acts">${t.cur&&S.phase==='choose'?btn('sclose','Zurück zur Auswahl'):actionsFor(t)}</div>${recipeBlock(t)}`;
  paintIcons(el);
 }
@@ -1232,7 +1269,7 @@ function renderWave(){
  if(S.final||S.phase==='done'){$('waveTitle').textContent='Finale';$('waveBody').innerHTML=`<p><b>Schadenstest</b></p><p class="muted">${KINDS.probe.d} Verlangsamung zählt, Betäuben, Zurückwerfen und Prozentschaden nicht. Dein Ergebnis kommt in die Bestenliste.</p>${S.phase==='done'?`<p>Ergebnis: <b>${fmt(S.testDmg)}</b> Schaden</p>`:''}`;return}
  const n=S.phase==='wave'?S.wave+1:S.wave,d=waveDef(n),cur=S.phase==='wave'?waveDef(S.wave):null;
  $('waveTitle').textContent=S.phase==='wave'?'Danach':'Nächste Welle';
- $('waveBody').innerHTML=`<div class="wv"><b>Welle ${n}: ${wTitle(d)}</b><span class="muted">${d.mix?'gemischte Welle, ':''}je ${fmt(d.hp)} Leben${d.armor>0?' · '+pct(d.armor)+' Rüstung':''}</span></div><p class="muted">${d.K.d}${d.tagD?' <b>'+d.tag+':</b> '+d.tagD:''}</p>${cur?`<p>Aktuell: ${cur.mix?cur.name+' ('+cur.label+')':cur.cnt+' '+cur.K.n+' mit je '+fmt(cur.hp)+' Leben'}.</p>`:''}`;
+ $('waveBody').innerHTML=`<div class="wv"><b>Welle ${n}: ${wTitle(d)}</b><span class="muted">${d.mix?'gemischte Welle, ':''}je ${fmt(d.hp)} Leben${d.armor>0?' · '+pct(d.armor)+' Rüstung':''}</span></div><p class="muted">${d.K.d}${d.tagD?' <b>'+d.tag+':</b> '+d.tagD:''}</p><p class="need">Gefragt: ${rolesFor(d).map(r=>`<span>${roleTag(r)} du hast ${roleN(r)}</span>`).join('')}</p>${cur?`<p>Aktuell: ${cur.mix?cur.name+' ('+cur.label+')':cur.cnt+' '+cur.K.n+' mit je '+fmt(cur.hp)+' Leben'}.</p>`:''}`;
 }
 function renderMine(){
  const o=ODDS[S.mine-1],c=S.mine<ODDS.length?MINECOST[S.mine-1]:0;
@@ -1247,21 +1284,25 @@ function renderMine(){
 let bookKey='';
 function favBlock(){if(!S.fav)return'';const L=favNeed(),gems=L.filter(p=>!isSp(p)),subs=L.filter(isSp).map(p=>RECIPES.find(r=>r.id===p[0].slice(1)));
  return`<div class="favbox"><h3 class="rgrp">Dein Favorit</h3>${recRow(RECIPES.find(r=>r.id===S.fav),null,{star:1})}<p class="fneed">${gems.length?`Es ${gems.length>1?'fehlen':'fehlt'} noch: <b>${gems.map(partName).join(', ')}</b>`:'<b>Alle Zutaten stehen auf dem Feld.</b>'}</p>${subs.length?'<p class="muted">Dafür musst du zuerst bauen:</p>'+subs.map(r=>recRow(r,null)).join(''):''}</div>`}
+const roleN=r=>S.towers.filter(t=>t.sp&&!t.cur&&SPECIALS[t.sp].role===r).length;
+const roleBlock=()=>'<div class="roles">'+Object.keys(ROLES).map(r=>`<p>${roleTag(r)} ${ROLES[r].d} <b>Auf dem Feld: ${roleN(r)}</b></p>`).join('')+'</div>';
+/* Welche Ausrichtungen eine Welle verlangt */
+function rolesFor(d){const k=[...new Set(d.seq?d.seq.map(q=>q.k||d.k):[d.k])],L=[];if(k.some(x=>x==='boss'||x==='mboss'))L.push('boss');if(k.some(x=>KINDS[x].fly))L.push('luft');if(k.some(x=>x!=='boss'&&x!=='mboss'&&!KINDS[x].fly))L.push('masse');return L}
 function renderBook(){
  const Q=RECIPES.map(r=>recInfo(r,null));
  $('tb-rec').classList.toggle('hot',Q.some(q=>q.now&&q.want));
- const key=Q.map(q=>q.parts.map(x=>x.field?1:x.fresh?2:0).join('')).join()+JSON.stringify([S.hist,S.into,S.fav])+S.phase+(COL.dark?1:0);if(key===bookKey)return;bookKey=key;
+ const key=Q.map(q=>q.parts.map(x=>x.field?1:x.fresh?2:0).join('')+q.lv).join()+S.towers.filter(t=>t.sp&&!t.cur).map(t=>t.sp).sort().join()+JSON.stringify([S.hist,S.into,S.fav])+S.phase+(COL.dark?1:0);if(key===bookKey)return;bookKey=key;
  let g0=0;
- $('recipes').innerHTML=legend()+favBlock()+'<div class="all">'+RECIPES.map(r=>{const gp=r.parts.find(p=>!isSp(p)),g=grpOf(r);
-  const head=g!==g0?(g0=g,`<h3 class="rgrp">${GROUPS[g]}</h3>${g===4?'<p class="muted">Zwei bestimmte Fusionstürme ergeben ein Meisterstück.</p>':g===5?'<p class="muted">Zwei Meisterstücke ergeben ein Großmeisterstück, die stärksten Türme im Spiel.</p>':''}`):'';
-  return head+recRow(r,null,{fx:`${r.fx}. ${gp?`Ausbau mit ${TYPES[gp[0]].n} ${ROMAN[Math.min(6,gp[1]+1)-1]}, dann ${ROMAN[Math.min(6,gp[1]+2)-1]}, danach mit Gold.`:'Ausbau mit Gold.'}`,star:1})}).join('')+'</div>';
+ $('recipes').innerHTML=roleBlock()+legend()+favBlock()+'<div class="all">'+RECIPES.map(r=>{const gp=r.parts.find(p=>!isSp(p)),g=grpOf(r);
+  const head=g!==g0?(g0=g,`<h3 class="rgrp">${GROUPS[g]}</h3>${g===4?'<p class="muted">Zwei bestimmte Fusionstürme ergeben ein Meisterstück. Die Hälfte ihrer Ausbauten zählt dabei weiter, aufgerundet.</p>':g===5?'<p class="muted">Zwei Meisterstücke ergeben ein Großmeisterstück, die stärksten Türme im Spiel. Auch hier zählt die Hälfte der Ausbauten weiter.</p>':''}`):'';
+  return head+recRow(r,null,{fx:`${r.fx}. ${gp?`Ausbau mit ${TYPES[gp[0]].n} ${ROMAN[Math.min(6,gp[1]+1)-1]}, dann ${ROMAN[Math.min(6,gp[1]+2)-1]}, danach mit Gold bis V.`:'Ausbau mit Gold bis '+ROMAN[maxLvl(r.id)-1]+'.'}`,star:1})}).join('')+'</div>';
  paintIcons($('recipes'));
 }
 let lastStat='';
 function tickUI(force){
  const st=S.gold+'|'+S.lives+'|'+S.wave;
  if(st!==lastStat||force){lastStat=st;$('sGold').textContent=fmt(S.gold);$('sLives').textContent=S.lives;$('stLives').classList.toggle('low',S.lives<=5);
-  document.querySelectorAll('button[data-act=mine],button[data-act=up],button[data-act=rock]').forEach(b=>{const m=b.textContent.match(/(\d+) Gold/);if(m)b.disabled=S.gold<+m[1]});
+  document.querySelectorAll('button[data-act=mine],button[data-act=gup],button[data-act=refine]').forEach(b=>{const m=b.textContent.match(/(\d+) Gold/);if(m)b.disabled=S.gold<+m[1]});
   $('tb-mine').classList.toggle('hot',S.mine<ODDS.length&&S.gold>=MINECOST[S.mine-1])}
  {const wl=S.final?'Finale':S.mode==='endlos'?'Welle '+S.wave:'Welle '+Math.min(S.wave,MAXW)+'/'+MAXW;$('iL').innerHTML=`${wl}<br><span class="${S.lives<=5?'low':''}">${S.lives} Leben</span>`;$('iR').innerHTML=`${fmt(S.gold)} Gold<br>Stufe ${S.mine}`;}
  if(S.phase==='wave'&&W){const l=$('wleft');const done=W.killed+W.leaked;if(l)l.textContent=W.test?fmt(S.testDmg)+' Schaden':(W.total-done)+' von '+W.total+' übrig';
@@ -1443,7 +1484,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
 document.fonts&&document.fonts.ready.then(()=>{bgKey='';bookKey='';if(S)ui()});
 
 /* Schnittstelle für automatisierte Tests */
-window.__kw={applyHit,TYPES,SPECIALS,KINDS,favNeed,favHit,favText,ODDS,MINECOST,RECIPES,drawGemFor,wanted,recInfo,recState,histText,deriveHist,canUndo,doUndo,badgeOf,saveObj,NOBUILD,migrate,load,get moveT(){return moveT},set moveT(v){moveT=v},canMove,doMove,moveCost,newGame,get scores(){return scoreMem},COLS,ROWS,WP,doGoldUp,goldUpCost,doRefine,refineCost,get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
+window.__kw={maxLvl,startLvl,ROLES,applyHit,TYPES,SPECIALS,KINDS,favNeed,favHit,favText,ODDS,MINECOST,RECIPES,drawGemFor,wanted,recInfo,recState,histText,deriveHist,canUndo,doUndo,badgeOf,saveObj,NOBUILD,migrate,load,get moveT(){return moveT},set moveT(v){moveT=v},canMove,doMove,moveCost,newGame,get scores(){return scoreMem},COLS,ROWS,WP,doGoldUp,goldUpCost,doRefine,refineCost,get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
 
 function start(data){
  try{localStorage.setItem('kw-test','1');localStorage.removeItem('kw-test')}catch(e){storeOK=false}

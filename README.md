@@ -133,56 +133,79 @@ Es gibt Fusionen aus **3, 4 und 5 Edelsteinen**. **Jeder Edelstein von Stufe I b
 - Jede Fusion darfst du mehrmals bauen, zum Beispiel zwei Eisfacetten. Für die nächste brauchst du alle Zutaten noch einmal.
 - Die **Details** (im Fenster am Stein oder im Menü unter **Edelstein**) und das **Rezeptbuch** im Menü zeigen für jedes Rezept denselben Stand wie die Auswahlkarte: gebaut, verbaut, vorhanden oder fehlend.
 
-**Ausbau:** Fusionstürme haben fünf Ausbaustufen, jede bringt ×1,8 Schaden und etwas mehr Reichweite.
+### Drei Ausrichtungen
 
-- **Stufe 2 und 3 mit Edelsteinen:** Gebraucht wird ein Edelstein der ersten Zutat, eine Stufe höher als im Rezept, für Stufe 3 zwei Stufen höher. Ein höherer derselben Sorte geht auch. Er wird dabei zu Fels.
-- **Stufe 4 und 5 mit Gold:** 1.200 und 1.600 Gold.
+Jeder Fusionsturm, jedes Meisterstück und jedes Großmeisterstück gehört zu einer von drei Ausrichtungen. Jede ist in ihrem Fach klar am stärksten und hat anderswo Schwächen, es lohnt sich also, alle drei zu bauen.
+
+| Ausrichtung | Stärke | Türme |
+|---|---|---|
+| **Kolossjäger** | Hoher Schaden auf ein einzelnes Ziel, Zusatzschaden gegen Kolosse, zielt zuerst auf sie | Eisfacette, Mondklinge, Sternenprisma, Kolossbrecher, Polarlicht, Titanenklinge |
+| **Flugabwehr** | Mehrfacher Schaden gegen Flieger, zielt zuerst auf sie, meist mit Kettenblitz | Giftfunke, Hagelsturm, Himmelszorn, Juwelenherz, Sturmherz, Juwelenkaiser |
+| **Flächenschaden** | Trifft viele Gegner auf einmal | Schattengift, Nachtranke, Seelenfrost, Schattenkrone, Gewitterkrone, Pestkrone, Weltenstein |
+
+Im Menü unter **Welle** steht bei jeder Welle, welche Ausrichtung gefragt ist und wie viele solcher Türme du hast.
+
+### Ausbau
+
+Jede Ausbaustufe bringt mehr Schaden (bis Stufe V ×1,8, danach ×1,5) und bis Stufe VII etwas mehr Reichweite.
+
+| | Höchste Stufe | Kosten |
+|---|---|---|
+| Fusionen | V | Stufe II und III mit Edelsteinen, dann 400 und 600 Gold |
+| Meisterstücke | VIII | 300, 500, 700, 900, 1.100, 1.300 und 1.500 Gold |
+| Großmeisterstücke | X | 500, 800, 1.100, 1.400, 1.700, 2.000, 2.300, 2.600 und 2.900 Gold |
+
+- **Mit Edelsteinen:** Gebraucht wird ein Edelstein der ersten Zutat, eine Stufe höher als im Rezept, für Stufe III zwei Stufen höher. Ein höherer derselben Sorte geht auch. Er wird dabei zu Fels.
+- **Ausbauten zählen weiter:** Verbindest du zwei Türme zu einem Meisterstück oder Großmeisterstück, bleibt die Hälfte aller Ausbauten beider Teile erhalten, aufgerundet. Zwei Fusionen auf Stufe III (zusammen vier Ausbauten) ergeben ein Meisterstück, das gleich auf Stufe III startet. Der Knopf zeigt die Startstufe vorher an. Stehen mehrere passende Türme auf dem Feld, nimmt das Spiel den am weitesten ausgebauten.
+- Die Punkte unter einem Turm zeigen seine Stufe. Ab Stufe VI färben sie sich nacheinander rot.
 
 ### Fusionen aus 3 Edelsteinen
 
-| Fusionsturm | Zutaten | Wirkung |
-|---|---|---|
-| Giftfunke | Peridot I, Türkis I, Citrin II | Kettenblitz, der vergiftet |
-| Eisfacette | Zirkon I, Tansanit I, Mondstein II | Kritisch, verlangsamt und markiert |
-| Schattengift | Onyx I, Citrin I, Peridot II | Giftwelle auf alle im Umkreis, bricht Rüstung |
-| Mondklinge | Mondstein I, Onyx II, Zirkon II | Kritisch, bricht Rüstung, bremst |
+| Fusionsturm | Zutaten | Ausrichtung | Wirkung |
+|---|---|---|---|
+| Giftfunke | Peridot I, Türkis I, Citrin II | Flugabwehr | Kettenblitz, der vergiftet, stark gegen Flieger |
+| Eisfacette | Zirkon I, Tansanit I, Mondstein II | Kolossjäger | Stark gegen Kolosse, kritisch, verlangsamt und markiert |
+| Schattengift | Onyx I, Citrin I, Peridot II | Flächenschaden | Giftwelle auf alle im Umkreis, bricht Rüstung |
+| Mondklinge | Mondstein I, Onyx II, Zirkon II | Kolossjäger | Stark gegen Kolosse, kritisch, bricht Rüstung, bremst |
 
 ### Fusionen aus 4 Edelsteinen
 
-| Fusionsturm | Zutaten | Wirkung |
-|---|---|---|
-| Hagelsturm | Türkis II, Mondstein III, Citrin III, Zirkon III | Große Explosion, verlangsamt, stark gegen Flieger |
-| Nachtranke | Tansanit II, Peridot III, Onyx III, Türkis III | Giftige Geschosse auf 5 Ziele, bricht Rüstung |
+| Fusionsturm | Zutaten | Ausrichtung | Wirkung |
+|---|---|---|---|
+| Hagelsturm | Türkis II, Mondstein III, Citrin III, Zirkon III | Flugabwehr | Große Explosion, verlangsamt, stark gegen Flieger |
+| Nachtranke | Tansanit II, Peridot III, Onyx III, Türkis III | Flächenschaden | Giftige Geschosse auf 5 Ziele, bricht Rüstung |
 
 ### Fusionen aus 5 Edelsteinen
 
-| Fusionsturm | Zutaten | Wirkung |
-|---|---|---|
-| Sternenprisma | Tansanit III, Mondstein IV, Zirkon IV, Citrin V, Onyx V | Strahl bis ×5, löscht Rüstung, Frost-Aura |
-| Seelenfrost | Peridot IV, Türkis IV, Onyx IV, Mondstein V, Tansanit V | Welle auf alle im Umkreis: frisst 3 % Lebenskraft, vergiftet, bremst |
-| Himmelszorn | Citrin IV, Tansanit IV, Peridot V, Zirkon V, Türkis V | Kettenblitz auf 9 Ziele, kritisch, betäubt, wirft zurück |
+| Fusionsturm | Zutaten | Ausrichtung | Wirkung |
+|---|---|---|---|
+| Sternenprisma | Tansanit III, Mondstein IV, Zirkon IV, Citrin V, Onyx V | Kolossjäger | Strahl bis ×5, stark gegen Kolosse, löscht Rüstung, Frost-Aura |
+| Seelenfrost | Peridot IV, Türkis IV, Onyx IV, Mondstein V, Tansanit V | Flächenschaden | Welle auf alle im Umkreis: frisst 2 % Lebenskraft, vergiftet, bremst |
+| Himmelszorn | Citrin IV, Tansanit IV, Peridot V, Zirkon V, Türkis V | Flugabwehr | Kettenblitz auf 9 Ziele, stark gegen Flieger, kritisch, betäubt, wirft zurück |
 
 ### Meisterstücke
 
-Zwei bestimmte Fusionstürme ergeben ein Meisterstück, ganz ohne weiteren Edelstein. Wähle einen der beiden aus und tippe auf **Fusion**. Er wird zum Meisterstück, der andere zu Fels. Meisterstücke tragen einen goldenen Ring und werden mit Gold ausgebaut: 400, 800, 1.200 und 1.600 Gold.
+Zwei bestimmte Fusionstürme ergeben ein Meisterstück, ganz ohne weiteren Edelstein. Wähle einen der beiden aus und tippe auf **Fusion**. Er wird zum Meisterstück, der andere zu Fels. Meisterstücke tragen einen goldenen Ring.
 
-| Meisterstück | Zutaten | Wirkung |
-|---|---|---|
-| Juwelenherz | Giftfunke, Eisfacette | Kettenblitz auf 6 Ziele, kritisch, vergiftet, bremst |
-| Schattenkrone | Schattengift, Mondklinge | Drei Ziele, kritisch, giftig, bricht Rüstung |
-| Gewitterkrone | Hagelsturm, Nachtranke | Explosive Geschosse auf 3 Ziele, giftig, bremst |
-| Polarlicht | Sternenprisma, Seelenfrost | Strahl bis ×7, löscht Rüstung, eisige Aura |
-| Sturmherz | Himmelszorn, Hagelsturm | Kettenblitz auf 11 Ziele, betäubt, wirft zurück, stark gegen Flieger |
-| Pestkrone | Nachtranke, Schattengift | Giftige Geschosse auf 8 Ziele, bricht viel Rüstung |
+| Meisterstück | Zutaten | Ausrichtung | Wirkung |
+|---|---|---|---|
+| Juwelenherz | Giftfunke, Eisfacette | Flugabwehr | Kettenblitz auf 6 Ziele, stark gegen Flieger, kritisch, vergiftet, bremst |
+| Schattenkrone | Schattengift, Mondklinge | Flächenschaden | Giftige Geschosse auf 6 Ziele, kritisch, bricht Rüstung |
+| Gewitterkrone | Hagelsturm, Nachtranke | Flächenschaden | Explosive Geschosse auf 3 Ziele, giftig, bremst |
+| Polarlicht | Sternenprisma, Seelenfrost | Kolossjäger | Strahl bis ×7, stark gegen Kolosse, löscht Rüstung, eisige Aura |
+| Sturmherz | Himmelszorn, Hagelsturm | Flugabwehr | Kettenblitz auf 11 Ziele, betäubt, wirft zurück, stark gegen Flieger |
+| Pestkrone | Nachtranke, Schattengift | Flächenschaden | Giftige Geschosse auf 8 Ziele, bricht viel Rüstung |
+| Kolossbrecher | Eisfacette, Mondklinge | Kolossjäger | Schwerer Schlag auf ein Ziel, dreifach gegen Kolosse, kritisch, bricht viel Rüstung, markiert |
 
 ### Großmeisterstücke
 
-Zwei Meisterstücke ergeben ein Großmeisterstück, die stärksten Türme im Spiel. Sie tragen einen zweiten, gestrichelten Ring. Ausgebaut werden sie mit Gold: 800, 1.600, 2.400 und 3.200.
+Zwei Meisterstücke ergeben ein Großmeisterstück, die stärksten Türme im Spiel. Sie tragen einen zweiten, gestrichelten Ring.
 
-| Großmeisterstück | Zutaten | Wirkung |
-|---|---|---|
-| Juwelenkaiser | Juwelenherz, Schattenkrone | Kettenblitz auf 8 Ziele, kritisch, giftig, bricht Rüstung, bremst |
-| Weltenstein | Gewitterkrone, Polarlicht | Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein |
+| Großmeisterstück | Zutaten | Ausrichtung | Wirkung |
+|---|---|---|---|
+| Juwelenkaiser | Juwelenherz, Schattenkrone | Flugabwehr | Kettenblitz auf 8 Ziele, stark gegen Flieger, kritisch, giftig, bricht Rüstung, bremst |
+| Weltenstein | Gewitterkrone, Polarlicht | Flächenschaden | Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein |
+| Titanenklinge | Kolossbrecher, Polarlicht | Kolossjäger | Der stärkste Schlag im Spiel auf ein Ziel, gewaltig gegen Kolosse, kritisch, bricht Rüstung, bremst |
 
 ## Gold
 
@@ -190,7 +213,7 @@ Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr, und für jed
 
 - **Schürfstufe:** bessere Edelsteine beim Setzen (Tabelle unten)
 - **Veredeln** ab Welle 20: einen Edelstein eine Stufe anheben
-- **Ausbaustufen 4 und 5** der Fusionstürme sowie alle Ausbaustufen der Meisterstücke
+- **Ausbau:** Stufe IV und V der Fusionstürme sowie alle Stufen der Meisterstücke und Großmeisterstücke
 - **Versetzen:** Einen vorhandenen Edelstein oder Fusionsturm auf ein anderes freies Feld setzen, zwischen den Wellen. Das erste Versetzen kostet 200 Gold, danach verdoppelt sich der Preis jedes Mal: 400, 800, 1.600 und so weiter. Stein antippen, im Fenster **Versetzen** wählen, dann zweimal auf das Zielfeld tippen. **Abbrechen** oder ein Tipp auf den Edelstein selbst bricht ab.
 
 | Schürfstufe | Kosten | I | II | III | IV | V | VI |
@@ -236,7 +259,7 @@ Höhere Schürfstufen bringen zwei weitere Vorteile. Beide gelten je gesetztem E
 | Jungkoloss | Nur in gemischten Endlos-Wellen. Kleinerer Boss, kostet 3 Leben |
 | Prüfkoloss | Nur im Schadenstest. Unverwundbar, läuft einmal durchs ganze Labyrinth |
 
-Ab Welle 16 tragen alle Gegner nach und nach etwas mehr Rüstung. Ab Welle 41 sind die Wellen größer, in Welle 50 kommen zwei Kolosse.
+Ab Welle 16 tragen alle Gegner nach und nach etwas mehr Rüstung. Ab Welle 41 sind die Wellen größer, in Welle 50 kommen zwei Kolosse. Ab Welle 21 werden alle Gegner außer Kolossen nach und nach zäher, in Welle 50 haben sie gut ein Drittel mehr Lebenskraft.
 
 ### Abwechslung in den Wellen
 
@@ -295,6 +318,7 @@ Das Spiel speichert vor jeder Welle auf dem Gerät. Schließt du die App währen
 - In der **Mitte des Feldes** kreuzen sich die Wege von 1 nach 2 und von 3 nach 4. Die Gegner kommen dort zweimal vorbei, Edelsteine in der Mitte arbeiten doppelt.
 - Baue das Labyrinth so, dass der Weg in Schleifen an deinen stärksten Türmen vorbeiführt. Für den Schadenstest zählt jede zusätzliche Schleife.
 - Die Motten fliegen genau die geraden Linien zwischen den Wegpunkten. Lass dort ein paar Edelsteine in Reichweite stehen.
+- Baue von allen drei Ausrichtungen etwas. Der **Kolossbrecher** (Eisfacette und Mondklinge) ist der früheste starke Kolossjäger, seine sechs Edelsteine haben nur Stufe I und II.
 - Peridot ist das Mittel gegen Kolosse und Zähe, Zirkon und Onyx gegen Panzerkäfer, Citrin gegen Milbenschwärme, Türkis gegen Motten.
 - Baue zuerst verschiedene Fusionen. Jeder Edelstein passt nur in ein Rezept, und Meisterstücke brauchen zwei bestimmte Fusionstürme.
 - Früh in die Schürfstufe zu investieren lohnt sich. Später ist Gold gut angelegt in Veredeln, Ausbaustufen und einzelnen, gezielten Versetzungen.
