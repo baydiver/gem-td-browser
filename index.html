@@ -89,8 +89,8 @@ button:disabled{opacity:.45}
 kbd{display:none;font:700 12px/1 "Alegreya Sans",sans-serif;border:1px solid currentColor;border-radius:4px;padding:2px 5px;margin-left:6px;opacity:.7}
 @media(hover:hover) and (pointer:fine){kbd{display:inline}}
 .slots{display:flex;gap:4px;flex:none}
-.spd{display:flex;flex-wrap:wrap;gap:4px}
-.spd button{padding:0 10px;min-width:44px}
+.spd{display:grid;grid-template-columns:repeat(4,minmax(44px,76px));gap:4px;flex:1 1 100%}
+.spd button{padding:0 4px}
 .slot{position:relative;width:36px;height:36px;min-height:36px;border-radius:9px;border:1px dashed var(--line);display:grid;place-items:center;padding:0;background:transparent}
 .slot.full{border:1px solid var(--line);background:var(--bg)}
 .slot.on{border:2px solid var(--acc)}
@@ -365,7 +365,7 @@ const MINECOST=[20,40,70,100,140,180,230,300,400,550,750,1000,1400,2000];
    ab Stufe 5 kommen Zutaten der Stufen I bis III zusätzlich gezielt (in %). */
 const DROPFROM=9,DROP=[2,3,4,6,8,10,12],AIMFROM=5,AIM=[6,8,10,12,14,16,18,20,22,23,24];
 const dropPct=m=>m<DROPFROM?0:DROP[Math.min(DROP.length-1,m-DROPFROM)],aimPct=m=>m<AIMFROM?0:AIM[Math.min(AIM.length-1,m-AIMFROM)];
-const SPEEDS=[1,2,4,8,16,32];
+const SPEEDS=[1,2,4,8,16,32,64,128];
 
 /* ===== Zustand ===== */
 let S=null,CHK=null,TI=new Map(),E=[],P=[],F=[],W=null,R={},sel=null;
@@ -1441,7 +1441,8 @@ addEventListener('appinstalled',()=>{installEvt=null;toast('Kristallwacht ist in
 let last=performance.now();
 function frame(now){
  const dt=Math.min(.1,(now-last)/1000);last=now;
- if(!ovOpen&&!paused){RT+=dt;if(S.phase==='wave'&&W){const h=STEP,cap=200;acc+=dt*speed;let n=0;while(acc>=h&&n<cap&&S.phase==='wave'&&W){update(h);acc-=h;n++}if(n>=cap)acc=0}updFx(dt*(S.phase==='wave'?speed:1))}
+ if(!ovOpen&&!paused){RT+=dt;if(S.phase==='wave'&&W){/* Immer gleich kleine Schritte, damit jedes Tempo gleich ausgeht. Schafft das Gerät sie nicht in 30 ms je Bild, läuft es langsamer statt zu ruckeln. */
+  const h=STEP,t0=performance.now();acc+=dt*speed;let n=0;while(acc>=h&&S.phase==='wave'&&W){update(h);acc-=h;if(++n%8===0&&performance.now()-t0>30){acc=0;break}}}updFx(dt*(S.phase==='wave'?speed:1))}
  draw();placeOverlays();if(now-uiT>200){uiT=now;tickUI(false)}
  requestAnimationFrame(frame);
 }

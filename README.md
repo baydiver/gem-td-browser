@@ -263,7 +263,7 @@ Das Spielfeld nimmt den ganzen Bildschirm ein, drumherum gibt es keine Leisten.
 
 - **Oben links** stehen Welle und Leben, **oben rechts** Gold und Schürfstufe. **Unten** steht, was gerade zu tun ist, etwa „Edelstein 3 von 5“ oder „Welle 12 läuft · 7 von 14 übrig“.
 - **Der Knopf auf der Quelle** öffnet das Menü. Ist die nächste Welle bereit, heißt er **Start** und pulsiert, sonst **Menü**. Ist die Quelle beim Zoomen aus dem Bild, bleibt er oben in der Mitte sichtbar.
-- **Das Menü** zeigt Welle, Leben, Gold und Schürfstufe groß an, darunter **Welle starten**, das Tempo (1×, 2×, 4×, 8×, 16× oder 32×), **Pause** und **Zoom 1×**. Fünf Reiter führen weiter:
+- **Das Menü** zeigt Welle, Leben, Gold und Schürfstufe groß an, darunter **Welle starten**, das Tempo (1×, 2×, 4×, 8×, 16×, 32×, 64× oder 128×; ist das Handy dafür zu langsam, läuft es so schnell es kann), **Pause** und **Zoom 1×**. Fünf Reiter führen weiter:
   - **Edelstein:** Werte, Wirkung, Rezept und Bilanz des ausgewählten Steins
   - **Rezepte:** das Rezeptbuch, ein grüner Punkt zeigt eine bereite Fusion
   - **Schürfen:** Wahrscheinlichkeiten und Ausbau der Schürfstufe
