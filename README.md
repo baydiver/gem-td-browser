@@ -184,6 +184,18 @@ Zwei Meisterstücke ergeben ein Großmeisterstück, die stärksten Türme im Spi
 | Juwelenkaiser | Juwelenherz, Schattenkrone | Kettenblitz auf 8 Ziele, kritisch, giftig, bricht Rüstung, bremst |
 | Weltenstein | Gewitterkrone, Polarlicht | Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein |
 
+## Splitter
+
+Im Endlos-Modus lassen deine Fusionstürme ab Welle 51 Felsen mitschießen. So feuert das ganze Labyrinth und nicht nur die Ecke mit den stärksten Türmen.
+
+- Ein Splitter schießt mit **20 % des Schadens und der Wirkung** seines Turms und mit etwas kleinerer Reichweite. Baust du den Turm aus, werden seine Splitter mit stärker. Tempo- und Schadensauren gibt er nicht weiter.
+- Eine Fusion versorgt **1** Fels, ein Meisterstück **3**, ein Großmeisterstück **6**.
+- Zwischen zwei Splittern müssen mindestens **4 Felder** Abstand liegen.
+- Setzen und lösen kostet nichts und geht zwischen den Wellen, so oft du willst.
+- Verbindest du zwei Türme, gehen ihre Splitter auf den neuen Turm über. Kann er nicht alle versorgen, werden die überzähligen wieder zu Fels.
+
+**So geht es:** Turm antippen, **Splitter setzen** wählen, dann nacheinander Felsen antippen. Grüne Punkte zeigen, wo es geht: je größer der Punkt, desto mehr Weg liegt in Reichweite. Ein Tipp auf einen gesetzten Splitter löst ihn wieder, **Fertig** oben beendet das Setzen. Du kannst auch einen Fels antippen und dort den Turm auswählen. Die Bilanz des Turms zeigt, wie viel Schaden seine Splitter gemacht haben.
+
 ## Gold
 
 Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr, und für jede überstandene Welle 8 Gold plus die Wellennummer. Ausgeben kannst du es für:
@@ -210,16 +222,19 @@ Gold gibt es für jeden besiegten Gegner, in späteren Wellen mehr, und für jed
 | 13 | 1.000 Gold | 3 % | 7 % | 18 % | 33 % | 26 % | 13 % |
 | 14 | 1.400 Gold | 2 % | 6 % | 15 % | 31 % | 29 % | 17 % |
 | 15 | 2.000 Gold | 2 % | 5 % | 12 % | 28 % | 31 % | 22 % |
+| 16 | 10.000 Gold | 2 % | 4 % | 9 % | 26 % | 33 % | 26 % |
+| 17 | 12.000 Gold | 2 % | 3 % | 7 % | 23 % | 35 % | 30 % |
+| 18 | 15.000 Gold | 2 % | 3 % | 5 % | 20 % | 36 % | 34 % |
 
-Höhere Schürfstufen bringen zwei weitere Vorteile. Beide gelten je gesetztem Edelstein, die Tabelle oben gilt für alle übrigen Steine:
+Höhere Schürfstufen bringen zwei weitere Vorteile. Die gezielte Zutat gilt je gesetztem Edelstein, der fertige Fusionsturm je Runde. Die Tabelle oben gilt für alle übrigen Steine:
 
-| Schürfstufe | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Gezielte Zutat | 6 % | 8 % | 10 % | 12 % | 14 % | 16 % | 18 % | 20 % | 22 % | 23 % | 24 % |
-| Fertiger Fusionsturm | | | | | 2 % | 3 % | 4 % | 6 % | 8 % | 10 % | 12 % |
+| Schürfstufe | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gezielte Zutat | 6 % | 8 % | 10 % | 12 % | 14 % | 16 % | 18 % | 20 % | 22 % | 23 % | 24 % | 24 % | 24 % | 24 % |
+| Fertiger Fusionsturm | | | | | 10 % | 14 % | 18 % | 27 % | 34 % | 41 % | 47 % | 60 % | 74 % | sicher |
 
 - **Gezielte Zutat:** Es kommt sicher ein Edelstein der Stufe I bis III, Stufe I am häufigsten. So bleiben kleine Fusionen auch spät im Spiel möglich. Zutaten für Fusionen, die du noch nicht gebaut hast oder noch für ein Meisterstück brauchst, kommen dreimal so oft wie die übrigen. Zutaten, die noch nicht auf dem Feld stehen, kommen doppelt so oft.
-- **Fertiger Fusionsturm:** Statt eines Edelsteins liegt gleich Giftfunke, Eisfacette, Schattengift oder Mondklinge da, doppelt so oft eine, die dir noch fehlt. Behalten musst du ihn wie jeden anderen Stein.
+- **Fertiger Fusionsturm:** Statt eines Edelsteins liegt gleich Giftfunke, Eisfacette, Schattengift oder Mondklinge da, doppelt so oft eine, die dir noch fehlt. Mehr als einer je Runde kommt nicht. Behalten musst du ihn wie jeden anderen Stein.
 
 ## Gegner
 
@@ -270,7 +285,7 @@ Das Spielfeld nimmt den ganzen Bildschirm ein, drumherum gibt es keine Leisten.
   - **Welle:** die nächste Welle oder das Finale
   - **Spiel:** Spielregeln, Bestenliste, Installieren, Vollbild, Vibration, Neues Spiel
 - **Die fünf neuen Steine** einer Runde wählst du in der Auswahlkarte, siehe oben.
-- **Ein Edelstein, Turm oder Fels auf dem Feld**, den du antippst, zeigt seine Aktionen in einem kleinen Fenster direkt daneben: Verschmelzen, Fusion, Ausbauen, Veredeln, Versetzen, Fels entfernen und **Details**. Ein Tipp aufs freie Feld schließt es.
+- **Ein Edelstein, Turm oder Fels auf dem Feld**, den du antippst, zeigt seine Aktionen in einem kleinen Fenster direkt daneben: Verschmelzen, Fusion, Ausbauen, Veredeln, Versetzen, Splitter setzen, Fels entfernen und **Details**. Ein Tipp aufs freie Feld schließt es.
 
 **Zoomen:** Mit zwei Fingern auseinanderziehen vergrößert das Spielfeld bis zum Vierfachen, zusammenziehen verkleinert es. Im vergrößerten Feld verschiebst du die Ansicht mit einem Finger. **Zoom 1×** im Menü setzt die Ansicht zurück. Am Computer geht es mit dem Mausrad.
 
@@ -297,6 +312,7 @@ Das Spiel speichert vor jeder Welle auf dem Gerät. Schließt du die App währen
 - Die Motten fliegen genau die geraden Linien zwischen den Wegpunkten. Lass dort ein paar Edelsteine in Reichweite stehen.
 - Peridot ist das Mittel gegen Kolosse und Zähe, Zirkon und Onyx gegen Panzerkäfer, Citrin gegen Milbenschwärme, Türkis gegen Motten.
 - Baue zuerst verschiedene Fusionen. Jeder Edelstein passt nur in ein Rezept, und Meisterstücke brauchen zwei bestimmte Fusionstürme.
+- Im Endlos-Modus zählt ab Welle 51 jede Ecke: Verteile die **Splitter** auf Stellen, an denen der Weg oft vorbeiführt.
 - Früh in die Schürfstufe zu investieren lohnt sich. Später ist Gold gut angelegt in Veredeln, Ausbaustufen und einzelnen, gezielten Versetzungen.
 
 ## Dateien
