@@ -72,7 +72,7 @@ Fels und Edelsteine blockieren das Feld, sie sind deine Mauern. Solange nichts i
 
 ## Edelsteine
 
-Es gibt sieben Sorten. Die Werte gelten für Stufe I.
+Es gibt sieben Sorten, im Endlos-Modus ab Schürfstufe 10 neun. Die Werte gelten für Stufe I.
 
 | Edelstein | Schaden | Angriffe je s | Reichweite | Besonderheit |
 |---|---|---|---|---|
@@ -83,6 +83,8 @@ Es gibt sieben Sorten. Die Werte gelten für Stufe I.
 | Tansanit | 6 | 1,25 | 2,8 | Markiert Ziele (sie nehmen mehr Schaden) und macht die 8 Nachbarfelder schneller |
 | Onyx | 9 | 1,00 | 3,2 | Bricht Rüstung: jeder Treffer senkt sie für 4 s, bis −30 %. Unter null nimmt der Gegner Zusatzschaden |
 | Türkis | 5 | 2,00 | 3,2 | Sehr schnell, doppelter Schaden gegen Flieger, wirft Gegner manchmal zurück |
+| Granat (Endlos) | 10 | 0,83 | 3,1 | Explosion: trifft auch Gegner rund um das Ziel mit 60 % Schaden, der Radius wächst je Stufe |
+| Turmalin (Endlos) | 6 | 1,00 | 3,3 | Schießt auf 2 Ziele gleichzeitig, ab Stufe III auf 3, ab Stufe V auf 4 |
 
 ### Stufen
 
@@ -126,7 +128,7 @@ Der Treffer selbst macht sofort Schaden. Dazu kommt Gift, das **jede Sekunde** w
 
 Stehen alle Zutaten eines Rezepts auf dem Feld, wählst du eine davon und tippst auf **Fusion**. Der gewählte Edelstein wird zum Fusionsturm, die übrigen Zutaten werden zu Fels.
 
-Es gibt Fusionen aus **3, 4 und 5 Edelsteinen**. **Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept:** Sieben Sorten mal fünf Stufen ergeben 35 Edelsteine, und die neun Rezepte verwenden jeden davon genau einmal. Edelsteine der Stufe VI stecken in keinem Rezept. Sie sind für sich stark und dienen zum Ausbau.
+Es gibt Fusionen aus **3, 4 und 5 Edelsteinen**. **Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept:** Sieben Sorten mal fünf Stufen ergeben 35 Edelsteine, und die neun Rezepte verwenden jeden davon genau einmal. Granat und Turmalin haben eigene Rezepte (siehe unten), auch dort steckt jeder Stein in genau einem. Edelsteine der Stufe VI stecken in keinem Rezept. Sie sind für sich stark und dienen zum Ausbau.
 
 - **Pro Runde kommt nur ein Stein dazu.** Neue Steine lassen sich nicht mit Steinen auf dem Feld mischen. Fehlt dir noch einer, behältst du ihn und fusionierst danach vom Feld aus, auch noch vor der Welle.
 - **Sofort in der Auswahl** geht eine Fusion nur, wenn alle Zutaten in derselben Runde gekommen sind. Sie zählt dann als deine Wahl für diese Runde.
@@ -184,6 +186,36 @@ Zwei Meisterstücke ergeben ein Großmeisterstück, die stärksten Türme im Spi
 | Juwelenkaiser | Juwelenherz, Schattenkrone | Kettenblitz auf 8 Ziele, kritisch, giftig, bricht Rüstung, bremst |
 | Weltenstein | Gewitterkrone, Polarlicht | Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein |
 
+### Granat und Turmalin im Endlos-Modus
+
+Ab **Schürfstufe 10** kommen im Endlos-Modus zwei weitere Sorten dazu, mit drei Fusionen, sechs Meisterstücken und vier Großmeisterstücken. In der Kampagne gibt es sie nicht. Vorher ändert sich nichts, das Rezeptbuch zeigt die neuen Rezepte erst ab dieser Stufe.
+
+| Fusionsturm | Zutaten | Wirkung |
+|---|---|---|
+| Funkenrose | Granat I, Turmalin I, Turmalin II | Explosive Geschosse auf 2 Ziele, kritisch |
+| Feuerdorn | Granat II, Turmalin III, Granat III | Große Explosion, setzt in Brand |
+| Drachenauge | Granat IV, Turmalin IV, Turmalin V, Granat V | Explosive Geschosse auf 3 Ziele, kritisch, setzt in Brand |
+
+| Meisterstück | Zutaten | Wirkung |
+|---|---|---|
+| Giftrose | Funkenrose, Giftfunke | Giftige Explosionen auf 3 Ziele, bremst |
+| Frostrose | Funkenrose, Eisfacette | Schießt auf 5 Ziele, kritisch, bremst stark und markiert |
+| Blutmond | Feuerdorn, Mondklinge | Große Explosion, sehr kritisch, bricht Rüstung, setzt in Brand |
+| Sonnenwende | Feuerdorn, Seelenfrost | Feuerwelle auf alle im Umkreis: frisst 3 % Lebenskraft, setzt in Brand, bremst |
+| Drachenzorn | Drachenauge, Himmelszorn | Kettenblitz auf 9 Ziele, kritisch, betäubt, setzt in Brand |
+| Sonnenkrone | Drachenauge, Sternenprisma | Strahl bis ×7, schwächt die Rüstung aller Gegner im Umkreis |
+
+| Großmeisterstück | Zutaten | Wirkung |
+|---|---|---|
+| Blutrose | Giftrose, Blutmond | Giftige Explosionen auf 5 Ziele, sehr kritisch, bricht Rüstung, setzt in Brand |
+| Eisgruft | Pestkrone, Frostrose | Giftige Geschosse auf 9 Ziele, kritisch, bremst stark, markiert, bricht Rüstung |
+| Feuersturm | Sturmherz, Sonnenwende | Kettenblitz auf 13 Ziele, betäubt, wirft zurück, setzt in Brand, stark gegen Flieger |
+| Drachensonne | Drachenzorn, Sonnenkrone | Gewaltige Explosionen auf 5 Ziele, kritisch, setzt in Brand, schwächt die Rüstung aller Gegner im Umkreis |
+
+Damit steckt im Endlos-Modus jede Fusion in genau zwei Meisterstücken und jedes Meisterstück in genau einem Großmeisterstück. Es gibt also keine Sackgassen mehr.
+
+**Brand** schadet 3 Sekunden lang und ignoriert Rüstung. Er stapelt sich nicht: Es zählt immer der stärkste, ein gleich starker Treffer frischt ihn auf.
+
 ## Splitter
 
 Im Endlos-Modus lassen deine Fusionstürme ab Welle 51 Felsen mitschießen. So feuert das ganze Labyrinth und nicht nur die Ecke mit den stärksten Türmen.
@@ -234,7 +266,7 @@ Höhere Schürfstufen bringen zwei weitere Vorteile. Die gezielte Zutat gilt je 
 | Fertiger Fusionsturm | | | | | 10 % | 14 % | 18 % | 27 % | 34 % | 41 % | 47 % | 60 % | 74 % | sicher |
 
 - **Gezielte Zutat:** Es kommt sicher ein Edelstein der Stufe I bis III, Stufe I am häufigsten. So bleiben kleine Fusionen auch spät im Spiel möglich. Zutaten für Fusionen, die du noch nicht gebaut hast oder noch für ein Meisterstück brauchst, kommen dreimal so oft wie die übrigen. Zutaten, die noch nicht auf dem Feld stehen, kommen doppelt so oft.
-- **Fertiger Fusionsturm:** Statt eines Edelsteins liegt gleich Giftfunke, Eisfacette, Schattengift oder Mondklinge da, doppelt so oft eine, die dir noch fehlt. Mehr als einer je Runde kommt nicht. Behalten musst du ihn wie jeden anderen Stein.
+- **Fertiger Fusionsturm:** Statt eines Edelsteins liegt gleich Giftfunke, Eisfacette, Schattengift oder Mondklinge da, im Endlos-Modus ab Schürfstufe 10 auch Funkenrose oder Feuerdorn, doppelt so oft eine, die dir noch fehlt. Mehr als einer je Runde kommt nicht. Behalten musst du ihn wie jeden anderen Stein.
 
 ## Gegner
 

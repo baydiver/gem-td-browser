@@ -261,7 +261,7 @@ button.fav[aria-pressed=true] .star{fill:var(--fav);stroke:var(--favink)}
    <li>Fels und Edelsteine versperren den Weg. Die Gegner kommen aus der Quelle oben, laufen über die Wegpunkte 1 bis 4 und verlassen das Feld durch das Tor unten. Quelle und Tor liegen außerhalb des Spielfelds und lassen sich nicht zubauen. Solange nichts im Weg steht, gehen sie geradeaus, sonst nehmen sie den kürzesten Umweg. Beim ersten Antippen zeigt eine gestrichelte Linie, wie der Weg danach verläuft. Ganz zumauern lässt sich der Weg nicht.</li>
    <li>Zwei gleiche Edelsteine derselben Runde <b>verschmelzen</b> zu einer Stufe höher, vier gleiche sogar zu zwei Stufen höher. Auch zwei gleiche Edelsteine, die schon auf dem Feld stehen, kannst du jederzeit verschmelzen.</li>
    <li>Drei, vier oder fünf bestimmte Edelsteine ergeben eine <b>Fusion</b>, das Rezeptbuch zeigt welche. Jeder Edelstein von Stufe I bis V steckt in genau einem Rezept. Fusionstürme baust du zweimal mit einem passenden höheren Edelstein aus und danach zweimal mit Gold. Zwei bestimmte Fusionstürme ergeben ein <b>Meisterstück</b>. Neue Steine zählen erst dazu, wenn du sie behalten hast. Sofort fusionieren kannst du nur, wenn alle Zutaten in derselben Runde gekommen sind. Die Marke an den neuen Edelsteinen, etwa 2/3, zeigt, wie viele Zutaten du hättest, wenn du ihn behältst. Grün heißt: damit ist alles da, grau: diese Fusion hast du schon gebaut. Ein ↑ zeigt einen gleichen Edelstein, mit dem er zur nächsten Stufe verschmelzen kann, ausgefüllt in derselben Runde, umrandet auf dem Feld. Die Details jedes Edelsteins listen seine Rezepte auf.</li>
-   <li>Gold gibt es für jeden besiegten Gegner und jede überstandene Welle. Damit erhöhst du die <b>Schürfstufe</b> für bessere Edelsteine, bis Stufe VI. Ab Schürfstufe 5 kommen dabei gezielt niedrige Zutaten, vor allem für Fusionen, die dir noch fehlen, und ab Stufe 9 liegt manchmal gleich ein fertiger Fusionsturm da, auf Stufe 18 in jeder Runde. Ab Welle 20 kannst du Edelsteine für Gold <b>veredeln</b>, also eine Stufe anheben. Fels kannst du zwischen den Wellen kostenlos entfernen, oder du setzt beim Setzen einen der fünf Edelsteine direkt darauf: Fels antippen, dann <b>Edelstein setzen</b>. Edelsteine lassen sich gegen Gold <b>versetzen</b>: 200 Gold, danach jedes Mal doppelt so viel.</li>
+   <li>Gold gibt es für jeden besiegten Gegner und jede überstandene Welle. Damit erhöhst du die <b>Schürfstufe</b> für bessere Edelsteine, bis Stufe VI. Ab Schürfstufe 5 kommen dabei gezielt niedrige Zutaten, vor allem für Fusionen, die dir noch fehlen, und ab Stufe 9 liegt manchmal gleich ein fertiger Fusionsturm da, auf Stufe 18 in jeder Runde. Im Endlos-Modus kommen ab Schürfstufe 10 zwei neue Sorten dazu, <b>Granat</b> und <b>Turmalin</b>, mit 13 weiteren Rezepten. Ab Welle 20 kannst du Edelsteine für Gold <b>veredeln</b>, also eine Stufe anheben. Fels kannst du zwischen den Wellen kostenlos entfernen, oder du setzt beim Setzen einen der fünf Edelsteine direkt darauf: Fels antippen, dann <b>Edelstein setzen</b>. Edelsteine lassen sich gegen Gold <b>versetzen</b>: 200 Gold, danach jedes Mal doppelt so viel.</li>
    <li>Im Endlos-Modus gibt es ab Welle 51 <b>Splitter</b>: Fusionen und Meisterstücke lassen Felsen mitschießen, kostenlos und zwischen den Wellen. Turm antippen, <b>Splitter setzen</b> wählen, dann Felsen antippen. Eine Fusion versorgt 1 Fels, ein Meisterstück 3, ein Großmeisterstück 6. Zwischen zwei Splittern müssen mindestens 4 Felder liegen, deshalb lohnt sich ein langes Labyrinth.</li>
   </ol>
   <p class="keys">Alle Menüs öffnest du über den Knopf auf der Quelle oben am Feld. Tippst du einen Edelstein auf dem Feld an, erscheinen seine Aktionen direkt daneben. Zoomen: mit zwei Fingern auseinanderziehen, mit einem Finger verschiebst du das vergrößerte Feld. Der Spielstand wird vor jeder Welle gespeichert, und wechselst du die App, pausiert das Spiel.</p>
@@ -299,9 +299,12 @@ const TYPES={
  quarz:{n:'Zirkon',c:'#e6eaee',hi:'#ffffff',lo:'#7f8994',dmg:14,cd:1.4,rng:3.6},
  echo:{n:'Tansanit',c:'#6d5bd8',hi:'#d9d1ff',lo:'#2f2478',dmg:6,cd:.8,rng:2.8},
  schatten:{n:'Onyx',c:'#3b3640',hi:'#b4adc0',lo:'#141216',dmg:9,cd:1,rng:3.2},
- wind:{n:'Türkis',c:'#22b0a0',hi:'#c4f7ef',lo:'#0c5850',dmg:5,cd:.5,rng:3.2}
+ wind:{n:'Türkis',c:'#22b0a0',hi:'#c4f7ef',lo:'#0c5850',dmg:5,cd:.5,rng:3.2},
+ granat:{n:'Granat',c:'#c4243a',hi:'#ffb9ae',lo:'#560a18',dmg:10,cd:1.2,rng:3.1,x:1},
+ turmalin:{n:'Turmalin',c:'#ee6fb2',hi:'#ffe0f0',lo:'#74204f',dmg:6,cd:1,rng:3.3,x:1}
 };
-const TKEYS=Object.keys(TYPES);
+/* Alles mit x:1 gibt es nur im Endlos-Modus ab dieser Schürfstufe. Kampagne und frühe Wellen bleiben davon unberührt. */
+const NEWFROM=10,ALLT=Object.keys(TYPES),BASET=ALLT.filter(k=>!TYPES[k].x);
 const SPECIALS={
  giftfunke:{n:'Giftfunke',c:'#b6d84a',c2:'#fff1b0',p:5,fx:'Kettenblitz, der vergiftet',parts:[['gift',1],['wind',1],['blitz',2]],
   s:{dmg:40,cd:.9,rng:3.4,mode:'chain',chain:3,fall:.85,poison:[1.5,.1]}},
@@ -311,10 +314,16 @@ const SPECIALS={
   s:{dmg:24,cd:1,rng:3.1,mode:'pulse',poison:[1.5,.1],shred:[.05,.2]}},
  mondklinge:{n:'Mondklinge',c:'#4a5470',c2:'#eaf7ff',p:4,fx:'Kritisch, bricht Rüstung, bremst',parts:[['frost',1],['schatten',2],['quarz',2]],
   s:{dmg:80,cd:1.4,rng:3.7,crit:[.25,3],shred:[.06,.25],slow:[.25,1.5]}},
+ funkenrose:{n:'Funkenrose',c:'#ff7fa8',c2:'#ffe0f0',p:5,x:1,fx:'Explosive Geschosse auf 2 Ziele, kritisch',parts:[['granat',1],['turmalin',1],['turmalin',2]],
+  s:{dmg:70,cd:1,rng:3.5,multi:2,splash:1,sp:.6,crit:[.2,3]}},
+ feuerdorn:{n:'Feuerdorn',c:'#e8502e',c2:'#ffd9a0',p:7,x:1,fx:'Große Explosion, setzt in Brand',parts:[['granat',2],['turmalin',3],['granat',3]],
+  s:{dmg:100,cd:1.2,rng:3.7,splash:1.3,sp:.8,burn:[45,3]}},
  hagel:{n:'Hagelsturm',c:'#9fdcf2',c2:'#fff1b0',p:12,fx:'Große Explosion, verlangsamt, stark gegen Flieger',parts:[['wind',2],['frost',3],['blitz',3],['quarz',3]],
   s:{dmg:220,cd:1,rng:4,splash:1.6,sp:1,slow:[.3,2],air:2}},
  nachtranke:{n:'Nachtranke',c:'#4f6b2e',c2:'#d9d1ff',p:9,fx:'Giftige Geschosse auf 5 Ziele, bricht Rüstung',parts:[['echo',2],['gift',3],['schatten',3],['wind',3]],
   s:{dmg:150,cd:1,rng:3.8,multi:5,poison:[5,.1],shred:[.08,.3]}},
+ drachenauge:{n:'Drachenauge',c:'#b5183c',c2:'#ffd23a',p:4,x:1,fx:'Explosive Geschosse auf 3 Ziele, kritisch, setzt in Brand',parts:[['granat',4],['turmalin',4],['turmalin',5],['granat',5]],
+  s:{dmg:800,cd:1,rng:4.3,multi:3,splash:1.2,sp:.7,crit:[.2,3],burn:[400,3]}},
  sternprisma:{n:'Sternenprisma',c:'#c8b8ff',c2:'#fff6c4',p:3,fx:'Strahl bis ×5, löscht Rüstung, Frost-Aura',parts:[['echo',3],['frost',4],['quarz',4],['blitz',5],['schatten',5]],
   s:{dmg:700,cd:0,rng:4.6,mode:'beam',ramp:.6,rampMax:5,shred:[.3,.3],aSlow:.2}},
  seelenfrost:{n:'Seelenfrost',c:'#7fd0e8',c2:'#6d5bd8',p:8,fx:'Welle auf alle im Umkreis: frisst 3 % Lebenskraft, vergiftet, bremst',parts:[['gift',4],['wind',4],['schatten',4],['frost',5],['echo',5]],
@@ -333,17 +342,39 @@ const SPECIALS={
   s:{dmg:2700,cd:.85,rng:4.8,mode:'chain',chain:10,fall:.93,stun:[.2,.6],push:[.2,1],air:2}},
  pestkrone:{n:'Pestkrone',c:'#7fa63a',c2:'#b4adc0',p:10,m:1,fx:'Giftige Geschosse auf 8 Ziele, bricht viel Rüstung',parts:[['@nachtranke'],['@schattengift']],
   s:{dmg:260,cd:.8,rng:4.4,multi:8,poison:[8,.1],shred:[.12,.4]}},
+ giftrose:{n:'Giftrose',c:'#d24f8e',c2:'#b6d84a',p:8,m:1,x:1,fx:'Giftige Explosionen auf 3 Ziele, bremst',parts:[['@funkenrose'],['@giftfunke']],
+  s:{dmg:110,cd:.9,rng:4,multi:3,splash:1.2,sp:.7,poison:[2.5,.1],slow:[.25,2]}},
+ frostrose:{n:'Frostrose',c:'#f2a9cf',c2:'#bfe3f7',p:9,m:1,x:1,fx:'Schießt auf 5 Ziele, kritisch, bremst stark und markiert',parts:[['@funkenrose'],['@eisfacette']],
+  s:{dmg:120,cd:.9,rng:4.1,multi:5,crit:[.2,3],slow:[.4,2],mark:[.2,3]}},
+ blutmond:{n:'Blutmond',c:'#a3122e',c2:'#eaf7ff',p:6,m:1,x:1,fx:'Große Explosion, sehr kritisch, bricht Rüstung, setzt in Brand',parts:[['@feuerdorn'],['@mondklinge']],
+  s:{dmg:330,cd:1.1,rng:4.1,splash:1.5,sp:.8,crit:[.3,3.5],shred:[.08,.3],burn:[150,3]}},
+ sonnenwende:{n:'Sonnenwende',c:'#ff9a3c',c2:'#7fd0e8',p:12,m:1,x:1,fx:'Feuerwelle auf alle im Umkreis: frisst 3 % Lebenskraft, setzt in Brand, bremst',parts:[['@feuerdorn'],['@seelenfrost']],
+  s:{dmg:1000,cd:1,rng:4.4,mode:'pulse',pct:.03,burn:[350,3],slow:[.35,2]}},
+ drachenzorn:{n:'Drachenzorn',c:'#e03030',c2:'#ffe14d',p:10,m:1,x:1,fx:'Kettenblitz auf 9 Ziele, kritisch, betäubt, setzt in Brand',parts:[['@drachenauge'],['@himmelszorn']],
+  s:{dmg:2300,cd:.9,rng:4.8,mode:'chain',chain:8,fall:.93,crit:[.25,3],stun:[.15,.5],burn:[900,3]}},
+ sonnenkrone:{n:'Sonnenkrone',c:'#ffb52e',c2:'#fff6c4',p:12,m:1,x:1,fx:'Strahl bis ×7, schwächt die Rüstung aller Gegner im Umkreis',parts:[['@drachenauge'],['@sternprisma']],
+  s:{dmg:1500,cd:0,rng:5,mode:'beam',ramp:.8,rampMax:7,shred:[.4,.4],aShred:.3}},
  kaiser:{n:'Juwelenkaiser',c:'#ff8fb0',c2:'#ffd56e',p:16,m:2,fx:'Kettenblitz auf 8 Ziele, kritisch, giftig, bricht Rüstung, bremst',parts:[['@juwelenherz'],['@skrone']],
   s:{dmg:420,cd:.7,rng:4.8,mode:'chain',chain:7,fall:.92,crit:[.3,3.5],poison:[10,.1],shred:[.12,.4],slow:[.35,2]}},
  weltenstein:{n:'Weltenstein',c:'#6d5bd8',c2:'#fff1b0',p:18,m:2,fx:'Gewaltige Explosionen auf 4 Ziele, kritisch, giftig, bricht Rüstung, friert ein',parts:[['@gkrone'],['@polarlicht']],
-  s:{dmg:4200,cd:1.2,rng:5.2,multi:4,splash:2.2,sp:1,crit:[.3,3],poison:[75,.1],shred:[.15,.4],slow:[.5,2.5],aSlow:.25}}
+  s:{dmg:4200,cd:1.2,rng:5.2,multi:4,splash:2.2,sp:1,crit:[.3,3],poison:[75,.1],shred:[.15,.4],slow:[.5,2.5],aSlow:.25}},
+ blutrose:{n:'Blutrose',c:'#c21848',c2:'#ffd56e',p:16,m:2,x:1,fx:'Giftige Explosionen auf 5 Ziele, sehr kritisch, bricht Rüstung, setzt in Brand',parts:[['@giftrose'],['@blutmond']],
+  s:{dmg:480,cd:.8,rng:4.8,multi:5,splash:1.4,sp:.8,crit:[.3,3.5],poison:[10,.1],shred:[.12,.4],slow:[.3,2],burn:[300,3]}},
+ eisgruft:{n:'Eisgruft',c:'#7fc4d8',c2:'#7fa63a',p:18,m:2,x:1,fx:'Giftige Geschosse auf 9 Ziele, kritisch, bremst stark, markiert, bricht Rüstung',parts:[['@pestkrone'],['@frostrose']],
+  s:{dmg:560,cd:.75,rng:4.9,multi:9,crit:[.25,3],poison:[14,.1],slow:[.45,2],mark:[.25,3],shred:[.12,.4]}},
+ feuersturm:{n:'Feuersturm',c:'#ff6a2e',c2:'#ffe14d',p:16,m:2,x:1,fx:'Kettenblitz auf 13 Ziele, betäubt, wirft zurück, setzt in Brand, stark gegen Flieger',parts:[['@sturmherz'],['@sonnenwende']],
+  s:{dmg:5200,cd:.8,rng:5.2,mode:'chain',chain:12,fall:.94,crit:[.2,3],stun:[.2,.6],push:[.15,1],air:2,burn:[3000,3],shred:[.1,.4]}},
+ drachensonne:{n:'Drachensonne',c:'#ff4a3a',c2:'#ffe9a0',p:18,m:2,x:1,fx:'Gewaltige Explosionen auf 5 Ziele, kritisch, setzt in Brand, schwächt die Rüstung aller Gegner im Umkreis',parts:[['@drachenzorn'],['@sonnenkrone']],
+  s:{dmg:7200,cd:1.1,rng:5.4,multi:5,splash:2,sp:1,crit:[.3,3],burn:[4000,3],stun:[.15,.5],aShred:.4}}
 };
 const isSp=p=>p[0][0]==='@';
 const partMatch=(p,o)=>isSp(p)?o.sp===p[0].slice(1):(!o.sp&&o.type===p[0]&&o.tier===p[1]);
 const partName=p=>isSp(p)?SPECIALS[p[0].slice(1)].n:TYPES[p[0]].n+' '+ROMAN[p[1]-1];
 const partCol=p=>isSp(p)?SPECIALS[p[0].slice(1)].c:TYPES[p[0]].c;
 const GROUPS=['','Fusionen aus 3 Edelsteinen','Fusionen aus 4 Edelsteinen','Fusionen aus 5 Edelsteinen','Meisterstücke','Großmeisterstücke'],grpOf=r=>r.m===2?5:r.m?4:r.parts.length-2;
-const RECIPES=Object.entries(SPECIALS).map(([id,v])=>({id,...v}));
+const RECIPES=Object.entries(SPECIALS).map(([id,v])=>({id,...v})).sort((a,b)=>grpOf(a)-grpOf(b)),BASER=RECIPES.filter(r=>!r.x);
+/* Sorten und Rezepte, die im laufenden Spiel gelten */
+const newOn=()=>!!S&&S.mode==='endlos'&&S.mine>=NEWFROM,recs=()=>newOn()?RECIPES:BASER,gemTypes=()=>newOn()?ALLT:BASET;
 const KINDS={
  lauf:{n:'Läufer',d:'Gewöhnliche Krabbler.',hp:1,spd:1,cnt:12,gap:.8,gold:1,r:.26,col:'#5a3360',sh:'bug'},
  flink:{n:'Flitzer',d:'Schnell, aber zerbrechlich.',hp:.6,spd:1.7,cnt:14,gap:.6,gold:1,r:.22,col:'#8f3342',sh:'dart'},
@@ -514,7 +545,6 @@ const GIFT=[1,2,3,5,8,14];
 function baseStats(t){
  const B=TYPES[t.type],k=t.tier,m=TM[k-1];
  const s={dmg:B.dmg*m,cd:B.cd,rng:B.rng+.12*(k-1),mode:'shot',col:B.c,col2:B.hi};
- if(t.type==='glut'){s.splash=1+.1*k;s.sp=.5}
  if(t.type==='frost')s.slow=[.2+.04*k,2];
  if(t.type==='gift')s.poison=[GIFT[k-1],.2];
  if(t.type==='blitz'){s.mode='chain';s.chain=2+Math.floor((k-1)/2);s.fall=.8}
@@ -522,7 +552,8 @@ function baseStats(t){
  if(t.type==='echo'){s.mark=[.08+.03*k,3];s.aSpd=.06+.04*k;s.aR=1.6}
  if(t.type==='schatten')s.shred=[.04+.01*k,.3];
  if(t.type==='wind'){s.air=2;s.push=[.08+.01*k,.7]}
- if(t.type==='dorn')s.multi=2+Math.floor((k-1)/2);
+ if(t.type==='granat'){s.splash=1+.1*k;s.sp=.6}
+ if(t.type==='turmalin')s.multi=2+Math.floor((k-1)/2);
  return s;
 }
 function rawStats(t){
@@ -578,15 +609,15 @@ function rollTier(){const o=ODDS[S.mine-1];let r=rnd()*100;for(let k=0;k<o.lengt
 
 /* Zieht den nächsten Edelstein: selten ein fertiger Fusionsturm, manchmal gezielt eine niedrige Zutat, sonst rein nach Schürfstufe. */
 function pickBy(L,w){let sum=0;for(const x of L)sum+=w(x);let r=rnd()*sum;for(const x of L){r-=w(x);if(r<0)return x}return L[L.length-1]}
-const SMALL=RECIPES.filter(r=>!r.m&&r.parts.length===3);
-const LOWPARTS=RECIPES.flatMap(r=>r.parts.filter(p=>!isSp(p)&&p[1]<=3).map(p=>({r,p})));
+const smallOf=()=>recs().filter(r=>!r.m&&r.parts.length===3);
+const lowParts=()=>recs().flatMap(r=>r.parts.filter(p=>!isSp(p)&&p[1]<=3).map(p=>({r,p})));
 function drawGemFor(){
  const a=aimPct(S.mine),k=S.placed.length,has=S.placed.some(id=>{const t=byId(id);return t&&t.sp}),d=has?0:dropPct(S.mine);
  const bon=!has&&hash(S.ws*19+S.wave*7919+3)*100<(BONUS[S.mine]||0)&&k>=Math.floor(hash(S.ws*23+S.wave*104729+5)*5);
  if(a){const r=rnd()*100;
-  if(r<d||bon){const R0=pickBy(SMALL,x=>wanted(x.id)?2:1),p=R0.parts[0];return{type:p[0],tier:p[1],sp:R0.id}}
-  if(r<d+a){const x=pickBy(LOWPARTS,({r:q,p})=>(wanted(q.id)?3:1)*(S.towers.some(o=>partMatch(p,o))?1:2)*(4-p[1]));return{type:x.p[0],tier:x.p[1],sp:null}}}
- return{type:TKEYS[Math.floor(rnd()*TKEYS.length)],tier:rollTier(),sp:null};
+  if(r<d||bon){const R0=pickBy(smallOf(),x=>wanted(x.id)?2:1),p=R0.parts[0];return{type:p[0],tier:p[1],sp:R0.id}}
+  if(r<d+a){const x=pickBy(lowParts(),({r:q,p})=>(wanted(q.id)?3:1)*(S.towers.some(o=>partMatch(p,o))?1:2)*(4-p[1]));return{type:x.p[0],tier:x.p[1],sp:null}}}
+ const T=gemTypes();return{type:T[Math.floor(rnd()*T.length)],tier:rollTier(),sp:null};
 }
 function placeAt(i,onRock){
  if(S.phase!=='build'||S.placed.length>=5)return;
@@ -608,7 +639,7 @@ function mergeAdd(t){
 function fusionsFor(t){
  if(!t||(t.cur&&S.phase!=='choose'))return[];
  const pool=S.towers.filter(o=>o!==t&&!!o.cur===!!t.cur);const out=[];
- for(const Rc of RECIPES){
+ for(const Rc of recs()){
   const idx=Rc.parts.findIndex(p=>partMatch(p,t));if(idx<0)continue;
   const used=[t];let ok=true;
   for(let j=0;j<Rc.parts.length;j++){if(j===idx)continue;const pp=Rc.parts[j];
@@ -622,7 +653,7 @@ function fusionsFor(t){
 function logMade(id){S.hist[id]=(S.hist[id]||0)+1;for(const p of SPECIALS[id].parts)if(isSp(p)){const k=p[0].slice(1),o=S.into[k]=S.into[k]||{};o[id]=(o[id]||0)+1}}
 function deriveHist(){S.hist={};S.into={};const rec=id=>{logMade(id);for(const p of SPECIALS[id].parts)if(isSp(p))rec(p[0].slice(1))};for(const t of S.towers)if(t.sp&&!t.cur)rec(t.sp)}
 const onField=id=>S.towers.filter(o=>!o.cur&&o.sp===id).length;
-const needFor=id=>RECIPES.filter(r=>r.m&&!S.hist[r.id]&&r.parts.some(p=>p[0]==='@'+id));
+const needFor=id=>recs().filter(r=>r.m&&!S.hist[r.id]&&r.parts.some(p=>p[0]==='@'+id));
 /* gewünscht: noch nie gebaut, oder schon verbaut und für ein anderes, noch ungebautes Meisterstück nötig */
 const wanted=id=>!S.hist[id]||(!onField(id)&&needFor(id).length>0);
 function histText(id){const n=S.hist[id]||0;if(!n)return'Noch nicht gebaut';const f=onField(id),L=[];if(f)L.push(f+'× auf dem Feld');
@@ -651,7 +682,7 @@ const chipOf=(x,q)=>{const mine=x.me&&q.cur,fixed=x.field||(x.me&&!q.cur);
  const c=fixed?'own':mine?'new me':x.fresh?'new':'miss',m=(fixed?'<em>✓</em>':'')+(mine?`<em class="nw">${fixed?'dieser ist doppelt':'dieser, neu'}</em>`:x.me?'<em class="me">dieser</em>':x.fresh?`<em class="nw">${fixed?'auch neu':'neu'}</em>`:fixed?'':'<em>fehlt</em>');
  return`<span class="chip ${c}" style="--c:${partCol(x.p)}"><i></i>${partName(x.p)}${m}</span>`};
 const legend=()=>S.towers.some(o=>o.cur)?'<p class="leg"><span class="chip own"><em>✓</em></span> steht fest auf dem Feld<br><span class="chip new"><em class="nw">neu</em></span> liegt zur Auswahl, noch nicht bestätigt</p>':'';
-function usesOf(t,dt=0){if(!t)return[];if(t.sp)return dt?[]:RECIPES.filter(r=>r.parts.some(p=>p[0]==='@'+t.sp));const ti=t.tier+dt;return ti>6?[]:RECIPES.filter(r=>r.parts.some(p=>!isSp(p)&&p[0]===t.type&&p[1]===ti))}
+function usesOf(t,dt=0){if(!t)return[];if(t.sp)return dt?[]:recs().filter(r=>r.parts.some(p=>p[0]==='@'+t.sp));const ti=t.tier+dt;return ti>6?[]:recs().filter(r=>r.parts.some(p=>!isSp(p)&&p[0]===t.type&&p[1]===ti))}
 function upTargets(t){if(!t||t.sp)return[];return S.towers.filter(o=>{if(!o.sp)return false;const n=upNeed(o);return n&&n[0]===t.type&&t.tier>=n[1]})}
 function twinInfo(o){if(!o||o.sp||o.tier>=6)return null;const same=x=>x!==o&&!x.sp&&x.type===o.type&&x.tier===o.tier;
  const round=o.cur?S.placed.map(byId).filter(x=>x&&same(x)).length:0,field=S.towers.some(x=>same(x)&&!x.cur);return round||field?{round,field}:null}
@@ -701,7 +732,7 @@ function doRefine(t){const c=refineCost(t);if(!c)return;if(S.gold<c){toast('Nich
 function upCrystal(t){const n=upNeed(t);if(!n)return null;let best=null,bs=1e9;for(const o of S.towers){if(o.cur||o.sp||o.type!==n[0]||o.tier<n[1])continue;const sc=o.tier*100+Math.hypot(o.x-t.x,o.y-t.y);if(sc<bs){bs=sc;best=o}}return best}
 function doUp(t){const o=upCrystal(t);if(!o){const n=upNeed(t);if(n)toast('Dafür fehlt ein '+TYPES[n[0]].n+' '+ROMAN[n[1]-1]+' auf dem Feld.');return}
  F.push({t:'link',x0:o.x,y0:o.y,x1:t.x,y1:t.y,col:TYPES[o.type].c,life:.6,max:.6});rockify(o);t.lvl++;ring(t.x,t.y,.3,1.4,SPECIALS[t.sp].c2,.6);vib([30,50,30]);sel={t};refreshAll();save();toast(tName(t)+' ausgebaut.')}
-function doMine(){if(S.mine>=ODDS.length)return;const c=MINECOST[S.mine-1];if(S.gold<c){toast('Nicht genug Gold.');return}S.gold-=c;S.mine++;save();ui();toast('Schürfstufe '+S.mine+'.')}
+function doMine(){if(S.mine>=ODDS.length)return;const c=MINECOST[S.mine-1];if(S.gold<c){toast('Nicht genug Gold.');return}S.gold-=c;S.mine++;save();ui();if(newOn()&&S.mine===NEWFROM)toast('Neu: Granat und Turmalin! '+(RECIPES.length-BASER.length)+' weitere Rezepte stehen im Rezeptbuch.',6000);else toast('Schürfstufe '+S.mine+'.')}
 let moveT=null;
 const moveCost=()=>200*2**(S.moves||0);
 function canMove(i){if(!moveT||i<0||S.g[i]||NOBUILD.has(i))return false;const o=moveT.i;S.g[o]=0;S.g[i]=1;const ok=reachable(S.g);S.g[i]=0;S.g[o]=2;return ok}
@@ -913,10 +944,9 @@ function drawGem(c,type,tier){
  const B=TYPES[type],r=.34+.03*tier;c.lineWidth=.025;c.lineJoin='round';
  if(tier>=4){const g=c.createRadialGradient(0,0,0,0,0,r*1.6);g.addColorStop(0,alpha(B.c,tier>=6?.6:.4));g.addColorStop(1,alpha(B.c,0));c.fillStyle=g;c.beginPath();c.arc(0,0,r*1.6,0,7);c.fill()}
  gemShadow(c,r);
- if(type==='glut'){
-  const sh=(x,h,w,a)=>{c.save();c.translate(x,r*.55);c.rotate(a);poly(c,[[-w,0],[0,-h],[w*.1,0]]);c.fillStyle=B.hi;c.fill();poly(c,[[w*.1,0],[0,-h],[w,0]]);c.fillStyle=B.c;c.fill();
-   poly(c,[[-w,0],[0,-h],[w,0]]);c.strokeStyle=B.lo;c.stroke();c.restore()};
-  sh(-r*.38,r*.95,r*.3,-.38);sh(r*.4,r*.9,r*.28,.42);sh(0,r*1.45,r*.36,0);
+ if(type==='granat'){
+  const R=r*.9,q=R*.55,pts=[[-q,-R],[q,-R],[R,-q],[R,q],[q,R],[-q,R],[-R,q],[-R,-q]];faceted(c,B,pts,0,0);
+  const z=R*.5;poly(c,[[0,-z],[z,0],[0,z],[-z,0]]);c.fillStyle=mix(B.c,B.hi,.55);c.fill();c.stroke();poly(c,[[0,-z],[z,0],[0,0],[-z,0]]);c.fillStyle=B.hi;c.fill();
  }else if(type==='frost'){
   const R=r*.95,pts=[];for(let k=0;k<6;k++){const a=-Math.PI/2+k*Math.PI/3;pts.push([Math.cos(a)*R,Math.sin(a)*R-.02])}faceted(c,B,pts,0,-.02);
   const ip=pts.map(([x,y])=>[x*.42,(y+.02)*.42-.02]);poly(c,ip);c.fillStyle=B.hi;c.fill();c.stroke();
@@ -943,11 +973,9 @@ function drawGem(c,type,tier){
  }else if(type==='wind'){
   const pts=[[0,-r*1.08],[r*.9,r*.58],[-r*.9,r*.58]];faceted(c,B,pts,0,r*.08);
   c.strokeStyle=B.hi;c.lineWidth=.04;c.beginPath();c.arc(0,r*.14,r*.3,Math.PI*.9,Math.PI*2.4);c.stroke();
- }else if(type==='dorn'){
-  for(let q=0;q<7;q++){const a=(q-3)*.42,L=r*(q===3?1.2:.78+.12*(3-Math.abs(q-3))/3);c.save();c.translate(0,r*.4);c.rotate(a);
-   poly(c,[[-r*.12,0],[0,-L],[r*.02,0]]);c.fillStyle=B.hi;c.fill();poly(c,[[r*.02,0],[0,-L],[r*.12,0]]);c.fillStyle=B.c;c.fill();
-   poly(c,[[-r*.12,0],[0,-L],[r*.12,0]]);c.strokeStyle=B.lo;c.stroke();c.restore()}
-  c.fillStyle=B.lo;c.beginPath();c.arc(0,r*.4,r*.2,0,7);c.fill();
+ }else if(type==='turmalin'){
+  c.save();c.rotate(.62);const w=r*.5,h=r*1.2,e=w*.5,pts=[[-w+e,-h],[w-e,-h],[w,-h+e],[w,h-e],[w-e,h],[-w+e,h],[-w,h-e],[-w,-h+e]];faceted(c,B,pts,0,0);
+  const g=c.createLinearGradient(0,-h*.7,0,h*.7);g.addColorStop(0,B.hi);g.addColorStop(.5,B.c);g.addColorStop(1,'#5fbf8a');c.fillStyle=g;c.fillRect(-w*.5,-h*.7,w,h*1.4);c.strokeStyle=B.lo;c.strokeRect(-w*.5,-h*.7,w,h*1.4);c.restore();
  }
  if(tier>=6){c.strokeStyle='#ffe08a';c.lineWidth=.03;c.beginPath();c.arc(0,0,r*1.25,0,7);c.stroke()}
  pips(c,tier,B.lo,'#fff8ec');
@@ -1306,17 +1334,18 @@ function renderMine(){
  <div class="odds">${o.map((v,k)=>`<i style="width:${v}%">${v>=12?ROMAN[k]+' '+v+' %':''}</i>`).join('')}</div>
  <div class="mx"><b>Fertiger Fusionsturm: ${d?rp===100?'in jeder Runde':'in '+rp+' % der Runden':'ab Schürfstufe '+DROPFROM}</b>${d&&nx?up(rp,roundPct(nx)):''}<small>Einer der fünf Edelsteine ist dann gleich eine fertige Fusion aus 3 Edelsteinen, bevorzugt eine, die dir noch fehlt. Höchstens eine je Runde.</small></div>
  <div class="mx"><b>Gezielte Zutat: ${a?a+' % je Edelstein':'ab Schürfstufe '+AIMFROM}</b>${a?up(a,aimPct(nx)):''}<small>Statt des normalen Zufalls kommt eine Zutat der Stufe I bis III, damit kleine Fusionen möglich bleiben. Zutaten für Fusionen, die du noch nicht gebaut hast, kommen dreimal so oft wie die übrigen.</small></div>
+ ${S.mode==='endlos'?`<div class="mx"><b>Granat und Turmalin: ${newOn()?'dabei':'ab Schürfstufe '+NEWFROM}</b><small>Zwei weitere Sorten mit 3 Fusionen, 6 Meisterstücken und 4 Großmeisterstücken, nur im Endlos-Modus.</small></div>`:''}
  ${c?btn('mine','Auf Stufe '+(S.mine+1)+' · '+fmt(c)+' Gold',{dis:S.gold<c}):'<span class="muted">Höchste Stufe erreicht.</span>'}`;
 }
 let bookKey='';
 function favBlock(){if(!S.fav)return'';const L=favNeed(),gems=L.filter(p=>!isSp(p)),subs=L.filter(isSp).map(p=>RECIPES.find(r=>r.id===p[0].slice(1)));
  return`<div class="favbox"><h3 class="rgrp">Dein Favorit</h3>${recRow(RECIPES.find(r=>r.id===S.fav),null,{star:1})}<p class="fneed">${gems.length?`Es ${gems.length>1?'fehlen':'fehlt'} noch: <b>${gems.map(partName).join(', ')}</b>`:'<b>Alle Zutaten stehen auf dem Feld.</b>'}</p>${subs.length?'<p class="muted">Dafür musst du zuerst bauen:</p>'+subs.map(r=>recRow(r,null)).join(''):''}</div>`}
 function renderBook(){
- const Q=RECIPES.map(r=>recInfo(r,null));
+ const Q=recs().map(r=>recInfo(r,null));
  $('tb-rec').classList.toggle('hot',Q.some(q=>q.now&&q.want));
- const key=Q.map(q=>q.parts.map(x=>x.field?1:x.fresh?2:0).join('')).join()+JSON.stringify([S.hist,S.into,S.fav])+S.phase+(COL.dark?1:0);if(key===bookKey)return;bookKey=key;
+ const key=Q.map(q=>q.parts.map(x=>x.field?1:x.fresh?2:0).join('')).join()+JSON.stringify([S.hist,S.into,S.fav])+S.phase+S.mode+(COL.dark?1:0);if(key===bookKey)return;bookKey=key;
  let g0=0;
- $('recipes').innerHTML=legend()+favBlock()+'<div class="all">'+RECIPES.map(r=>{const gp=r.parts.find(p=>!isSp(p)),g=grpOf(r);
+ $('recipes').innerHTML=legend()+favBlock()+(S.mode==='endlos'&&!newOn()?`<p class="muted">Ab <b>Schürfstufe ${NEWFROM}</b> kommen Granat und Turmalin dazu, mit ${RECIPES.length-BASER.length} weiteren Rezepten.</p>`:'')+'<div class="all">'+recs().map(r=>{const gp=r.parts.find(p=>!isSp(p)),g=grpOf(r);
   const head=g!==g0?(g0=g,`<h3 class="rgrp">${GROUPS[g]}</h3>${g===4?'<p class="muted">Zwei bestimmte Fusionstürme ergeben ein Meisterstück.</p>':g===5?'<p class="muted">Zwei Meisterstücke ergeben ein Großmeisterstück, die stärksten Türme im Spiel.</p>':''}`):'';
   return head+recRow(r,null,{fx:`${r.fx}. ${gp?`Ausbau mit ${TYPES[gp[0]].n} ${ROMAN[Math.min(6,gp[1]+1)-1]}, dann ${ROMAN[Math.min(6,gp[1]+2)-1]}, danach mit Gold.`:'Ausbau mit Gold.'}`,star:1})}).join('')+'</div>';
  paintIcons($('recipes'));
@@ -1514,7 +1543,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
 document.fonts&&document.fonts.ready.then(()=>{bgKey='';bookKey='';if(S)ui()});
 
 /* Schnittstelle für automatisierte Tests */
-window.__kw={splCap,setSpl,freeSpl,splMode,wayNear,doRock,roundPct,applyHit,TYPES,SPECIALS,KINDS,favNeed,favHit,favText,ODDS,MINECOST,RECIPES,drawGemFor,wanted,recInfo,recState,histText,deriveHist,canUndo,doUndo,badgeOf,saveObj,NOBUILD,migrate,load,get moveT(){return moveT},set moveT(v){moveT=v},canMove,doMove,moveCost,newGame,get scores(){return scoreMem},COLS,ROWS,WP,doGoldUp,goldUpCost,doRefine,refineCost,get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
+window.__kw={newOn,recs,gemTypes,doRefine,splCap,setSpl,freeSpl,splMode,wayNear,doRock,roundPct,applyHit,TYPES,SPECIALS,KINDS,favNeed,favHit,favText,ODDS,MINECOST,RECIPES,drawGemFor,wanted,recInfo,recState,histText,deriveHist,canUndo,doUndo,badgeOf,saveObj,NOBUILD,migrate,load,get moveT(){return moveT},set moveT(v){moveT=v},canMove,doMove,moveCost,newGame,get scores(){return scoreMem},COLS,ROWS,WP,doGoldUp,goldUpCost,doRefine,refineCost,get S(){return S},get E(){return E},get W(){return W},canPlace,placeAt,doKeep,doMerge,doFuse,fusionsFor,mergeAdd,startWave,update,doMine,doUp,doFieldMerge,twinFor,upCrystal,setHover,refreshAll,byId,waveDef,findRoute,closeOv,zoomAt,get view(){return view},get R(){return R}};
 
 function start(data){
  try{localStorage.setItem('kw-test','1');localStorage.removeItem('kw-test')}catch(e){storeOK=false}

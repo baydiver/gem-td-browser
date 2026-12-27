@@ -29,9 +29,13 @@ Schadens. Ein langes Labyrinth lohnt sich deshalb kaum, und jede Runde bringt nu
 - Vorgabe: zusätzliche Chance je Runde auf eine fertige kleine Fusion 25 % (16), 50 % (17), sicher (18). Höchstens eine je Runde.
 - Die bisherige Chance je Stein bleibt und zählt dazu, sonst wäre Stufe 16 schlechter als 15 (dort schon 47 % der Runden).
 
-## Schritt 3 (später): zwei neue Edelsteinsorten
-- Vorgabe: ab Schürfstufe 10, damit zwischen Welle 40 und 80 mehr zu tun ist. Dazu neue kleine Fusionen und etwa doppelt so viele
-  Meister- und Großmeisterstücke.
+## Schritt 3: zwei neue Edelsteinsorten
+- Vorgabe: ab Schürfstufe 10, damit zwischen Welle 40 und 80 mehr zu tun ist, und nur im Endlos-Modus.
+- Granat (Explosion) und Turmalin (mehrere Ziele), dazu 3 Fusionen, 6 Meisterstücke und 4 Großmeisterstücke.
+- Regeln: Jeder Edelstein der Stufen I bis V steckt weiter in genau einem Rezept, jede Fusion in genau zwei Meisterstücken, jedes
+  Meisterstück in genau einem Großmeisterstück. Jedes neue Meisterstück braucht eine neue Fusion.
+- Vor Stufe 10 und in der Kampagne gelten Ziehung und Rezepte unverändert.
+- Stärke: neue Türme liegen auf Höhe der alten mit vergleichbaren Zutaten.
 
 ## Schritt 4 (später)
 - Wachstum der Gegner ab Welle 51 nach Messung anpassen.
